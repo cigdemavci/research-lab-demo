@@ -113,3 +113,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0009
+- **Tarih:** 23.12.2026
+- **İstek:** "clinassure çok yüzeysel kalmış" (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Orta; herkese açık içerik, insan onayı alındı
+- **Dal / PR:** `claude/arayuz-iyilestirme` → `main`, PR yok
+- **Base:** `e7070e3`; head bu kaydı içeren commit
+- **Yapılan:** ClinAssure demosu üç kurgusal dosya, altı kanıt, dört karar ve sonuç karşılaştırmasından oluşan bir senaryoya dönüştü; Türkçe ve İngilizce
+- **Doğrulama:** 12 dosya-karar çifti, iki dil, iki tema, 1280, 768 ve 390 px; betik hatası, taşma ve İngilizcede kalan Türkçe metin yok
+- **Yapılmayan:** Klinik uzman okuması, kullanıcı testi
+- **Bekleyen insan kararı:** Yok; yayın onayı "ClinAssure'u yayınla" ile verildi
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli

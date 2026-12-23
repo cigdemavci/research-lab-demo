@@ -774,6 +774,18 @@ body{font-size:1rem}
 .project-intro{min-height:0!important;padding:18px 24px!important}
 .project-intro h2{background:none!important;color:var(--foreground)!important;font-size:clamp(1.6rem,2.6vw,2.1rem)!important;letter-spacing:-.03em!important;margin:0 0 6px!important}
 .project-intro p{font-size:1rem;color:var(--foreground);max-width:62ch}
+.clin-files{grid-template-columns:repeat(3,minmax(0,1fr))}.clin-score{height:8px;border-radius:4px;background:var(--border);overflow:hidden;margin-top:6px}.clin-score i{display:block;height:100%;background:var(--space)}
+.clin-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.clin-card{display:flex;flex-direction:column;gap:6px;min-height:104px;padding:12px 14px;text-align:left;border:1px solid var(--control);border-radius:14px;background:var(--card);line-height:1.45}
+.clin-card strong{font-size:.9375rem}.clin-card span{font-size:.875rem;color:var(--muted-foreground)}.clin-card .clin-hint{color:var(--space);text-decoration:underline;text-underline-offset:3px}
+.clin-card:not([data-state=closed]){cursor:default;background:var(--field)}.clin-mark{font-size:.875rem;color:var(--c)}.clin-mark i{font-style:normal}
+.clin-card[data-state=ok]{--c:var(--status-good)}.clin-card[data-state=miss]{--c:var(--status-warn);border:2px dashed var(--c)}.clin-card[data-state=conf]{--c:var(--status-alert);border:2px solid var(--c)}
+.clin-strip-note{margin-top:10px;font-size:.9375rem;font-weight:600}
+#clin-result{border-left-color:var(--k)!important}#clin-result h4{font-size:1.125rem;font-weight:700}#clin-result p{margin-top:6px;line-height:1.6}
+[data-kind=good]{--k:var(--status-good)}[data-kind=warn]{--k:var(--status-warn)}[data-kind=bad]{--k:var(--status-alert)}[data-kind=none]{--k:var(--control)}.clin-table .policy-dot{background:var(--k)}
+.clin-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.clin-facts div{padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--field);text-align:center}.clin-facts b{display:block;font-size:1.25rem}.clin-facts small{font-size:.875rem;color:var(--muted-foreground)}
+#clin-trace li[data-known=false]{opacity:.75}#clin-trace li[data-known=true]:before{background:var(--space)}
+@media(max-width:900px){.clin-evidence{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.clin-files,.clin-evidence{grid-template-columns:1fr}.clin-card{min-height:0}.clin-table td{text-align:right;gap:16px}.clin-table td:before{flex:none;max-width:55%;text-align:left}}
 .disclaimer{margin:clamp(14px,2.5vw,32px) clamp(14px,2.5vw,32px) 0;padding:12px 16px;border:1px solid var(--control);border-radius:12px;background:var(--field);font-size:.9375rem;line-height:1.5}
 #view-about{--space:var(--primary);--space-soft:var(--muted-surface)}
 .about-cards h3{font-size:1.125rem;margin-bottom:8px}.about-cards p+p{margin-top:10px}
@@ -1066,14 +1078,18 @@ header .inline-flex{flex:none}
 <details class="research-context"><summary>Araştırma bağlamı ve mimari yaklaşım</summary><div class="research-details"><article><h4>Problem: güvenlik mi, süreklilik mi</h4><p>6G/O-RAN gibi bağlantılı hizmet ortamlarında bir bileşene müdahale, başka hizmetlerde kesintiye neden olabilir. Yalnızca güvenlik olayını durdurmak yeterli değildir.</p></article><article><h4>Yaklaşım: kapalı döngü açıklanabilirlik</h4><p>Gözlem, karar, mimari müdahale ve son durum değerlendirmesi bir geri bildirim döngüsü olarak ele alınır. Karar gerekçesi etkilenen mimari bileşenlere bağlanır.</p></article><article><h4>Araştırılan etkiler</h4><p>İzolasyon kapsamı, hizmet sürekliliği, kararın izlenebilirliği ve müdahalenin yan etkileri. Gerçek performans ölçümleri burada sunulmaz.</p></article></div><div class="lab-panel"><h3>Kapalı döngü güvenlik mimarisi</h3><div class="concept-flow"><div><strong>Algılama</strong><span>Ağ olayına ilişkin gözlem</span></div><div><strong>Karar</strong><span>Güvenlik amacı ve seçenekler</span></div><div><strong>Mimari müdahale</strong><span>Seçilen mimari müdahale</span></div><div><strong>Müdahale sonrası kontrol</strong><span>Beklenen ve gözlenen etkiyi kontrol et</span></div></div><p class="panel-note mt-3">Bu şema araştırma probleminin mimari bağlamını anlatır; özgün karar ve doğrulama yönteminin uygulaması değildir.</p></div></details>
 </section>
 <section id="view-clinassure" class="hidden p-5 space-y-6">
-<div class="project-intro"><canvas class="hero-motif" aria-hidden="true"></canvas><div><h2>ClinAssure</h2><p>Yüksek riskli yapay zekâ çıktılarının insan incelemesine sunulmadan önce hangi kanıtların mevcut olduğunun değerlendirilmesini keşfedin.</p><p class="how-link"><a href="#diagrams-clinassure" onclick="openDiagrams('clinassure')">Bu demo nasıl çalışıyor?</a></p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Klinik yapay zekâ çıktılarının anlaşılabilir ve izlenebilir biçimde insan denetimine alınması nasıl desteklenebilir?</p></div></div>
-<div class="lab-panel"><h3>Sentetik kanıt senaryosu</h3><p class="panel-note">Bir yapay zekâ çıktısı için kanıt paketinin durumunu seçin.</p><div class="scenario-controls"><label for="clinassure-model-select" class="text-xs font-medium">Kanıt durumu</label><select id="clinassure-model-select" onchange="updateClinAssureModel(this.value)" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 text-sm"><option value="documented">Açıklanabilir model · gerekçe belgelenmiş</option><option value="missing">Opak model · gerekçe eksik</option><option value="conflicting">Model kanıtları çelişkili</option></select></div></div>
-<div class="lab-panel"><h3>Güvence ve insan denetimi akışı</h3><p class="panel-note">Kanıt paketinin temsili değerlendirme aşamaları.</p><div class="stage-row"><button type="button" id="stage-input" class="stage" onclick="inspectClin('input')" aria-pressed="false"><b>Kanıt paketi</b><span>Girdi alındı</span></button><button type="button" id="stage-doc" class="stage" onclick="inspectClin('doc')" aria-pressed="false"><b>Belgelendirme</b><span></span></button><button type="button" id="stage-consistency" class="stage" onclick="inspectClin('consistency')" aria-pressed="false"><b>Kanıt tutarlılığı</b><span></span></button><button type="button" id="stage-review" class="stage" onclick="inspectClin('review')" aria-pressed="false"><b>İnsan denetimi</b><span></span></button></div><div class="bubble-inspector"><div class="avatar" id="clin-avatar">○</div><div><strong id="clin-inspector-title">Bir güvence baloncuğu seçin</strong><p id="clin-inspector-text">Aşamaya tıklayarak kontrolün amacını ve anlık durumunu inceleyin.</p></div></div></div>
-<div class="demo-grid"><div class="lab-panel"><h3>Kanıt görünümü</h3><div class="evidence-list"><div class="evidence-item"><span>Model çıktısı kaydı</span><b class="status" data-status="complete">Mevcut</b></div><div class="evidence-item"><span>Karar gerekçesi</span><b class="status" id="ev-doc"></b></div><div class="evidence-item"><span>Kanıtların tutarlılığı</span><b class="status" id="ev-con"></b></div><div class="evidence-item"><span>İnsan değerlendirmesi</span><b class="status" id="ev-human"></b></div></div></div><div class="lab-panel"><h3>İnceleme yönlendirmesi</h3><div id="route-decision-card" class="route-card" aria-live="polite"><h4 id="route-name" class="text-base font-bold"></h4><p id="route-desc" class="panel-note mt-2"></p></div><p class="panel-note mt-3">Son karar ve klinik değerlendirme yetkili insan uzmanlarına aittir.</p></div></div>
-<div class="lab-panel"><h3>Model kalitesi ve güvence aynı şey değildir</h3><div class="wide-table"><table><thead><tr><th>Boyut</th><th>Model değerlendirme sorusu</th><th>Meta-güvence sorusu</th></tr></thead><tbody><tr><td>Performans</td><td>Model nasıl sonuç veriyor?</td><td>Performans kanıtı ve sınırlılıkları belgelenmiş mi?</td></tr><tr><td>Açıklanabilirlik</td><td>Çıktı nasıl açıklanıyor?</td><td>Uzman gerekçeyi inceleyebiliyor mu?</td></tr><tr><td>İzlenebilirlik</td><td>Hangi model ve veri kullanıldı?</td><td>Çıktı ile kanıt belgeleri ilişkilendirilebilir mi?</td></tr><tr><td>İnsan denetimi</td><td>Çıktı nasıl sunuluyor?</td><td>Eksik veya çelişkili kanıtlar görünür mü?</td></tr></tbody></table></div></div><p class="public-note">Kurgusal meta-güvence gösterimi. Gerçek hasta kaydı, klinik skor, araştırma eşikleri veya klinik karar sistemi içermez.</p>
+<div class="project-intro"><canvas class="hero-motif" aria-hidden="true"></canvas><div><h2>ClinAssure</h2><p>Yüksek başarı, tek başına güven demek değildir. Üç modelin dosyasını açın, kanıtına bakın ve kararınızın sonucunu görün.</p><p class="how-link"><a href="#diagrams-clinassure" onclick="openDiagrams('clinassure')">Bu demo nasıl çalışıyor?</a></p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Klinik yapay zekâ çıktılarının anlaşılabilir ve izlenebilir biçimde insan denetimine alınması nasıl desteklenebilir?</p></div></div>
+<div class="lab-panel"><h3>Senaryo: Model çok başarılı görünüyor. Kurula sunar mısınız?</h3><p class="story-lead">Bir hastanede karaciğer nakli kurulu toplanacak. Üç yapay zekâ modeli kurula destek olmak için aday. Siz hasta hakkında değil, model hakkında karar veriyorsunuz: çıktısı kurulun önüne gelebilecek kadar iyi belgelenmiş mi?</p>
+<div class="story-step"><span class="story-num">1</span><div><strong>Bir model dosyası seçin</strong><div class="policy-grid clin-files" id="clin-files" role="group" aria-label="Model dosyaları"></div></div></div>
+<div class="story-step"><span class="story-num">2</span><div><div class="results-head"><strong>Kanıtları açın</strong><button type="button" class="choice" id="clin-open-all" onclick="openAllClin()">Hepsini aç</button></div><div class="clin-evidence" id="clin-evidence"></div><p class="clin-strip-note" id="clin-progress" aria-live="polite"></p></div></div>
+<div class="story-step"><span class="story-num">3</span><div><strong>Kararınızı verin</strong><div class="policy-grid" role="group" aria-label="Karar seçenekleri"><button type="button" class="choice policy-card" data-clin-act="present" aria-pressed="false" onclick="decideClin('present')"><strong>Kurula sun</strong><span>Model çıktısı bugünkü toplantıda kullanılsın.</span></button><button type="button" class="choice policy-card" data-clin-act="complete" aria-pressed="false" onclick="decideClin('complete')"><strong>Eksikleri tamamlat</strong><span>Geliştirici ekip eksik belgeleri hazırlasın.</span></button><button type="button" class="choice policy-card" data-clin-act="second" aria-pressed="false" onclick="decideClin('second')"><strong>Bağımsız uzmana gönder</strong><span>Çelişkiyi modeli yapmamış biri incelesin.</span></button><button type="button" class="choice policy-card" data-clin-act="reject" aria-pressed="false" onclick="decideClin('reject')"><strong>Modeli kullanma</strong><span>Kurul bu model olmadan karar versin.</span></button></div></div></div></div>
+<div class="demo-grid" id="clin-outcome"><div class="lab-panel"><h3>Ne oldu?</h3><div id="clin-result" class="route-card" aria-live="polite"><h4 id="clin-result-title"></h4><p id="clin-result-text"></p></div><div class="clin-facts"><div><b id="clin-seen">–</b><small>Açtığınız kanıt</small></div><div><b id="clin-missed">–</b><small>Kurula ulaşan sorun</small></div><div><b id="clin-delay">–</b><small>Gecikme</small></div></div><p class="panel-note" id="clin-lesson"></p></div>
+<div class="lab-panel"><h3>Kararın açıklaması</h3><ol class="trace-list" id="clin-trace"><li><strong>Ne görüldü?</strong><span id="clin-t0"></span></li><li><strong>Neye karar verildi?</strong><span id="clin-t1"></span></li><li><strong>Ne değişti?</strong><span id="clin-t2"></span></li><li><strong>Bedeli ne oldu?</strong><span id="clin-t3"></span></li></ol></div></div>
+<div class="lab-panel"><div class="results-head"><h3><span>Kararları karşılaştırın</span> · <span id="clin-table-file"></span></h3><button type="button" class="choice" onclick="compareAllClin()">Dördünü birden göster</button></div><div class="results-scroll"><table class="results-table clin-table"><thead><tr><th scope="col">Karar</th><th scope="col">Sonuç</th><th scope="col">Kurula ulaşan sorun</th><th scope="col">Gecikme</th></tr></thead><tbody id="clin-rows"></tbody></table></div></div>
+<p class="public-note">Bu, önceden yazılmış kurgusal bir senaryodur. Modeller, başarı değerleri ve gün sayıları gerçek değildir. Hasta kaydı, laboratuvarın değerlendirme yöntemi veya klinik öneri içermez.</p>
 
-<details class="lab-panel diagram-explorer" id="diagrams-clinassure" ontoggle="refreshDiagrams('clinassure')"><summary><strong>Akışlar ve topolojiler</strong><span>Bu demonun nasıl çalıştığını gösteren dört şema</span></summary><div class="dynamic-toolbar" aria-label="Dinamik senaryo kontrolü"><button class="choice" data-dynamic-clin="documented" onclick="changeClinFromDiagram('documented')">Belgeli kanıt</button><button class="choice" data-dynamic-clin="missing" onclick="changeClinFromDiagram('missing')">Eksik kanıt</button><button class="choice" data-dynamic-clin="conflicting" onclick="changeClinFromDiagram('conflicting')">Çelişkili kanıt</button></div><div class="dynamic-live" id="dynamic-clinassure-status" aria-live="polite">Demo hazır</div><div class="diagram-tabs" role="tablist" aria-label="Diyagram türü"><button type="button" id="diag-clinassure-data-tab" role="tab" aria-controls="diag-clinassure-data" aria-selected="true" class="choice selected" onclick="selectDiagram('clinassure','data')">Veri akışı</button><button type="button" id="diag-clinassure-activity-tab" role="tab" aria-controls="diag-clinassure-activity" aria-selected="false" class="choice " onclick="selectDiagram('clinassure','activity')">Aktivite akışı</button><button type="button" id="diag-clinassure-network-tab" role="tab" aria-controls="diag-clinassure-network" aria-selected="false" class="choice " onclick="selectDiagram('clinassure','network')">Ağ topolojisi</button><button type="button" id="diag-clinassure-architecture-tab" role="tab" aria-controls="diag-clinassure-architecture" aria-selected="false" class="choice " onclick="selectDiagram('clinassure','architecture')">Mimari topoloji</button></div><div class="diagram-view " id="diag-clinassure-data" role="tabpanel" aria-labelledby="diag-clinassure-data-tab"><h4>Veri akışı</h4><div class="diagram-flow"><div class="diagram-node "><strong>Senaryo seçimi</strong><small>Belgeli / eksik / çelişkili</small></div><div class="diagram-arrow" aria-hidden="true"><span>seçim</span><i></i></div><div class="diagram-node "><strong>Örnek kanıt paketi</strong><small>Hazır sentetik durumlar</small></div><div class="diagram-arrow" aria-hidden="true"><span>durum</span><i></i></div><div class="diagram-node "><strong>Görünüm eşlemesi</strong><small>Belge ve tutarlılık bilgisi</small></div><div class="diagram-arrow" aria-hidden="true"><span>gösterim</span><i></i></div><div class="diagram-node "><strong>İnceleme görünümü</strong><small>Aşama renkleri, kanıt listesi, yönlendirme</small></div></div><div class="diagram-caption"><p>Hasta, model veya klinik veri alınmaz. Örnek durumlar tarayıcıda hazır metinler olarak çalışır.</p><details><summary>Demo uygulama eşlemesi</summary><code>updateClinAssureModel · stage · evidence · inspectClin</code></details></div></div><div class="diagram-view hidden" id="diag-clinassure-activity" role="tabpanel" aria-labelledby="diag-clinassure-activity-tab"><h4>Aktivite akışı</h4><div class="diagram-flow"><div class="diagram-node "><strong>Örnek paketi seç</strong><small>Kullanıcı seçimi</small></div><div class="diagram-arrow" aria-hidden="true"><i></i></div><div class="diagram-node "><strong>Kurgusal durum yükle</strong><small>Hazır senaryo</small></div></div><div class="diagram-decision"><span>Seçili örnek</span><div class="diagram-stem"></div><div class="diagram-branches" style="--branches:3"><div class="diagram-arm"><div class="diagram-drop"></div><span class="diagram-edge-label">Belgeli</span><div class="diagram-node "><strong>İncelemeye hazır</strong><small>İnsan incelemesi bekler</small></div></div><div class="diagram-arm"><div class="diagram-drop"></div><span class="diagram-edge-label">Eksik</span><div class="diagram-node "><strong>Ek açıklama</strong><small>Belge bekler</small></div></div><div class="diagram-arm"><div class="diagram-drop"></div><span class="diagram-edge-label">Çelişkili</span><div class="diagram-node "><strong>İkinci inceleme</strong><small>Karar açık kalır</small></div></div></div></div><div class="diagram-flow"><div class="diagram-node "><strong>Ekran durumlarını güncelle</strong><small>Kanıt ve güvence görünümü</small></div><div class="diagram-arrow" aria-hidden="true"><i></i></div><div class="diagram-node "><strong>Yönlendirmeyi göster</strong><small>Uzman değerlendirmesi kavramı</small></div></div><div class="diagram-caption"><p>Dallanma, public demodaki üç önceden tanımlanmış örneği gösterir; gerçek klinik uygunluk kriteri veya otomatik güvence kararı değildir.</p><details><summary>Demo uygulama eşlemesi</summary><code>updateClinAssureModel · inspectClin</code></details></div></div><div class="diagram-view hidden" id="diag-clinassure-network" role="tabpanel" aria-labelledby="diag-clinassure-network-tab"><h4>Mantıksal iletişim</h4><div class="clin-dynamic-topology"><div class="diagram-community" id="dclin-input"><strong>Örnek paket</strong><small>Girdi mevcut</small></div><div class="clin-link" id="dclin-link-a"></div><div class="diagram-community" id="dclin-evidence"><strong>Kanıt görünümü</strong><small id="dclin-evidence-status">Belgeli</small></div><div class="clin-link" id="dclin-link-b"></div><div class="diagram-community" id="dclin-route"><strong id="dclin-route-title">İncelemeye hazır</strong><small id="dclin-route-status">Uzman bekleniyor</small></div></div><p class="diagram-foot">Mantıksal tarayıcı içi etkileşim: seçilen senaryoda yönlendirme baloncuğu ve bağlantı durumu değişir. Fiziksel ağ veya klinik uzman entegrasyonu yoktur.</p><div class="diagram-caption"><p>Bu görünüm gerçek klinik ağ topolojisi yerine mevcut kodun mantıksal etkileşim noktalarını gösterir.</p><details><summary>Demo uygulama eşlemesi</summary><code>HTML controls · updateClinAssureModel · DOM</code></details></div></div><div class="diagram-view hidden" id="diag-clinassure-architecture" role="tabpanel" aria-labelledby="diag-clinassure-architecture-tab"><h4>Mimari topoloji</h4><div class="diagram-layers"><div class="diagram-layer"><span>Etkileşim katmanı</span><div><div class="diagram-node "><strong>Senaryo seçici</strong><small>Hazır kurgusal örnek</small></div><div class="diagram-node "><strong>Aşama inceleme</strong><small>Baloncuk seçimi</small></div></div></div><div class="diagram-layer-arrow" aria-hidden="true">↓</div><div class="diagram-layer"><span>Tarayıcı içi uygulama</span><div><div class="diagram-node "><strong>Sentetik durum eşlemesi</strong><small>Belge, tutarlılık, inceleme</small></div><div class="diagram-node "><strong>Ekran durumları</strong><small>Aşama ve kanıt etiketleri</small></div></div></div><div class="diagram-layer-arrow" aria-hidden="true">↓</div><div class="diagram-layer"><span>Sunum katmanı</span><div><div class="diagram-node "><strong>Güvence akışı</strong><small>Aşama baloncukları</small></div><div class="diagram-node "><strong>Kanıt listesi</strong><small>Durum etiketleri</small></div><div class="diagram-node "><strong>İnceleme kartı</strong><small>Kurgusal yönlendirme</small></div></div></div></div><div class="diagram-caption"><p>Bu topoloji yalnızca public HTML/JS demonstratörü temsil eder. Özgün meta-güvence modeli, eşikler ve araştırma tasarımı bulunmaz.</p><details><summary>Demo uygulama eşlemesi</summary><code>switchTab · updateClinAssureModel · inspectClin</code></details></div></div></details>
-<details class="research-context"><summary>Araştırma bağlamı ve mimari yaklaşım</summary><div class="research-details"><article><h4>Problem: yüksek riskli yapay zekâ</h4><p>Bir klinik yapay zekâ modelinin çıktı üretmesi, çıktının güvenilir, açıklanabilir veya uzman incelemesine hazır olduğunu tek başına göstermez.</p></article><article><h4>Yaklaşım: klinik meta-güvence</h4><p>ClinAssure, klinik modelin yerine geçen bir karar modeli değil; model çıktısını ve ona ilişkin güvence kanıtlarını değerlendirme sürecine bağlayan üst katmandır.</p></article><article><h4>Araştırılan etkiler</h4><p>Kanıt eksikliklerinin görünür hale gelmesi, açıklanabilirlik, izlenebilirlik ve insan denetimine yönlendirmenin desteklenmesi. Bu demo klinik etkinlik ölçmez.</p></article></div><div class="lab-panel"><h3>Karaciğer nakli karar desteği bağlamı</h3><p class="panel-note">Varsayımsal bir karar destek modeli bir çıktı üretir. Burada hastaya veya nakil uygunluğuna dair karar verilmez; yalnızca çıktının incelenebilmesi için gerekli güvence kanıtlarının durumu ele alınır.</p><div class="concept-flow"><div><strong>Klinik yapay zekâ modeli</strong><span>Varsayımsal model çıktısı</span></div><div><strong>Kanıt paketi</strong><span>Kaynak, gerekçe ve değerlendirme belgeleri</span></div><div><strong>Meta-güvence katmanı</strong><span>Kanıta dayalı inceleme hazırlığı</span></div><div><strong>İnsan incelemesi</strong><span>Yetkili uzman değerlendirmesi</span></div></div></div></details>
+<details class="lab-panel diagram-explorer" id="diagrams-clinassure" ontoggle="refreshDiagrams('clinassure')"><summary><strong>Akışlar ve topolojiler</strong><span>Bu demonun nasıl çalıştığını gösteren dört şema</span></summary><div class="dynamic-toolbar" aria-label="Dinamik senaryo kontrolü"><button class="choice" data-dynamic-clin="documented" onclick="changeClinFromDiagram('documented')">Belgeli kanıt</button><button class="choice" data-dynamic-clin="missing" onclick="changeClinFromDiagram('missing')">Eksik kanıt</button><button class="choice" data-dynamic-clin="conflicting" onclick="changeClinFromDiagram('conflicting')">Çelişkili kanıt</button></div><div class="dynamic-live" id="dynamic-clinassure-status" aria-live="polite">Demo hazır</div><div class="diagram-tabs" role="tablist" aria-label="Diyagram türü"><button type="button" id="diag-clinassure-data-tab" role="tab" aria-controls="diag-clinassure-data" aria-selected="true" class="choice selected" onclick="selectDiagram('clinassure','data')">Veri akışı</button><button type="button" id="diag-clinassure-activity-tab" role="tab" aria-controls="diag-clinassure-activity" aria-selected="false" class="choice " onclick="selectDiagram('clinassure','activity')">Aktivite akışı</button><button type="button" id="diag-clinassure-network-tab" role="tab" aria-controls="diag-clinassure-network" aria-selected="false" class="choice " onclick="selectDiagram('clinassure','network')">Ağ topolojisi</button><button type="button" id="diag-clinassure-architecture-tab" role="tab" aria-controls="diag-clinassure-architecture" aria-selected="false" class="choice " onclick="selectDiagram('clinassure','architecture')">Mimari topoloji</button></div><div class="diagram-view " id="diag-clinassure-data" role="tabpanel" aria-labelledby="diag-clinassure-data-tab"><h4>Veri akışı</h4><div class="diagram-flow"><div class="diagram-node "><strong>Senaryo seçimi</strong><small>Belgeli / eksik / çelişkili</small></div><div class="diagram-arrow" aria-hidden="true"><span>seçim</span><i></i></div><div class="diagram-node "><strong>Örnek kanıt paketi</strong><small>Hazır sentetik durumlar</small></div><div class="diagram-arrow" aria-hidden="true"><span>durum</span><i></i></div><div class="diagram-node "><strong>Görünüm eşlemesi</strong><small>Belge ve tutarlılık bilgisi</small></div><div class="diagram-arrow" aria-hidden="true"><span>gösterim</span><i></i></div><div class="diagram-node "><strong>İnceleme görünümü</strong><small>Kanıtlar, sonuç, açıklama</small></div></div><div class="diagram-caption"><p>Hasta, model veya klinik veri alınmaz. Örnek durumlar tarayıcıda hazır metinler olarak çalışır.</p><details><summary>Demo uygulama eşlemesi</summary><code>updateClinAssureModel · openClinEvidence · decideClin</code></details></div></div><div class="diagram-view hidden" id="diag-clinassure-activity" role="tabpanel" aria-labelledby="diag-clinassure-activity-tab"><h4>Aktivite akışı</h4><div class="diagram-flow"><div class="diagram-node "><strong>Örnek paketi seç</strong><small>Kullanıcı seçimi</small></div><div class="diagram-arrow" aria-hidden="true"><i></i></div><div class="diagram-node "><strong>Kurgusal durum yükle</strong><small>Hazır senaryo</small></div></div><div class="diagram-decision"><span>Seçili örnek</span><div class="diagram-stem"></div><div class="diagram-branches" style="--branches:3"><div class="diagram-arm"><div class="diagram-drop"></div><span class="diagram-edge-label">Belgeli</span><div class="diagram-node "><strong>İncelemeye hazır</strong><small>İnsan incelemesi bekler</small></div></div><div class="diagram-arm"><div class="diagram-drop"></div><span class="diagram-edge-label">Eksik</span><div class="diagram-node "><strong>Ek açıklama</strong><small>Belge bekler</small></div></div><div class="diagram-arm"><div class="diagram-drop"></div><span class="diagram-edge-label">Çelişkili</span><div class="diagram-node "><strong>İkinci inceleme</strong><small>Karar açık kalır</small></div></div></div></div><div class="diagram-flow"><div class="diagram-node "><strong>Ekran durumlarını güncelle</strong><small>Kanıt ve güvence görünümü</small></div><div class="diagram-arrow" aria-hidden="true"><i></i></div><div class="diagram-node "><strong>Yönlendirmeyi göster</strong><small>Uzman değerlendirmesi kavramı</small></div></div><div class="diagram-caption"><p>Dallanma, public demodaki üç önceden tanımlanmış örneği gösterir; gerçek klinik uygunluk kriteri veya otomatik güvence kararı değildir.</p><details><summary>Demo uygulama eşlemesi</summary><code>updateClinAssureModel · openClinEvidence · decideClin</code></details></div></div><div class="diagram-view hidden" id="diag-clinassure-network" role="tabpanel" aria-labelledby="diag-clinassure-network-tab"><h4>Mantıksal iletişim</h4><div class="clin-dynamic-topology"><div class="diagram-community" id="dclin-input"><strong>Örnek paket</strong><small>Girdi mevcut</small></div><div class="clin-link" id="dclin-link-a"></div><div class="diagram-community" id="dclin-evidence"><strong>Kanıt görünümü</strong><small id="dclin-evidence-status">Belgeli</small></div><div class="clin-link" id="dclin-link-b"></div><div class="diagram-community" id="dclin-route"><strong id="dclin-route-title">İncelemeye hazır</strong><small id="dclin-route-status">Uzman bekleniyor</small></div></div><p class="diagram-foot">Mantıksal tarayıcı içi etkileşim: seçilen senaryoda yönlendirme baloncuğu ve bağlantı durumu değişir. Fiziksel ağ veya klinik uzman entegrasyonu yoktur.</p><div class="diagram-caption"><p>Bu görünüm gerçek klinik ağ topolojisi yerine mevcut kodun mantıksal etkileşim noktalarını gösterir.</p><details><summary>Demo uygulama eşlemesi</summary><code>HTML controls · updateClinAssureModel · DOM</code></details></div></div><div class="diagram-view hidden" id="diag-clinassure-architecture" role="tabpanel" aria-labelledby="diag-clinassure-architecture-tab"><h4>Mimari topoloji</h4><div class="diagram-layers"><div class="diagram-layer"><span>Etkileşim katmanı</span><div><div class="diagram-node "><strong>Senaryo seçici</strong><small>Hazır kurgusal örnek</small></div><div class="diagram-node "><strong>Aşama inceleme</strong><small>Baloncuk seçimi</small></div></div></div><div class="diagram-layer-arrow" aria-hidden="true">↓</div><div class="diagram-layer"><span>Tarayıcı içi uygulama</span><div><div class="diagram-node "><strong>Sentetik durum eşlemesi</strong><small>Belge, tutarlılık, inceleme</small></div><div class="diagram-node "><strong>Ekran durumları</strong><small>Aşama ve kanıt etiketleri</small></div></div></div><div class="diagram-layer-arrow" aria-hidden="true">↓</div><div class="diagram-layer"><span>Sunum katmanı</span><div><div class="diagram-node "><strong>Güvence akışı</strong><small>Aşama baloncukları</small></div><div class="diagram-node "><strong>Kanıt listesi</strong><small>Durum etiketleri</small></div><div class="diagram-node "><strong>İnceleme kartı</strong><small>Kurgusal yönlendirme</small></div></div></div></div><div class="diagram-caption"><p>Bu topoloji yalnızca public HTML/JS demonstratörü temsil eder. Özgün meta-güvence modeli, eşikler ve araştırma tasarımı bulunmaz.</p><details><summary>Demo uygulama eşlemesi</summary><code>switchTab · updateClinAssureModel · decideClin</code></details></div></div></details>
+<details class="research-context"><summary>Araştırma bağlamı ve mimari yaklaşım</summary><div class="research-details"><article><h4>Problem: yüksek riskli yapay zekâ</h4><p>Bir klinik yapay zekâ modelinin çıktı üretmesi, çıktının güvenilir, açıklanabilir veya uzman incelemesine hazır olduğunu tek başına göstermez.</p></article><article><h4>Yaklaşım: klinik meta-güvence</h4><p>ClinAssure, klinik modelin yerine geçen bir karar modeli değil; model çıktısını ve ona ilişkin güvence kanıtlarını değerlendirme sürecine bağlayan üst katmandır.</p></article><article><h4>Araştırılan etkiler</h4><p>Kanıt eksikliklerinin görünür hale gelmesi, açıklanabilirlik, izlenebilirlik ve insan denetimine yönlendirmenin desteklenmesi. Bu demo klinik etkinlik ölçmez.</p></article></div><div class="lab-panel"><h3>Karaciğer nakli karar desteği bağlamı</h3><p class="panel-note">Varsayımsal bir karar destek modeli bir çıktı üretir. Burada hastaya veya nakil uygunluğuna dair karar verilmez; yalnızca çıktının incelenebilmesi için gerekli güvence kanıtlarının durumu ele alınır.</p><div class="concept-flow"><div><strong>Klinik yapay zekâ modeli</strong><span>Varsayımsal model çıktısı</span></div><div><strong>Kanıt paketi</strong><span>Kaynak, gerekçe ve değerlendirme belgeleri</span></div><div><strong>Meta-güvence katmanı</strong><span>Kanıta dayalı inceleme hazırlığı</span></div><div><strong>İnsan incelemesi</strong><span>Yetkili uzman değerlendirmesi</span></div></div></div><div class="lab-panel"><h3>Model kalitesi ve güvence aynı şey değildir</h3><div class="wide-table"><table><thead><tr><th>Boyut</th><th>Model değerlendirme sorusu</th><th>Meta-güvence sorusu</th></tr></thead><tbody><tr><td>Performans</td><td>Model nasıl sonuç veriyor?</td><td>Performans kanıtı ve sınırlılıkları belgelenmiş mi?</td></tr><tr><td>Açıklanabilirlik</td><td>Çıktı nasıl açıklanıyor?</td><td>Uzman gerekçeyi inceleyebiliyor mu?</td></tr><tr><td>İzlenebilirlik</td><td>Hangi model ve veri kullanıldı?</td><td>Çıktı ile kanıt belgeleri ilişkilendirilebilir mi?</td></tr><tr><td>İnsan denetimi</td><td>Çıktı nasıl sunuluyor?</td><td>Eksik veya çelişkili kanıtlar görünür mü?</td></tr></tbody></table></div></div></details>
 </section>
 
 <section id="view-quantum" class="hidden p-5 space-y-6">
@@ -1347,31 +1363,12 @@ header .inline-flex{flex:none}
 "Seçilen mimari müdahale": "Chosen architectural action",
 "Beklenen ve gözlenen etkiyi kontrol et": "Check expected against observed effect",
 "Bu şema araştırma probleminin mimari bağlamını anlatır; özgün karar ve doğrulama yönteminin uygulaması değildir.": "This diagram explains the architectural context of the research problem; it does not implement the original decision and verification method.",
-"Yüksek riskli yapay zekâ çıktılarının insan incelemesine sunulmadan önce hangi kanıtların mevcut olduğunun değerlendirilmesini keşfedin.": "Explore how to check which evidence is available before high-risk AI outputs go to human review.",
 "Klinik yapay zekâ çıktılarının anlaşılabilir ve izlenebilir biçimde insan denetimine alınması nasıl desteklenebilir?": "How can we support understandable and traceable human oversight of clinical AI outputs?",
-"Sentetik kanıt senaryosu": "Synthetic evidence scenario",
-"Bir yapay zekâ çıktısı için kanıt paketinin durumunu seçin.": "Choose the state of the evidence package for an AI output.",
-"Kanıt durumu": "Evidence state",
-"Açıklanabilir model · gerekçe belgelenmiş": "Explainable model · reasoning documented",
-"Opak model · gerekçe eksik": "Opaque model · reasoning missing",
-"Model kanıtları çelişkili": "Conflicting model evidence",
-"Güvence ve insan denetimi akışı": "Assurance and human oversight flow",
-"Kanıt paketinin temsili değerlendirme aşamaları.": "Illustrative assessment stages of the evidence package.",
 "Kanıt paketi": "Evidence package",
-"Girdi alındı": "Input received",
-"Belgelendirme": "Documentation",
-"Kanıt tutarlılığı": "Evidence consistency",
 "İnsan denetimi": "Human oversight",
-"Bir güvence baloncuğu seçin": "Select an assurance bubble",
-"Aşamaya tıklayarak kontrolün amacını ve anlık durumunu inceleyin.": "Click a stage to see the purpose of the check and its current state.",
 "Kanıt görünümü": "Evidence view",
-"Model çıktısı kaydı": "Record of model output",
-"Mevcut": "Available",
 "Karar gerekçesi": "Decision reasoning",
-"Kanıtların tutarlılığı": "Consistency of evidence",
 "İnsan değerlendirmesi": "Human assessment",
-"İnceleme yönlendirmesi": "Review routing",
-"Son karar ve klinik değerlendirme yetkili insan uzmanlarına aittir.": "The final decision and clinical assessment belong to authorised human experts.",
 "Model kalitesi ve güvence aynı şey değildir": "Model quality and assurance are not the same thing",
 "Boyut": "Dimension",
 "Model değerlendirme sorusu": "Model evaluation question",
@@ -1387,7 +1384,6 @@ header .inline-flex{flex:none}
 "Çıktı ile kanıt belgeleri ilişkilendirilebilir mi?": "Can the output be linked to the evidence documents?",
 "Çıktı nasıl sunuluyor?": "How is the output presented?",
 "Eksik veya çelişkili kanıtlar görünür mü?": "Is missing or conflicting evidence visible?",
-"Kurgusal meta-güvence gösterimi. Gerçek hasta kaydı, klinik skor, araştırma eşikleri veya klinik karar sistemi içermez.": "Fictional meta-assurance demonstration. It contains no real patient records, clinical scores, research thresholds or clinical decision system.",
 "Belgeli kanıt": "Documented evidence",
 "Eksik kanıt": "Missing evidence",
 "Çelişkili kanıt": "Conflicting evidence",
@@ -1398,7 +1394,6 @@ header .inline-flex{flex:none}
 "Görünüm eşlemesi": "View mapping",
 "Belge ve tutarlılık bilgisi": "Document and consistency information",
 "İnceleme görünümü": "Review view",
-"Aşama renkleri, kanıt listesi, yönlendirme": "Stage colours, evidence list, routing",
 "Hasta, model veya klinik veri alınmaz. Örnek durumlar tarayıcıda hazır metinler olarak çalışır.": "No patient, model or clinical data is taken in. The sample states run in the browser as ready-made text.",
 "Örnek paketi seç": "Choose a sample package",
 "Kullanıcı seçimi": "User choice",
@@ -1654,10 +1649,6 @@ header .inline-flex{flex:none}
 "Gecikmeye hiç tahammülü olmayan hizmet (URLLC). Bağlantı kesilirse araçlar güvenli moda geçer.": "A service that cannot tolerate any delay (URLLC). If the connection is cut, vehicles switch to safe mode.",
 "Binlerce küçük cihazdan veri toplayan hizmet (mMTC).": "A service that collects data from thousands of small devices (mMTC).",
 "%{0} kapasite": "{0}% capacity",
-"Model çıktısı ve ilgili belgelerin incelemeye alınması.": "Taking in the model output and related documents for review.",
-"Model çıktısına ilişkin gerekçenin mevcut olup olmadığının gösterilmesi.": "Showing whether the reasoning behind the model output is available.",
-"Sunulan kanıtların birbiriyle uyumlu olup olmadığının değerlendirilmesi.": "Assessing whether the pieces of evidence agree with each other.",
-"Yetkili uzman incelemesinin ve bekleyen gereksinimlerin görünür hale getirilmesi.": "Making expert review and outstanding requirements visible.",
 "Araç hattında üç belirti birden: tanınmayan bir cihaz, alışılmadık komutlar ve yavaşlama. Kanıt güçlü.": "Three signs at once on the vehicle line: an unknown device, unusual commands and a slowdown. The evidence is strong.",
 "Araç hattında tek belirti: ani trafik artışı. Tanınmayan cihaz yok, yavaşlama yok. Kanıt zayıf.": "Only one sign on the vehicle line: a sudden rise in traffic. No unknown device, no slowdown. The evidence is weak.",
 "Her şey yolunda. Üç hizmet de çalışıyor.": "All is well. All three services are working.",
@@ -1751,16 +1742,6 @@ header .inline-flex{flex:none}
 "Peki ya yanlış alarmsa?": "What if it is a false alarm?",
 "Gerçek saldırıyı dene": "Try the real attack",
 "Sırada ne var?": "What next?",
-"Tutarlı": "Consistent",
-"Uzman incelemesi bekleniyor": "Awaiting expert review",
-"Belge ve kanıt paketi yetkili inceleyenin değerlendirmesine sunulur.": "The document and evidence package goes to an authorised reviewer.",
-"Değerlendirilmedi": "Not assessed",
-"Ek belge bekleniyor": "Awaiting further document",
-"Ek açıklama gerekli": "Further explanation needed",
-"Eksik gerekçe tamamlanmadan paket incelemeye hazır olarak gösterilmez.": "The package is not shown as ready for review until the missing reasoning is supplied.",
-"İkinci inceleme bekleniyor": "Awaiting second review",
-"İkinci inceleme gerekli": "Second review needed",
-"Çelişkili kanıtlar insan incelemesine yönlendirilir; karar açık kalır.": "Conflicting evidence is routed to human review; the decision stays open.",
 "{0} kübitlik tekrar": "{0}-qubit repetition",
 "⏸ Durdur": "⏸ Pause",
 "▶ Yeniden başlat": "▶ Restart",
@@ -1790,7 +1771,120 @@ header .inline-flex{flex:none}
 "{0} · {1} / {2} kübit bozuldu · sonuç yanlış": "{0} · {1} / {2} qubits flipped · wrong result",
 "Hazır": "Ready",
 "Bozuldu": "Flipped",
-"Sağlam": "Intact"
+"Sağlam": "Intact",
+"Senaryo: Model çok başarılı görünüyor. Kurula sunar mısınız?": "Scenario: The model looks very successful. Do you show it to the board?",
+"Bir hastanede karaciğer nakli kurulu toplanacak. Üç yapay zekâ modeli kurula destek olmak için aday. Siz hasta hakkında değil, model hakkında karar veriyorsunuz: çıktısı kurulun önüne gelebilecek kadar iyi belgelenmiş mi?": "A hospital’s liver transplant board is about to meet. Three AI models are candidates to support it. You are not deciding about a patient. You are deciding about a model: is it documented well enough for its output to reach the board?",
+"Bir model dosyası seçin": "Choose a model file",
+"Model dosyaları": "Model files",
+"Kanıtları açın": "Open the evidence",
+"Hepsini aç": "Open all",
+"Kararınızı verin": "Make your decision",
+"Karar seçenekleri": "Decision options",
+"Kurula sun": "Show it to the board",
+"Model çıktısı bugünkü toplantıda kullanılsın.": "Use the model output in today’s meeting.",
+"Eksikleri tamamlat": "Ask for what is missing",
+"Geliştirici ekip eksik belgeleri hazırlasın.": "The development team prepares the missing documents.",
+"Bağımsız uzmana gönder": "Send to an independent expert",
+"Çelişkiyi modeli yapmamış biri incelesin.": "Someone who did not build the model looks into it.",
+"Modeli kullanma": "Do not use the model",
+"Kurul bu model olmadan karar versin.": "The board decides without this model.",
+"Ne oldu?": "What happened?",
+"Açtığınız kanıt": "Evidence you opened",
+"Kurula ulaşan sorun": "Problems that reached the board",
+"Gecikme": "Delay",
+"Neye karar verildi?": "What was decided?",
+"Kararları karşılaştırın": "Compare the decisions",
+"Yüksek başarı, tek başına güven demek değildir. Üç modelin dosyasını açın, kanıtına bakın ve kararınızın sonucunu görün.": "High accuracy alone does not mean trust. Open the files of three models, look at the evidence and see what your decision leads to.",
+"Bu, önceden yazılmış kurgusal bir senaryodur. Modeller, başarı değerleri ve gün sayıları gerçek değildir. Hasta kaydı, laboratuvarın değerlendirme yöntemi veya klinik öneri içermez.": "This is a scripted, fictional scenario. The models, success values and numbers of days are not real. It contains no patient records, no lab assessment method and no clinical advice.",
+"Kanıtlar, sonuç, açıklama": "Evidence, outcome, explanation",
+"Model A": "Model A",
+"En düşük puanlı aday": "Lowest score of the three",
+"Farklı yaş gruplarından hastalarda denenmiş, grup dağılımı yazılı.": "Tested on patients of different age groups, with the group sizes written down.",
+"Hastanenin hasta grubuna benzer bir grupta sınanmış.": "Checked on a group similar to the patients of this hospital.",
+"Her sonucun yanında onu etkileyen bilgiler sıralanıyor.": "Each result lists the information that influenced it.",
+"Az örnek görülen durumlarda yanılabildiği açıkça yazılmış.": "It says openly that it can be wrong in cases with few examples.",
+"Sürüm numarası ve kullanılan veri kaydı belli.": "The version number and the data record are known.",
+"Üç belge de aynı sonucu anlatıyor.": "All three documents tell the same story.",
+"Kurul modeli bilerek kullandı": "The board used the model with open eyes",
+"Kurul modelin neye dayandığını ve nerede yanılabileceğini gördü. Son sözü yine hekimler söyledi.": "The board saw what the model relies on and where it can be wrong. The doctors still had the last word.",
+"Model çıktısı, gerekçesi ve sınırlarıyla birlikte kurula geldi.": "The output reached the board together with its reasons and limits.",
+"Ek bir bedel yok. İnsan değerlendirmesi yine gerekli.": "No extra cost. Human judgement is still needed.",
+"Gereksiz bekleme": "Unnecessary waiting",
+"Eksik belge yoktu. Ekip var olanı yeniden gönderdi.": "Nothing was missing. The team sent the same documents again.",
+"Dosyaya yeni bir bilgi eklenmedi.": "No new information was added to the file.",
+"Kurul on gün boyunca hazır bir araçtan yararlanamadı.": "For ten days the board could not use a tool that was ready.",
+"Uzman aynı sonuca vardı": "The expert reached the same conclusion",
+"Bağımsız uzman bir sorun bulmadı. Ortada çözülecek çelişki yoktu.": "The independent expert found no problem. There was no conflict to resolve.",
+"Dosyaya bir onay daha eklendi.": "One more confirmation was added to the file.",
+"Uzman zamanı, asıl ihtiyacı olan dosyaya ayrılamadı.": "Expert time was taken from a file that needed it more.",
+"İyi belgelenmiş bir araç elendi": "A well-documented tool was dropped",
+"Kurul, güvenle inceleyebileceği bir destekten yoksun kaldı.": "The board lost support it could have examined with confidence.",
+"Model listeden çıktı.": "The model was taken off the list.",
+"Yeni bir aday aramak gerekti.": "A new candidate had to be found.",
+"Model B": "Model B",
+"En yüksek puanlı aday": "Highest score of the three",
+"Geniş bir hasta grubunda denenmiş.": "Tested on a large group of patients.",
+"Belge yok. Bu hastaneye benzer bir grupta denenip denenmediği bilinmiyor.": "No document. It is not known whether it was tested on a group like this hospital’s.",
+"Gerekçe yok. Model yalnızca bir sonuç veriyor.": "No explanation. The model only gives a result.",
+"Genel hata oranı yazılmış.": "The overall error rate is written down.",
+"Sürüm numarası ve veri kaydı belli.": "The version number and the data record are known.",
+"Var olan belgeler birbiriyle uyumlu.": "The documents that exist agree with each other.",
+"Kurul başarıya güvendi, nedenini soramadı": "The board trusted the score but could not ask why",
+"Bir hekim “neden bu sonuç?” diye sordu, cevap yoktu. Modelin bu hastaneye uyup uymadığı da bilinmiyordu.": "A doctor asked “why this result?” and there was no answer. Nobody knew whether the model fits this hospital either.",
+"Dayanağı bilinmeyen bir çıktı toplantıya girdi.": "An output with no known basis entered the meeting.",
+"Toplantı kesildi, modele duyulan güven sarsıldı.": "The meeting was interrupted and trust in the model was damaged.",
+"Eksikler toplantıdan önce kapandı": "The gaps were closed before the meeting",
+"Ekip gerekçeleri ve bu hastaneye uygunluk sınamasını ekledi. Dosya yeniden incelenebilir hâle geldi.": "The team added the explanations and a check for this hospital. The file can now be reviewed again.",
+"İki boş kanıt dolduruldu.": "Two empty pieces of evidence were filled in.",
+"On gün beklendi. Kurul bu sırada model olmadan çalıştı.": "Ten days of waiting. The board worked without the model in the meantime.",
+"Uzman da aynı boşluğu buldu": "The expert found the same gap",
+"Bağımsız uzman, olmayan belgeyi değerlendiremedi ve dosyayı ekibe geri yolladı.": "The independent expert could not assess a document that does not exist and sent the file back to the team.",
+"Eksik doğrulandı ama kapanmadı.": "The gap was confirmed but not closed.",
+"Beş gün geçti, asıl iş hâlâ yapılmadı.": "Five days passed and the real work is still not done.",
+"Giderilebilir bir eksik yüzünden elendi": "Dropped because of a gap that could be fixed",
+"Sorun modelin kendisi değil, belgesiydi. Tamamlanıp tamamlanamayacağı sorulmadı.": "The problem was the paperwork, not the model itself. Nobody asked whether it could be completed.",
+"Model C": "Model C",
+"En çok önerilen aday": "Most recommended",
+"Farklı yaş gruplarından hastalarda denenmiş.": "Tested on patients of different age groups.",
+"Her sonucun yanında kısa bir gerekçe var.": "Each result comes with a short explanation.",
+"Geliştirici “zayıf noktası yok” diyor, dış test ileri yaşta daha çok yanıldığını yazıyor.": "The developer says “no weak spots”; an outside test says it is wrong more often for older patients.",
+"Geliştirici raporu ile dış test aynı şeyi söylemiyor.": "The developer report and the outside test do not say the same thing.",
+"Kurul iki farklı hikâye duydu": "The board heard two different stories",
+"Sunumda “zayıf noktası yok” denildi. Bir üye dış testi hatırlattı ve hangisine inanılacağı bilinemedi.": "The presentation said “no weak spots”. A member brought up the outside test, and nobody knew which one to believe.",
+"Çözülmemiş bir çelişki toplantıya taşındı.": "An unresolved conflict was carried into the meeting.",
+"İleri yaştaki hastalar için uyarı yapılmadan çıktı kullanıldı.": "The output was used without a warning for older patients.",
+"Yeni belge çelişkiyi çözmedi": "A new document did not resolve the conflict",
+"Geliştirici ekip kendi raporunu yineledi. Aynı ekip kendi çelişkisini tarafsız çözemez.": "The development team repeated its own report. A team cannot settle its own conflict neutrally.",
+"Dosya kalınlaştı, soru aynı kaldı.": "The file got thicker; the question stayed the same.",
+"On gün geçti, çelişki hâlâ açık.": "Ten days passed and the conflict is still open.",
+"Çelişki çözüldü, sınır yazıldı": "The conflict was resolved and a limit was written down",
+"Bağımsız uzman dış testi doğruladı. Dosyaya “ileri yaşta dikkatli kullanın” uyarısı eklendi.": "The independent expert confirmed the outside test. A warning was added: “use with care for older patients”.",
+"Kurul artık modelin nerede yanıldığını biliyor.": "The board now knows where the model goes wrong.",
+"Beş gün beklendi.": "Five days of waiting.",
+"Çelişki araştırılmadan elendi": "Dropped without looking into the conflict",
+"Model, sınırı bilinirse çoğu durumda yararlı olabilirdi.": "With its limit known, the model could have been useful in most cases.",
+"Kimlerde denendi?": "Who was it tested on?",
+"Bu hastaneye uyuyor mu?": "Does it fit this hospital?",
+"Sonucun gerekçesi var mı?": "Are its results explained?",
+"Nerede yanılıyor?": "Where does it go wrong?",
+"Hangi sürüm, hangi veri?": "Which version, which data?",
+"Belgeler birbirini tutuyor mu?": "Do the documents agree?",
+"{0} gün": "{0} days",
+"Yok": "None",
+"Var": "Present",
+"Duyurulan başarı: {0} / 100": "Claimed success: {0} / 100",
+"Açmak için tıklayın": "Click to open",
+"{0} / {1} kanıt açıldı · {2} sorun görüldü": "{0} / {1} pieces of evidence opened · {2} problems seen",
+"Henüz hiçbir kanıta bakmadınız. Şimdilik bildiğiniz tek şey duyurulan başarı.": "You have not looked at any evidence yet. All you know is the claimed success.",
+"Karar bekleniyor": "Waiting for a decision",
+"Kanıtlara bakıp bir karar verin. Sonuç burada görünecek.": "Look at the evidence and decide. The outcome appears here.",
+"Kararı verirken {0} sorunu henüz görmemiştiniz. Kalan kanıtları açıp kararınızı yeniden düşünün.": "Problems you have not seen yet: {0}. Open the remaining evidence and think again.",
+"Bütün kanıtlara bakmadan karar verdiniz. Bu kez sorun çıkmadı, ama bunu bilemezdiniz.": "You decided without looking at all the evidence. Nothing was hidden this time, but you could not have known.",
+"Kararınız kanıtla uyumlu. Başka bir dosyada aynı karar yanlış olabilir, deneyin.": "Your decision fits the evidence. The same decision can be wrong for another file; try it.",
+"Kanıtlar başka bir kararı daha iyi destekliyor. Diğer seçenekleri deneyin.": "The evidence supports another decision better. Try the other options.",
+"Sorunlu kanıtlar: {0}": "Evidence with problems: {0}",
+"Açılan {0} kanıtta sorun görülmedi.": "No problems seen in the evidence you opened ({0}).",
+"Kanıta bakılmadı, yalnızca duyurulan başarı görüldü.": "No evidence was checked; only the claimed success was seen."
 }
   </script>
   <script>
@@ -1848,7 +1942,7 @@ header .inline-flex{flex:none}
       if(label){const tag=document.createElement('span');tag.className='dynamic-edge-label';tag.textContent=label;tag.style.left=x+dx/2+'px';tag.style.top=y+dy/2+'px';overlay.appendChild(tag);}
     }
     function moveFromDiagram(){document.getElementById('gossip-destination').value=document.getElementById('dynamic-gossip-target').value;moveDemoNode();updateDynamicGossip();}
-    function changeClinFromDiagram(choice){document.getElementById('clinassure-model-select').value=choice;updateClinAssureModel(choice);}
+    function changeClinFromDiagram(choice){updateClinAssureModel(choice);}
     function updateDynamicGossip(){
       const moving=nodes.filter(n=>n.destination);const active=nodes.filter(n=>n.state==='RUMOR').length;
       document.getElementById('dynamic-gossip-status').textContent=tr('Adım {0} / {1} · {2} aktif · {3} geçiş halinde · {4} tamamlanan geçiş',gStep,GOSSIP_STEPS,active,moving.length,transfers);
@@ -1983,7 +2077,6 @@ header .inline-flex{flex:none}
     let nodes = [];
     let selectedGossipId=null;
     let selectedCyber=null;
-    let selectedClin=null;
     let entropyHistory = [];
 
     function initGossipNodes() {
@@ -2342,14 +2435,6 @@ header .inline-flex{flex:none}
       document.getElementById('cyber-inspector-title').textContent = `${info[0]} · ${CY_STATE[letter][1]} · ${tr('%{0} kapasite',CY_QUALITY[letter])}`;
       document.getElementById('cyber-inspector-text').textContent = info[1];
     }
-    function inspectClin(k){
-      selectedClin=k;
-      const meanings={input:[tr('Kanıt paketi'),tr('Model çıktısı ve ilgili belgelerin incelemeye alınması.')],doc:[tr('Belgelendirme'),tr('Model çıktısına ilişkin gerekçenin mevcut olup olmadığının gösterilmesi.')],consistency:[tr('Kanıt tutarlılığı'),tr('Sunulan kanıtların birbiriyle uyumlu olup olmadığının değerlendirilmesi.')],review:[tr('İnsan denetimi'),tr('Yetkili uzman incelemesinin ve bekleyen gereksinimlerin görünür hale getirilmesi.')]};
-      ['input','doc','consistency','review'].forEach(id=>document.getElementById('stage-'+id).setAttribute('aria-pressed',String(id===k)));
-      document.getElementById('clin-avatar').textContent=meanings[k][0].slice(0,2);
-      document.getElementById('clin-inspector-title').textContent=meanings[k][0]+' · '+document.getElementById('stage-'+k).querySelector('span').textContent;
-      document.getElementById('clin-inspector-text').textContent=meanings[k][1];
-    }
 
 
     // Scripted, fictional incident. One letter per step and service:
@@ -2515,22 +2600,80 @@ header .inline-flex{flex:none}
       c.lineTo(X(end), B); c.lineTo(X(0), B); fadeFill(c, color(p), T, B);
       c.beginPath(); c.arc(X(end), Y(cyberHealth(p, end)), 4.5, 0, 6.29); c.fillStyle = color(p); c.fill();
     }
+    // Scripted, fictional files. Scores and days are invented for the story; there is no assessment method here.
+    const CLIN_Q = ["Kimlerde denendi?", "Bu hastaneye uyuyor mu?", "Sonucun gerekçesi var mı?", "Nerede yanılıyor?", "Hangi sürüm, hangi veri?", "Belgeler birbirini tutuyor mu?"];
+    const CLIN_ACT = { present: 'Kurula sun', complete: 'Eksikleri tamamlat', second: 'Bağımsız uzmana gönder', reject: 'Modeli kullanma' };
+    const CLIN_MARK = { ok: ['✓', 'Var'], miss: ['?', 'Eksik'], conf: ['≠', 'Çelişkili'] };
+    const CLIN = {
+      documented: { name: "Model A", tag: "En düşük puanlı aday", score: 84,
+        evidence: [["ok", "Farklı yaş gruplarından hastalarda denenmiş, grup dağılımı yazılı."], ["ok", "Hastanenin hasta grubuna benzer bir grupta sınanmış."], ["ok", "Her sonucun yanında onu etkileyen bilgiler sıralanıyor."], ["ok", "Az örnek görülen durumlarda yanılabildiği açıkça yazılmış."], ["ok", "Sürüm numarası ve kullanılan veri kaydı belli."], ["ok", "Üç belge de aynı sonucu anlatıyor."]],
+        out: {
+          present: {"kind": "good", "title": "Kurul modeli bilerek kullandı", "text": "Kurul modelin neye dayandığını ve nerede yanılabileceğini gördü. Son sözü yine hekimler söyledi.", "change": "Model çıktısı, gerekçesi ve sınırlarıyla birlikte kurula geldi.", "cost": "Ek bir bedel yok. İnsan değerlendirmesi yine gerekli.", "days": 0},
+          complete: {"kind": "warn", "title": "Gereksiz bekleme", "text": "Eksik belge yoktu. Ekip var olanı yeniden gönderdi.", "change": "Dosyaya yeni bir bilgi eklenmedi.", "cost": "Kurul on gün boyunca hazır bir araçtan yararlanamadı.", "days": 10},
+          second: {"kind": "warn", "title": "Uzman aynı sonuca vardı", "text": "Bağımsız uzman bir sorun bulmadı. Ortada çözülecek çelişki yoktu.", "change": "Dosyaya bir onay daha eklendi.", "cost": "Uzman zamanı, asıl ihtiyacı olan dosyaya ayrılamadı.", "days": 5},
+          reject: {"kind": "warn", "title": "İyi belgelenmiş bir araç elendi", "text": "Kurul, güvenle inceleyebileceği bir destekten yoksun kaldı.", "change": "Model listeden çıktı.", "cost": "Yeni bir aday aramak gerekti.", "days": 20}
+        } },
+      missing: { name: "Model B", tag: "En yüksek puanlı aday", score: 93,
+        evidence: [["ok", "Geniş bir hasta grubunda denenmiş."], ["miss", "Belge yok. Bu hastaneye benzer bir grupta denenip denenmediği bilinmiyor."], ["miss", "Gerekçe yok. Model yalnızca bir sonuç veriyor."], ["ok", "Genel hata oranı yazılmış."], ["ok", "Sürüm numarası ve veri kaydı belli."], ["ok", "Var olan belgeler birbiriyle uyumlu."]],
+        out: {
+          present: {"kind": "bad", "title": "Kurul başarıya güvendi, nedenini soramadı", "text": "Bir hekim “neden bu sonuç?” diye sordu, cevap yoktu. Modelin bu hastaneye uyup uymadığı da bilinmiyordu.", "change": "Dayanağı bilinmeyen bir çıktı toplantıya girdi.", "cost": "Toplantı kesildi, modele duyulan güven sarsıldı.", "days": 0},
+          complete: {"kind": "good", "title": "Eksikler toplantıdan önce kapandı", "text": "Ekip gerekçeleri ve bu hastaneye uygunluk sınamasını ekledi. Dosya yeniden incelenebilir hâle geldi.", "change": "İki boş kanıt dolduruldu.", "cost": "On gün beklendi. Kurul bu sırada model olmadan çalıştı.", "days": 10},
+          second: {"kind": "warn", "title": "Uzman da aynı boşluğu buldu", "text": "Bağımsız uzman, olmayan belgeyi değerlendiremedi ve dosyayı ekibe geri yolladı.", "change": "Eksik doğrulandı ama kapanmadı.", "cost": "Beş gün geçti, asıl iş hâlâ yapılmadı.", "days": 5},
+          reject: {"kind": "warn", "title": "Giderilebilir bir eksik yüzünden elendi", "text": "Sorun modelin kendisi değil, belgesiydi. Tamamlanıp tamamlanamayacağı sorulmadı.", "change": "Model listeden çıktı.", "cost": "Yeni bir aday aramak gerekti.", "days": 20}
+        } },
+      conflicting: { name: "Model C", tag: "En çok önerilen aday", score: 88,
+        evidence: [["ok", "Farklı yaş gruplarından hastalarda denenmiş."], ["ok", "Hastanenin hasta grubuna benzer bir grupta sınanmış."], ["ok", "Her sonucun yanında kısa bir gerekçe var."], ["conf", "Geliştirici “zayıf noktası yok” diyor, dış test ileri yaşta daha çok yanıldığını yazıyor."], ["ok", "Sürüm numarası ve veri kaydı belli."], ["conf", "Geliştirici raporu ile dış test aynı şeyi söylemiyor."]],
+        out: {
+          present: {"kind": "bad", "title": "Kurul iki farklı hikâye duydu", "text": "Sunumda “zayıf noktası yok” denildi. Bir üye dış testi hatırlattı ve hangisine inanılacağı bilinemedi.", "change": "Çözülmemiş bir çelişki toplantıya taşındı.", "cost": "İleri yaştaki hastalar için uyarı yapılmadan çıktı kullanıldı.", "days": 0},
+          complete: {"kind": "warn", "title": "Yeni belge çelişkiyi çözmedi", "text": "Geliştirici ekip kendi raporunu yineledi. Aynı ekip kendi çelişkisini tarafsız çözemez.", "change": "Dosya kalınlaştı, soru aynı kaldı.", "cost": "On gün geçti, çelişki hâlâ açık.", "days": 10},
+          second: {"kind": "good", "title": "Çelişki çözüldü, sınır yazıldı", "text": "Bağımsız uzman dış testi doğruladı. Dosyaya “ileri yaşta dikkatli kullanın” uyarısı eklendi.", "change": "Kurul artık modelin nerede yanıldığını biliyor.", "cost": "Beş gün beklendi.", "days": 5},
+          reject: {"kind": "warn", "title": "Çelişki araştırılmadan elendi", "text": "Model, sınırı bilinirse çoğu durumda yararlı olabilirdi.", "change": "Model listeden çıktı.", "cost": "Yeni bir aday aramak gerekti.", "days": 20}
+        } }
+    };
+    let clinOpen = new Set(), clinDecision = null;
+    const clinTried = { documented: new Set(), missing: new Set(), conflicting: new Set() };
+    const clinProblems = () => CLIN[dynamicClinChoice].evidence.map((e, i) => e[0] === 'ok' ? -1 : i).filter(i => i >= 0);
+    const clinMissed = act => act === 'present' ? clinProblems().length : 0;
+    const clinDays = n => n ? tr('{0} gün', n) : tr('Yok');
     function updateClinAssureModel(choice) {
-      const cases={
-        documented:{doc:['complete',tr('Mevcut')],con:['complete',tr('Tutarlı')],review:['pending',tr('Uzman incelemesi bekleniyor')],title:tr('İnsan incelemesine hazır'),desc:tr('Belge ve kanıt paketi yetkili inceleyenin değerlendirmesine sunulur.'),status:'ready'},
-        missing:{doc:['attention',tr('Eksik')],con:['pending',tr('Değerlendirilmedi')],review:['pending',tr('Ek belge bekleniyor')],title:tr('Ek açıklama gerekli'),desc:tr('Eksik gerekçe tamamlanmadan paket incelemeye hazır olarak gösterilmez.'),status:'attention'},
-        conflicting:{doc:['complete',tr('Mevcut')],con:['attention',tr('Çelişkili')],review:['pending',tr('İkinci inceleme bekleniyor')],title:tr('İkinci inceleme gerekli'),desc:tr('Çelişkili kanıtlar insan incelemesine yönlendirilir; karar açık kalır.'),status:'attention'}
-      };
-      const e=cases[choice];if(!e)return;
-      function stage(id,pair){const el=document.getElementById(id);el.dataset.status=pair[0];el.querySelector('span').textContent=pair[1];}
-      function evidence(id,pair){const el=document.getElementById(id);el.dataset.status=pair[0];el.textContent=pair[1];}
-      stage('stage-input',['complete',tr('Girdi alındı')]);stage('stage-doc',e.doc);stage('stage-consistency',e.con);stage('stage-review',e.review);
-      evidence('ev-doc',e.doc);evidence('ev-con',e.con);evidence('ev-human',e.review);
-      document.getElementById('route-name').textContent=e.title;
-      document.getElementById('route-desc').textContent=e.desc;
-      document.getElementById('route-decision-card').dataset.status=e.status;
-      if(selectedClin)inspectClin(selectedClin);
-      dynamicClinChoice=choice;updateDynamicClin();
+      if (!CLIN[choice]) return;
+      dynamicClinChoice = choice; clinOpen = new Set(); clinDecision = null;
+      renderClin(); updateDynamicClin();
+    }
+    function openClinEvidence(i) { clinOpen.add(i); renderClin(); document.querySelector(`[data-clin-ev="${i}"]`).focus({ preventScroll: true }); }
+    function openAllClin() { CLIN_Q.forEach((_, i) => clinOpen.add(i)); renderClin(); }
+    function decideClin(act) { clinDecision = act; clinTried[dynamicClinChoice].add(act); renderClin(); document.getElementById('clin-outcome').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    function compareAllClin() { Object.keys(CLIN_ACT).forEach(a => clinTried[dynamicClinChoice].add(a)); renderClin(); }
+    function renderClin() {
+      const $ = id => document.getElementById(id), file = CLIN[dynamicClinChoice], problems = clinProblems();
+      const focused = document.activeElement?.dataset?.clinFile;
+      $('clin-files').innerHTML = Object.entries(CLIN).map(([id, f]) => `<button type="button" class="choice policy-card${id === dynamicClinChoice ? ' selected' : ''}" data-clin-file="${id}" aria-pressed="${id === dynamicClinChoice}" onclick="updateClinAssureModel('${id}')"><strong>${tr(f.name)}</strong><span>${tr(f.tag)}</span><span class="clin-score"><i style="width:${f.score}%"></i></span><span>${tr('Duyurulan başarı: {0} / 100', f.score)}</span></button>`).join('');
+      if (focused) document.querySelector(`[data-clin-file="${focused}"]`).focus({ preventScroll: true });
+      $('clin-evidence').innerHTML = CLIN_Q.map((q, i) => {
+        const [state, text] = file.evidence[i], open = clinOpen.has(i), [mark, label] = CLIN_MARK[state];
+        return `<button type="button" class="clin-card" data-clin-ev="${i}" data-state="${open ? state : 'closed'}" aria-expanded="${open}" onclick="openClinEvidence(${i})"><strong>${tr(q)}</strong>${open ? `<b class="clin-mark"><i aria-hidden="true">${mark}</i> ${tr(label)}</b><span>${tr(text)}</span>` : `<span class="clin-hint">${tr('Açmak için tıklayın')}</span>`}</button>`;
+      }).join('');
+      const found = problems.filter(i => clinOpen.has(i)).length;
+      $('clin-open-all').disabled = clinOpen.size === CLIN_Q.length;
+      $('clin-progress').textContent = clinOpen.size ? tr('{0} / {1} kanıt açıldı · {2} sorun görüldü', clinOpen.size, CLIN_Q.length, found) : tr('Henüz hiçbir kanıta bakmadınız. Şimdilik bildiğiniz tek şey duyurulan başarı.');
+      document.querySelectorAll('[data-clin-act]').forEach(b => { const on = b.dataset.clinAct === clinDecision; b.classList.toggle('selected', on); b.setAttribute('aria-pressed', String(on)); });
+      const o = clinDecision && file.out[clinDecision];
+      $('clin-result').dataset.kind = o ? o.kind : 'none';
+      $('clin-result-title').textContent = o ? tr(o.title) : tr('Karar bekleniyor');
+      $('clin-result-text').textContent = o ? tr(o.text) : tr('Kanıtlara bakıp bir karar verin. Sonuç burada görünecek.');
+      $('clin-seen').textContent = `${clinOpen.size} / ${CLIN_Q.length}`;
+      $('clin-missed').textContent = o ? clinMissed(clinDecision) : '–';
+      $('clin-delay').textContent = o ? clinDays(o.days) : '–';
+      const unseen = problems.length - found;
+      $('clin-lesson').textContent = !o ? '' : unseen ? tr('Kararı verirken {0} sorunu henüz görmemiştiniz. Kalan kanıtları açıp kararınızı yeniden düşünün.', unseen) : clinOpen.size < CLIN_Q.length ? tr('Bütün kanıtlara bakmadan karar verdiniz. Bu kez sorun çıkmadı, ama bunu bilemezdiniz.') : o.kind === 'good' ? tr('Kararınız kanıtla uyumlu. Başka bir dosyada aynı karar yanlış olabilir, deneyin.') : tr('Kanıtlar başka bir kararı daha iyi destekliyor. Diğer seçenekleri deneyin.');
+      const names = problems.filter(i => clinOpen.has(i)).map(i => tr(CLIN_Q[i]));
+      const steps = [clinOpen.size ? names.length ? tr('Sorunlu kanıtlar: {0}', names.join(' · ')) : tr('Açılan {0} kanıtta sorun görülmedi.', clinOpen.size) : tr('Kanıta bakılmadı, yalnızca duyurulan başarı görüldü.'), o ? tr(CLIN_ACT[clinDecision]) : null, o && tr(o.change), o && tr(o.cost)];
+      steps.forEach((text, i) => { const el = $('clin-t' + i); el.textContent = text || tr('Henüz belli değil.'); el.parentElement.dataset.known = String(Boolean(text)); });
+      $('clin-table-file').textContent = tr(file.name);
+      $('clin-rows').innerHTML = Object.keys(CLIN_ACT).map(a => {
+        const x = clinTried[dynamicClinChoice].has(a) ? file.out[a] : null;
+        return `<tr class="${a === clinDecision ? 'selected' : ''}"><th scope="row"><i class="policy-dot" data-kind="${x ? x.kind : 'none'}"></i>${tr(CLIN_ACT[a])}</th><td data-label="${tr('Sonuç')}">${x ? tr(x.title) : tr('Henüz denenmedi')}</td><td data-label="${tr('Kurula ulaşan sorun')}">${x ? clinMissed(a) : '–'}</td><td data-label="${tr('Gecikme')}" style="--loss:${x ? x.days * 5 : 0}%">${x ? clinDays(x.days) : '–'}</td></tr>`;
+      }).join('');
     }
     // =========================================================================
     // SIMULATOR: QUANTUM RELIABILITY
@@ -2845,7 +2988,7 @@ header .inline-flex{flex:none}
 
     window.addEventListener('DOMContentLoaded', () => {
       initGossipNodes();
-      updateClinAssureModel('documented');
+      updateClinAssureModel('missing');
       showSecurityExample('observe');
       setQuantumQubits(3);
       const params = new URLSearchParams(window.location.search);

@@ -8,7 +8,7 @@ Bu sayfa dört kavramı temsili senaryolarla gösterir:
 
 - **Gossip Protocol:** Örnek bir ağda yayılımı başlatın, adım adım ilerleyin ve yavaşlatmayı açıp kapatın.
 - **Explainable Cybersecurity:** Kurgusal bir ağ saldırısında dört müdahaleyi deneyin; nedenini, sonucunu ve bedelini karşılaştırın.
-- **ClinAssure:** Örnek kanıt durumunun insan incelemesine nasıl yönlendirilebileceğini görün.
+- **ClinAssure:** Üç kurgusal model dosyasının kanıtlarını açın, karar verin; başarı değerinin neden tek başına yetmediğini görün.
 - **Quantum Reliability:** Gürültülü kübitlerde yedekliliğin doğru sonuç oranına ve kübit maliyetine etkisini deneyin.
 
 Laboratuvar, bölüm ve ekip bilgisi için: [Hakkımızda](https://cigdemavci.github.io/research-lab-demo/?tab=about).
