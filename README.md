@@ -5,7 +5,7 @@
 Bu sayfa dört kavramı temsili senaryolarla gösterir:
 
 - **Gossip Protocol:** Örnek bir ağda yayılımı başlatın, adım adım ilerleyin ve yavaşlatmayı açıp kapatın.
-- **Explainable Cybersecurity:** Kurgusal bir olay için farklı yaklaşımların gerekçelerini inceleyin.
+- **Explainable Cybersecurity:** Kurgusal bir ağ saldırısında dört müdahaleyi deneyin; nedenini, sonucunu ve bedelini karşılaştırın.
 - **ClinAssure:** Örnek kanıt durumunun insan incelemesine nasıl yönlendirilebileceğini görün.
 - **Quantum Reliability:** Gürültülü kübitlerde yedekliliğin doğru sonuç oranına ve kübit maliyetine etkisini deneyin.
 
