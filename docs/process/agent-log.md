@@ -198,3 +198,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0015
+- **Tarih:** 23.12.2026
+- **İstek:** "CheckClin'i yayınla" (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Orta; herkese açık içerik, insan onayı alındı
+- **Dal / PR:** `claude/arayuz-iyilestirme` → `main`, PR yok
+- **Base:** `5e877b7`; head bu kaydı içeren commit
+- **Yapılan:** ClinAssure demosunun görünen adı CheckClin oldu; `?tab=checkclin` eklendi, eski `?tab=clinassure` bağlantısı korundu
+- **Doğrulama:** Beş sekme, iki dil, 1280 ve 390 px; iki bağlantı; betik hatası ve taşma yok
+- **Yapılmayan:** Kod içi `clinassure` kimlikleri ve eski kayıtlar değiştirilmedi
+- **Bekleyen insan kararı:** Yok
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
