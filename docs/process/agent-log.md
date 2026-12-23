@@ -165,7 +165,8 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Yapılan:** Explainable Cybersecurity ve Quantum Reliability demolarına, sahibin verdiği adlarla "Proje sorumlusu" satırı eklendi; Türkçe ve İngilizce
 - **Doğrulama:** İki dil; demo, dil ve taşma testleri
 - **Yapılmayan:** Emotional Gossip ve ClinAssure; adlar henüz bildirilmedi
-- **Bekleyen insan kararı:** Kalan iki ad; `main`'e alınıp yayınlanması
+- **Bekleyen insan kararı:** Kalan iki ad; yayın onayı "tamam yayınla" ile verildi
+- **Düzeltme:** `9c95bf6`, `58def40`, `2d471fb`, `ed265e4` ve `a0fd5a8` commit mesajlarındaki `Refs: LOG-0009` ve oturum bağlantısı yanlıştır; doğru kayıtlar ilk ikisi için LOG-0010, sonraki ikisi için LOG-0011, sonuncusu için LOG-0012'dir
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
