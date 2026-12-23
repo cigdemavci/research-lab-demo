@@ -128,12 +128,12 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
 
-## LOG-0009
+## LOG-0010
 - **Tarih:** 23.12.2026
 - **İstek:** "eğitim amaçlı company confidental olarak güncelleyelim" (depo sahibi, sohbet üzerinden)
 - **Risk / otonomi:** Düşük; yayın öncesi insan onayı gerekir
 - **Dal / PR:** `claude/quantum-diagrams`, PR yok
-- **Base:** `9f4ba0e` (LOG-0008, yayında); head bu kaydı içeren commit
+- **Base:** `9f4ba0e` (LOG-0009, yayında); head bu kaydı içeren commit
 - **Yapılan:** Demo uyarısına ve README'ye Türkçe ve İngilizce "eğitim amaçlı" ifadesi eklendi; "company confidential" cümlesi değişmedi
 - **Doğrulama:** İki dil; demo, dil ve taşma testleri
 - **Yapılmayan:** Hukuki inceleme
