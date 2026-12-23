@@ -170,3 +170,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0013
+- **Tarih:** 23.12.2026
+- **İstek:** Emotional Gossip proje sorumlusunun adının eklenmesi (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Orta; herkese açık sayfada kişi adı, yayın öncesi insan onayı gerekir
+- **Dal / PR:** `claude/quantum-diagrams`, PR yok
+- **Base:** `67b03d3` (LOG-0012, yayında); head bu kaydı içeren commit
+- **Yapılan:** Emotional Gossip demosuna sahibin verdiği adla "Proje sorumlusu" satırı eklendi; Türkçe ve İngilizce
+- **Doğrulama:** İki dil; demo, dil ve taşma testleri
+- **Yapılmayan:** ClinAssure; ad henüz bildirilmedi
+- **Bekleyen insan kararı:** ClinAssure sorumlusu; `main`'e alınıp yayınlanması
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
