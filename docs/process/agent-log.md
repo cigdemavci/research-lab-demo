@@ -70,3 +70,18 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0006
+- **Tarih:** 23.12.2026
+- **İstek:** Üniversite, bölüm ve yürütücüyü kısaca anlatan, organizasyon şemasını lab ekibi olarak gösteren "Hakkımızda" sayfası (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Orta; kişi adları herkese açık sayfaya girer, yayın öncesi insan onayı gerekir
+- **Dal / PR:** `claude/quantum-diagrams`, PR yok
+- **Base:** `fb3fea8`; head bu kaydı içeren commit
+- **Yapılan:** Beşinci sekme (`?tab=about`), Türkçe ve İngilizce. Demo uyarısı bu sekmede gizlenir, demolarda görünür.
+- **Kaynaklar:** Ekip: `ise-lab-handbook`, `docs/ise-lab-organization.md` (`75c52de`, durumu "Proposed"). Üniversite, bölüm ve özgeçmiş: etu.edu.tr sayfalarının ve YÖK Atlas'ın arama sonuçlarındaki özetleri; sayfalar bu ortamdan doğrudan açılamadı.
+- **Doğrulama:** İki dil, iki tema, 375, 768 ve 1280 px; demo ve dil testleri; betik hatası ve taşma yok
+- **Yapılmayan:** Ekip üyelerinin onayı alınmadı; dış bağlantılar açılarak denenmedi
+- **Bekleyen insan kararı:** Metnin ve ekip bilgisinin onayı, ardından yayın
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli

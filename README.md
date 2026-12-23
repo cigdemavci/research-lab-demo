@@ -11,6 +11,8 @@ Bu sayfa dört kavramı temsili senaryolarla gösterir:
 - **ClinAssure:** Örnek kanıt durumunun insan incelemesine nasıl yönlendirilebileceğini görün.
 - **Quantum Reliability:** Gürültülü kübitlerde yedekliliğin doğru sonuç oranına ve kübit maliyetine etkisini deneyin.
 
+Laboratuvar, bölüm ve ekip bilgisi için: [Hakkımızda](https://cigdemavci.github.io/research-lab-demo/?tab=about).
+
 Senaryolar, göstergeler ve kararlar gösterim için üretilmiştir. Sayfa gerçek deney verisi, hasta kaydı veya klinik karar sistemi kullanmaz.
 
 **Bu demolar temsilidir, ürün değildir.** Araştırma içeriği şirket gizliliği kapsamındadır (company confidential) ve burada paylaşılmaz.

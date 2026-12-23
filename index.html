@@ -775,6 +775,17 @@ body{font-size:1rem}
 .project-intro h2{background:none!important;color:var(--foreground)!important;font-size:clamp(1.6rem,2.6vw,2.1rem)!important;letter-spacing:-.03em!important;margin:0 0 6px!important}
 .project-intro p{font-size:1rem;color:var(--foreground);max-width:62ch}
 .disclaimer{margin:clamp(14px,2.5vw,32px) clamp(14px,2.5vw,32px) 0;padding:12px 16px;border:1px solid var(--control);border-radius:12px;background:var(--field);font-size:.9375rem;line-height:1.5}
+#view-about{--space:var(--primary);--space-soft:var(--muted-surface)}
+.about-cards h3{font-size:1.125rem;margin-bottom:8px}.about-cards p+p{margin-top:10px}
+.about-links a{display:inline-block;padding:4px 0;margin-right:16px;color:var(--space);font-weight:600;text-underline-offset:3px}
+.org-chart{margin:20px 0 16px;display:grid;justify-items:center}.org-chart ul{list-style:none;padding:0;margin:0}
+.org-card{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid var(--control);border-radius:14px;background:var(--field);text-align:center;font-size:.9375rem;line-height:1.4}
+.org-card strong{font-size:1.0625rem}.org-card small{font-size:.875rem;color:var(--muted-foreground)}
+.org-lead{border:2px solid var(--space);min-width:min(100%,300px);position:relative;margin-bottom:28px}.org-lead::after{content:"";position:absolute;top:100%;left:50%;height:28px;border-left:2px solid var(--control)}
+.org-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}.org-chart>.org-team{border:1px solid var(--control);border-radius:18px;padding:16px}
+.org-guests{width:100%;margin-top:28px;padding:16px;border:1px dashed var(--control);border-radius:18px;text-align:center;position:relative}.org-guests::before{content:"";position:absolute;bottom:100%;left:50%;height:28px;border-left:2px dashed var(--control)}
+.org-guests h4{margin-bottom:12px;font-size:1rem}.org-guests .org-team{grid-template-columns:repeat(2,minmax(0,240px));justify-content:center}
+@media(max-width:750px){.org-team{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.org-chart>.org-team,.org-guests{padding:10px}.org-card{padding:12px 8px}#tab-about-btn{grid-column:1/-1}}
 .how-link{margin-top:6px}.how-link a{display:inline-block;padding:4px 0;color:var(--space);font-weight:600;text-underline-offset:3px}
 .research-question{border:1px solid var(--border)!important;background:var(--card)!important;backdrop-filter:none}
 .lab-panel h3{font-size:1.125rem}.panel-note,.research-details p,.trace-list span,.compare-card p{font-size:.9375rem}
@@ -868,6 +879,10 @@ header .inline-flex{flex:none}
         <button id="tab-quantum-btn" onclick="switchTab('quantum')" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all flex items-center gap-2">
           <span class="nav-icon" aria-hidden="true"></span>
           <span>Quantum Reliability</span>
+        </button>
+        <button id="tab-about-btn" onclick="switchTab('about')" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all flex items-center gap-2">
+          <span class="nav-icon" aria-hidden="true"></span>
+          <span>Hakkımızda</span>
         </button>
       </nav>
         <select id="lang-select" class="lang-control" aria-label="Dil / Language" onchange="chooseLanguage(this.value)"></select>
@@ -1076,6 +1091,16 @@ header .inline-flex{flex:none}
 <p class="public-note">Bilinen bir ders kitabı örneğinin (tekrar kodu) tarayıcıda çalışan sentetik gösterimi. Yalnızca birbirinden bağımsız bit çevirme hatalarını modeller; faz hatalarını, kapı hatalarını ve gerçek kuantum donanımını kapsamaz. Laboratuvarın araştırma yöntemi veya ölçümü değildir.</p>
 
 <details class="research-context"><summary>Araştırma bağlamı ve temel kavramlar</summary><div class="research-details"><article><h4>Problem: gürültü</h4><p>Kübitler çevreleriyle etkileşir; hesaplama sürerken durumları bozulabilir. Aynı devre her çalıştırmada farklı bir sonuç verebilir.</p></article><article><h4>Yaklaşım: yedeklilik</h4><p>Bilgi tek kübit yerine birkaç kübite yayılır. Azınlıkta kalan hatalar, okuma sonunda çoğunluk oyuyla giderilebilir.</p></article><article><h4>İncelenen etkiler</h4><p>Gürültü düzeyi, doğru sonuç oranı ve kullanılan kübit sayısı arasındaki ödünleşim. Gerçek donanım ölçümü sunulmaz.</p></article></div><div class="lab-panel"><h3>Akış</h3><div class="concept-flow"><div><strong>Kodlama</strong><span>Bilgi birden çok kübite yayılır</span></div><div><strong>Gürültü</strong><span>Kübitler birbirinden bağımsız bozulabilir</span></div><div><strong>Ölçüm</strong><span>Her kübit ayrı okunur</span></div><div><strong>Çoğunluk oyu</strong><span>Çoğunluk sonucu belirler</span></div></div></div></details>
+</section>
+
+<section id="view-about" class="hidden p-5 space-y-6">
+<div class="project-intro"><div><h2>Hakkımızda</h2><p>Yazılımların ve sistemlerin güvenilir ve açıklanabilir olması için çalışan bir üniversite araştırma laboratuvarıyız.</p></div><div class="research-question"><strong>Ne soruyoruz?</strong><p>Bir sistem belirsizlik altında çalışırken ona ne kadar güvenebiliriz ve bunu nasıl gösterebiliriz?</p></div></div>
+<div class="research-details about-cards"><article><h3>Üniversitemiz</h3><p>TOBB Ekonomi ve Teknoloji Üniversitesi (TOBB ETÜ), Türkiye Odalar ve Borsalar Birliği’nin desteğiyle 2003’te Ankara’da kurulan bir vakıf üniversitesidir. Ortak eğitim modelinde öğrenciler, dört yıllık lisans eğitiminin yaklaşık bir yılını iş yerinde geçirir.</p></article><article><h3>Bölümümüz</h3><p>Bilgisayar Mühendisliği Bölümü 2004’ten beri lisans eğitimi veriyor; yüksek lisans ve doktora programları da var. Lisans programı MÜDEK tarafından akredite edilmiştir.</p></article><article><h3>Dr. Öğr. Üyesi Çiğdem Avcı</h3><p>Laboratuvarın yürütücüsü. Lisans ve yüksek lisansını ODTÜ Bilgisayar Mühendisliği’nde, doktorasını Wageningen Üniversitesi’nde tamamladı. Avrupa Uzay Ajansı’nda ve TUSAŞ’ta yazılım ürün güvencesi alanında çalıştı.</p><p>Araştırma alanları: yazılım ve sistem tasarımı, açıklanabilir yapay zekâ, yapay zekâ sistemleri için siber güvenlik ve güvenlik kritik yazılımlar.</p><p class="about-links"><a href="https://www.etu.edu.tr/tr/bolum/bilgisayar-muhendisligi/akademik-kadro">Bölüm sayfası</a> <a href="https://scholar.google.com/citations?user=q7Hlqp4AAAAJ">Google Scholar</a></p></article></div>
+<div class="lab-panel"><h3>Lab ekibi</h3><p class="panel-note">Ekip üyeleri eş düzeyde çalışır; her biri bir görevi ve bir araştırma alanını üstlenir.</p>
+<div class="org-chart"><div class="org-card org-lead"><strong>Dr. Çiğdem Avcı</strong><span>Yürütücü</span><small>Araştırma yönü ve akademik gözetim</small></div>
+<ul class="org-team"><li class="org-card"><strong>Ömer</strong><span>Laboratuvar koordinatörü</span><small>Telekom güvencesi</small></li><li class="org-card"><strong>Sualp</strong><span>Takım lideri ve koordinatör yardımcısı</span><small>Dağıtık protokol güvencesi</small></li><li class="org-card"><strong>Adil</strong><span>Kalite güvence lideri</span><small>Dağıtık protokol güvencesi</small></li><li class="org-card"><strong>Murat Can</strong><span>Sistem mühendisliği ve yazılım Ar-Ge lideri</span><small>Tasarım güvencesi</small></li><li class="org-card"><strong>Berke</strong><span>Yapay zekâ Ar-Ge lideri</span><small>Kuantum güvencesi</small></li><li class="org-card"><strong>Elif Naz</strong><span>Proje önerileri koordinatörü</span><small>Kuantum güvencesi</small></li></ul>
+<div class="org-guests"><h4>Konuk araştırmacılar</h4><ul class="org-team"><li class="org-card"><strong>Hande</strong><span>Araştırma iş birliği</span></li><li class="org-card"><strong>Berkay</strong><span>Araştırma iş birliği</span></li></ul></div></div>
+<p class="panel-note">Öğrenciler kendi araştırma projelerini tek başına veya ekip kurarak yürütebilir. Projeler ortak altyapıyı ve araştırma ilkelerini kullanır.</p></div>
 </section>
 
     </main>
@@ -1567,6 +1592,35 @@ header .inline-flex{flex:none}
 "Bu demolar temsilidir, ürün değildir.": "These demos are illustrative and are not products.",
 "Araştırma içeriği şirket gizliliği kapsamındadır (company confidential) ve burada paylaşılmaz.": "The underlying research is company confidential and is not shared here.",
 "Araştırma demoları": "Research demos",
+"Hakkımızda": "About us",
+"Yazılımların ve sistemlerin güvenilir ve açıklanabilir olması için çalışan bir üniversite araştırma laboratuvarıyız.": "We are a university research lab working to make software and systems trustworthy and explainable.",
+"Ne soruyoruz?": "What do we ask?",
+"Bir sistem belirsizlik altında çalışırken ona ne kadar güvenebiliriz ve bunu nasıl gösterebiliriz?": "How far can we trust a system that works under uncertainty, and how can we show it?",
+"Üniversitemiz": "Our university",
+"TOBB Ekonomi ve Teknoloji Üniversitesi (TOBB ETÜ), Türkiye Odalar ve Borsalar Birliği’nin desteğiyle 2003’te Ankara’da kurulan bir vakıf üniversitesidir. Ortak eğitim modelinde öğrenciler, dört yıllık lisans eğitiminin yaklaşık bir yılını iş yerinde geçirir.": "TOBB University of Economics and Technology (TOBB ETU) is a foundation university established in Ankara in 2003 with the support of the Union of Chambers and Commodity Exchanges of Türkiye. In its cooperative education model, students spend about one year of their four-year degree in the workplace.",
+"Bölümümüz": "Our department",
+"Bilgisayar Mühendisliği Bölümü 2004’ten beri lisans eğitimi veriyor; yüksek lisans ve doktora programları da var. Lisans programı MÜDEK tarafından akredite edilmiştir.": "The Department of Computer Engineering has offered its undergraduate programme since 2004 and also has master’s and PhD programmes. The undergraduate programme is accredited by MÜDEK, the Turkish engineering accreditation body.",
+"Dr. Öğr. Üyesi Çiğdem Avcı": "Asst. Prof. Dr. Çiğdem Avcı",
+"Laboratuvarın yürütücüsü. Lisans ve yüksek lisansını ODTÜ Bilgisayar Mühendisliği’nde, doktorasını Wageningen Üniversitesi’nde tamamladı. Avrupa Uzay Ajansı’nda ve TUSAŞ’ta yazılım ürün güvencesi alanında çalıştı.": "Principal investigator of the lab. Bachelor’s and master’s degrees in Computer Engineering from Middle East Technical University, PhD from Wageningen University. Previously worked in software product assurance at the European Space Agency and Turkish Aerospace.",
+"Araştırma alanları: yazılım ve sistem tasarımı, açıklanabilir yapay zekâ, yapay zekâ sistemleri için siber güvenlik ve güvenlik kritik yazılımlar.": "Research areas: software and system design, explainable AI, cybersecurity for AI systems and safety-critical software.",
+"Bölüm sayfası": "Department page",
+"Lab ekibi": "Lab team",
+"Ekip üyeleri eş düzeyde çalışır; her biri bir görevi ve bir araştırma alanını üstlenir.": "Team members work as peers; each takes on a role and a research area.",
+"Yürütücü": "Principal investigator",
+"Araştırma yönü ve akademik gözetim": "Research direction and academic oversight",
+"Laboratuvar koordinatörü": "Lab coordinator",
+"Telekom güvencesi": "Telecom assurance",
+"Kalite güvence lideri": "QA lead",
+"Dağıtık protokol güvencesi": "Distributed protocol assurance",
+"Takım lideri ve koordinatör yardımcısı": "Team lead and deputy lab coordinator",
+"Sistem mühendisliği ve yazılım Ar-Ge lideri": "Systems engineering and software engineering R&D lead",
+"Tasarım güvencesi": "Design assurance",
+"Yapay zekâ Ar-Ge lideri": "AI R&D lead",
+"Kuantum güvencesi": "Quantum assurance",
+"Proje önerileri koordinatörü": "Project proposal coordinator",
+"Konuk araştırmacılar": "Guest researchers",
+"Araştırma iş birliği": "Research collaboration",
+"Öğrenciler kendi araştırma projelerini tek başına veya ekip kurarak yürütebilir. Projeler ortak altyapıyı ve araştırma ilkelerini kullanır.": "Students can lead their own research projects, alone or with a team. Projects share the same infrastructure and research practices.",
 "Adım {0} / {1} · {2} aktif · {3} geçiş halinde · {4} tamamlanan geçiş": "Step {0} / {1} · {2} active · {3} moving · {4} completed moves",
 "{0} düğüm": "{0} node(s)",
 "Şu anda topluluklar arası geçiş yok.": "No nodes are moving between communities right now.",
@@ -1881,7 +1935,7 @@ header .inline-flex{flex:none}
     }
     // Tab Switching Logic
     function switchTab(tabId) {
-      ['gossip', 'cyber', 'clinassure', 'quantum'].forEach(id => {
+      ['gossip', 'cyber', 'clinassure', 'quantum', 'about'].forEach(id => {
         const selected = id === tabId;
         const btn = document.getElementById(`tab-${id}-btn`);
         btn.classList.toggle('active', selected);
@@ -1894,6 +1948,7 @@ header .inline-flex{flex:none}
       else pauseQuantumSim();
       if(tabId!=='cyber')stopCyberAuto();
       if(tabId==='cyber')renderCyberIncident();else if(tabId==='clinassure')updateDynamicClin();
+      document.querySelector('.disclaimer').hidden = tabId === 'about';
       drawHero();
       // Keep the address bar shareable: it always names the visible demo.
       const url = new URL(window.location.href);
@@ -2795,7 +2850,7 @@ header .inline-flex{flex:none}
       setQuantumQubits(3);
       const params = new URLSearchParams(window.location.search);
       const initialTab = params.get('tab') || 'gossip';
-      switchTab(['gossip','cyber','clinassure','quantum'].includes(initialTab)?initialTab:'gossip');
+      switchTab(['gossip','cyber','clinassure','quantum','about'].includes(initialTab)?initialTab:'gossip');
       setLabTheme(document.documentElement.dataset.labTheme);
       setHeroMotion(heroMoving);
       if (heroMoving) heroAutoStop = setTimeout(() => setHeroMotion(false), 5000);
