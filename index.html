@@ -324,7 +324,22 @@
     @media (prefers-reduced-motion: reduce) {*,*::before,*::after{animation:none!important;transition:none!important}}
     @media(max-width:800px){.project-intro,.demo-grid{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.graph-node{font-size:.75rem}.lab-panel{padding:14px}}
 
-  .research-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.research-details article{padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px}.research-details h4{font-size:.88rem;margin-bottom:6px;color:var(--foreground)}.research-details p{font-size:.8rem;line-height:1.6;color:var(--muted-foreground)}.concept-flow{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin-top:12px}.concept-flow>div{flex:1 1 125px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.8rem}.concept-flow>div strong{display:block;color:#60a5fa;margin-bottom:5px}.concept-flow>div span{font-size:.75rem;color:var(--muted-foreground)}.node-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.node-controls select{border:1px solid var(--border);background:var(--card);padding:7px;border-radius:8px}.research-details article,.concept-flow>div{min-width:0}.node-controls label{font-size:.8rem}.lab-panel table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px}.lab-panel th,.lab-panel td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}.lab-panel th{font-size:.75rem;color:var(--muted-foreground)}.lab-panel td:first-child{font-weight:650}.wide-table{overflow:auto}.compare{grid-template-columns:repeat(4,minmax(0,1fr))}.graph-node[data-state="restricted"] .dot{background:#f43f5e}@media(max-width:800px){.research-details,.compare{grid-template-columns:1fr}.lab-panel th,.lab-panel td{padding:8px 5px;font-size:.72rem;overflow-wrap:anywhere}.lab-panel table{table-layout:fixed}}.scenario-controls select{max-width:100%}</style>
+  .research-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.research-details article{padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px}.research-details h4{font-size:.88rem;margin-bottom:6px;color:var(--foreground)}.research-details p{font-size:.8rem;line-height:1.6;color:var(--muted-foreground)}.concept-flow{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin-top:12px}.concept-flow>div{flex:1 1 125px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.8rem}.concept-flow>div strong{display:block;color:#60a5fa;margin-bottom:5px}.concept-flow>div span{font-size:.75rem;color:var(--muted-foreground)}.node-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.node-controls select{border:1px solid var(--border);background:var(--card);padding:7px;border-radius:8px}.research-details article,.concept-flow>div{min-width:0}.node-controls label{font-size:.8rem}.lab-panel table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px}.lab-panel th,.lab-panel td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}.lab-panel th{font-size:.75rem;color:var(--muted-foreground)}.lab-panel td:first-child{font-weight:650}.wide-table{overflow:auto}.compare{grid-template-columns:repeat(4,minmax(0,1fr))}.graph-node[data-state="restricted"] .dot{background:#f43f5e}@media(max-width:800px){.research-details,.compare{grid-template-columns:1fr}.lab-panel th,.lab-panel td{padding:8px 5px;font-size:.72rem;overflow-wrap:anywhere}.lab-panel table{table-layout:fixed}}.scenario-controls select{max-width:100%}
+    @media(min-width:1180px){header nav{flex:none;flex-wrap:nowrap}header .tab-btn{padding-left:10px;padding-right:10px;white-space:nowrap}}
+    .q-chart{height:260px}
+    .q-circuit{width:100%;max-height:330px;display:block;margin-top:12px}
+    .q-circuit text{font-size:13px;fill:var(--foreground);text-anchor:middle;dominant-baseline:central}
+    .q-circuit .muted{fill:var(--muted-foreground);font-size:12px}
+    .q-circuit .wire{stroke:var(--muted-foreground);stroke-width:1.2}
+    .q-circuit .box{fill:var(--card);stroke:var(--muted-foreground)}
+    .q-circuit .err{fill:rgba(244,63,94,.2);stroke:#f43f5e}
+    .q-circuit .ok{fill:rgba(59,130,246,.2);stroke:#3b82f6}
+    .q-circuit .cnot{stroke:#a855f7;stroke-width:1.5;fill:none}
+    .q-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .q-slider{flex:1 1 220px;accent-color:#2563eb}
+    #view-quantum .compare{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #qrel-card[data-state="err"]{border-left-color:#f43f5e}
+    @media(max-width:800px){.q-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#view-quantum .compare{grid-template-columns:1fr}}</style>
 </head>
 <body class="bg-transparent text-[var(--foreground)] antialiased p-3 md:p-6">
 
@@ -356,6 +371,10 @@
         <button id="tab-clinassure-btn" onclick="switchTab('clinassure')" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all flex items-center gap-2">
           <span>🏥</span>
           <span>ClinAssure (Liver Transplant)</span>
+        </button>
+        <button id="tab-quantum-btn" onclick="switchTab('quantum')" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all flex items-center gap-2">
+          <span>⚛️</span>
+          <span>Quantum Reliability</span>
         </button>
       </nav>
     </header>
@@ -536,6 +555,22 @@
 <div class="lab-panel"><h3>Model kalitesi ve güvence aynı şey değildir</h3><div class="wide-table"><table><thead><tr><th>Boyut</th><th>Model değerlendirme sorusu</th><th>Meta-güvence sorusu</th></tr></thead><tbody><tr><td>Performans</td><td>Model nasıl sonuç veriyor?</td><td>Performans kanıtı ve sınırlılıkları belgelenmiş mi?</td></tr><tr><td>Açıklanabilirlik</td><td>Çıktı nasıl açıklanıyor?</td><td>Uzman gerekçeyi inceleyebiliyor mu?</td></tr><tr><td>İzlenebilirlik</td><td>Hangi model ve veri kullanıldı?</td><td>Çıktı ile kanıt belgeleri ilişkilendirilebilir mi?</td></tr><tr><td>İnsan denetimi</td><td>Çıktı nasıl sunuluyor?</td><td>Eksik veya çelişkili kanıtlar görünür mü?</td></tr></tbody></table></div></div><p class="public-note">Kurgusal meta-güvence gösterimi. Gerçek hasta kaydı, klinik skor, araştırma eşikleri veya klinik karar sistemi içermez.</p>
 </section>
 
+<section id="view-quantum" class="hidden p-5 space-y-6">
+<div class="project-intro"><div><div class="eyebrow" lang="en">Reliable quantum software</div><h2>Quantum Reliability</h2><p>Gürültülü kübitlerle çalışan bir hesaplamanın sonucuna ne kadar güvenebiliriz? Yedekliliğin güvenilirliğe etkisini ve maliyetini gözlemleyin.</p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Kuantum sistemlerinde güvenilirlik, kaynak maliyeti dengelenerek nasıl artırılabilir ve açıklanabilir?</p></div></div>
+<div class="research-details"><article><h4>Problem · Noise</h4><p>Kübitler çevreleriyle etkileşir; hesaplama sürerken durumları bozulabilir. Aynı devre her çalıştırmada farklı bir sonuç verebilir.</p></article><article><h4>Yaklaşım · Redundancy</h4><p>Bilgi tek kübit yerine birkaç kübite yayılır. Azınlıkta kalan hatalar, okuma sonunda çoğunluk oyuyla giderilebilir.</p></article><article><h4>İncelenen etkiler</h4><p>Gürültü düzeyi, doğru sonuç oranı ve kullanılan kübit sayısı arasındaki ödünleşim. Gerçek donanım ölçümü sunulmaz.</p></article></div>
+<div class="lab-panel"><h3>Senaryo: bir bitlik bilgiyi koruma</h3><p class="panel-note">Kübit |0⟩ durumunda hazırlanır, gürültülü ortamdan geçer ve okunur. Doğru sonuç 0’dır.</p>
+<div class="scenario-controls" role="group" aria-label="Koruma seçenekleri"><button class="choice" data-qubits="1" onclick="setQuantumQubits(1)">Korumasız</button><button class="choice" data-qubits="3" onclick="setQuantumQubits(3)">3 kübitlik tekrar</button><button class="choice" data-qubits="5" onclick="setQuantumQubits(5)">5 kübitlik tekrar</button></div>
+<div class="scenario-controls"><label for="q-noise" class="text-xs font-medium">Kübit başına hata olasılığı</label><input id="q-noise" class="q-slider" type="range" min="0" max="50" value="20" oninput="setQuantumNoise(this.value)"><b id="q-noise-val" class="nowrap text-sm"></b></div>
+<div class="scenario-controls"><button id="q-play-btn" onclick="toggleQuantumSim()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition">▶ Başlat</button><button id="q-step-btn" class="choice" onclick="stepQuantumSim()">Tek deneme</button><button class="choice" onclick="resetQuantumSim()">Sıfırla</button><span id="q-step-badge" class="status"></span></div></div>
+<div class="demo-grid"><div class="lab-panel"><h3>Devre · son deneme</h3><p class="panel-note">X işareti, gürültünün çevirdiği kübiti gösterir.</p><svg id="q-circuit" class="q-circuit" role="img" aria-label="Son denemenin devre şeması"></svg><div id="qrel-card" class="route-card text-sm"></div></div>
+<div class="lab-panel"><h3>Doğru sonuç oranı (%) • canlı demo</h3><p class="panel-note">Kesikli çizgiler, bu basit modelin beklenen değerleridir.</p><div class="q-chart w-full mt-3"><canvas id="quantumChart" class="w-full h-full" role="img" aria-label="Deneme sayısına göre korumasız ve seçilen yaklaşımın doğru sonuç oranı"></canvas></div><div class="flex flex-wrap items-center gap-4 mt-2 text-xs text-[var(--muted-foreground)]"><span class="flex items-center gap-1.5"><span class="w-2.5 h-1 dot-active rounded"></span> Korumasız</span><span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-blue-500 rounded"></span> <span id="q-legend"></span></span><span>Yatay eksen: deneme</span></div></div></div>
+<div class="q-kpis"><div class="compare-card"><p>Korumasız</p><h3 id="q-kpi-raw" class="text-active">—</h3><p>Gözlenen doğru oranı</p></div><div class="compare-card"><p>Seçilen yaklaşım</p><h3 id="q-kpi-code" class="text-blue-500">—</h3><p>Gözlenen doğru oranı</p></div><div class="compare-card"><p>Giderilen hata</p><h3 id="q-kpi-fixed" class="">—</h3><p>Kübit bozuldu, sonuç doğru kaldı</p></div><div class="compare-card"><p>Kullanılan kübit</p><h3 id="q-kpi-cost" class="">—</h3><p>Bir bitlik bilgi için</p></div></div>
+<div class="demo-grid"><div class="lab-panel"><h3>Alternatif yaklaşımlar</h3><div class="compare"><div class="compare-card" data-qcompare="1"><h4>Korumasız</h4><span class="status">Kaynak öncelikli</span><p>En az kübit; her hata sonuca yansır.</p></div><div class="compare-card" data-qcompare="3"><h4>3 kübitlik tekrar</h4><span class="status">Dengeli</span><p>Tek kübit hatasını giderir; 3 kat kübit kullanır.</p></div><div class="compare-card" data-qcompare="5"><h4>5 kübitlik tekrar</h4><span class="status">Güvenilirlik öncelikli</span><p>İki kübite kadar hatayı giderir; 5 kat kübit kullanır.</p></div></div></div>
+<div class="lab-panel"><h3>Kararın açıklanabilirlik izi</h3><ol class="trace-list" aria-live="polite"><li><strong>Gözlem</strong><span id="q-why-noise"></span></li><li><strong>Seçilen yaklaşım</strong><span id="q-why-choice"></span></li><li><strong>Beklenen etki</strong><span id="q-why-effect"></span></li><li><strong>Sınırlılık</strong><span id="q-why-limit"></span></li></ol></div></div>
+<div class="lab-panel"><h3>Akış</h3><div class="concept-flow"><div><strong>Encoding</strong><span>Bilgi birden çok kübite yayılır</span></div><div><strong>Noise</strong><span>Kübitler birbirinden bağımsız bozulabilir</span></div><div><strong>Measurement</strong><span>Her kübit ayrı okunur</span></div><div><strong>Majority vote</strong><span>Çoğunluk sonucu belirler</span></div></div></div>
+<p class="public-note">Bilinen bir ders kitabı örneğinin (tekrar kodu) tarayıcıda çalışan sentetik gösterimi. Yalnızca birbirinden bağımsız bit çevirme hatalarını modeller; faz hatalarını, kapı hatalarını ve gerçek kuantum donanımını kapsamaz. Laboratuvarın araştırma yöntemi veya ölçümü değildir.</p>
+</section>
+
     <!-- Footer -->
     <footer class="p-4 border-t border-[var(--border)] bg-[var(--sidebar)] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
       <div>TOBB Ekonomi ve Teknoloji Üniversitesi • Bilgisayar Mühendisliği Bölümü</div>
@@ -551,7 +586,7 @@
   <script>
     // Tab Switching Logic
     function switchTab(tabId) {
-      ['gossip', 'cyber', 'clinassure'].forEach(id => {
+      ['gossip', 'cyber', 'clinassure', 'quantum'].forEach(id => {
         const selected = id === tabId;
         const btn = document.getElementById(`tab-${id}-btn`);
         btn.classList.toggle('active', selected);
@@ -560,6 +595,8 @@
       });
       if (tabId === 'gossip') renderGossip();
       else pauseGossipSim();
+      if (tabId === 'quantum') renderQuantum();
+      else pauseQuantumSim();
       // Keep the address bar shareable: it always names the visible demo.
       const url = new URL(window.location.href);
       url.searchParams.set('tab', tabId);
@@ -931,16 +968,180 @@
       document.getElementById('route-desc').textContent=e.desc;
       document.getElementById('route-decision-card').dataset.status=e.status;
     }
+    // =========================================================================
+    // SIMULATOR: QUANTUM RELIABILITY
+    // Textbook repetition code with independent bit flips; not a lab method.
+    // =========================================================================
+    const Q_SHOTS = 200;
+    let qQubits = 3, qNoise = 0.2, qTimer = null;
+    let qStats, qHistory, qLast;
+
+    // Probability that a majority of n independent qubits stays correct.
+    function expectedReliability(n, p) {
+      let total = 0;
+      for (let k = 0; k <= (n - 1) / 2; k++) {
+        let ways = 1;
+        for (let i = 0; i < k; i++) ways = ways * (n - i) / (i + 1);
+        total += ways * p ** k * (1 - p) ** (n - k);
+      }
+      return total;
+    }
+
+    function percent(x) { return '%' + (x * 100).toFixed(1).replace('.', ','); }
+    function quantumName() { return qQubits === 1 ? 'Korumasız' : `${qQubits} kübitlik tekrar`; }
+
+    function setQuantumQubits(n) {
+      qQubits = n;
+      document.querySelectorAll('[data-qubits]').forEach(b => {
+        const on = Number(b.dataset.qubits) === n;
+        b.classList.toggle('selected', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      document.querySelectorAll('[data-qcompare]').forEach(c => c.classList.toggle('selected', Number(c.dataset.qcompare) === n));
+      clearQuantumStats();
+    }
+
+    function setQuantumNoise(value) {
+      qNoise = Number(value) / 100;
+      clearQuantumStats();
+    }
+
+    // Results from different settings must not be mixed, so every change starts over.
+    function clearQuantumStats() {
+      qStats = { shots: 0, raw: 0, code: 0, fixed: 0 };
+      qHistory = [];
+      qLast = null;
+      renderQuantum();
+    }
+
+    function resetQuantumSim() {
+      pauseQuantumSim();
+      clearQuantumStats();
+    }
+
+    function toggleQuantumSim() {
+      if (qTimer) { pauseQuantumSim(); return; }
+      if (qStats.shots >= Q_SHOTS) clearQuantumStats();
+      qTimer = setInterval(stepQuantumSim, 80);
+      renderQuantum();
+    }
+
+    function pauseQuantumSim() {
+      if (!qTimer) return;
+      clearInterval(qTimer);
+      qTimer = null;
+      renderQuantum();
+    }
+
+    function stepQuantumSim() {
+      if (qStats.shots >= Q_SHOTS) return;
+      const flips = Array.from({ length: qQubits }, () => Math.random() < qNoise);
+      const count = flips.filter(Boolean).length;
+      const correct = count <= (qQubits - 1) / 2;
+      qLast = { flips, count, correct };
+      qStats.shots++;
+      // The first qubit alone is the unprotected reference under the same noise.
+      if (!flips[0]) qStats.raw++;
+      if (correct) qStats.code++;
+      if (correct && count > 0) qStats.fixed++;
+      qHistory.push({ raw: qStats.raw / qStats.shots, code: qStats.code / qStats.shots });
+      if (qStats.shots >= Q_SHOTS) { clearInterval(qTimer); qTimer = null; }
+      renderQuantum();
+    }
+
+    function renderQuantum() {
+      const set = (id, text) => { const el = document.getElementById(id); if (el.textContent !== text) el.textContent = text; };
+      const { shots, raw, code, fixed } = qStats, done = shots >= Q_SHOTS;
+      const expected = expectedReliability(qQubits, qNoise), base = 1 - qNoise;
+      set('q-noise-val', '%' + Math.round(qNoise * 100));
+      set('q-play-btn', qTimer ? '⏸ Durdur' : done ? '▶ Yeniden başlat' : shots ? '▶ Devam et' : '▶ Başlat');
+      document.getElementById('q-step-btn').disabled = done;
+      set('q-step-badge', `Deneme: ${shots} / ${Q_SHOTS}`);
+      set('q-legend', quantumName());
+      set('q-kpi-raw', shots ? percent(raw / shots) : '—');
+      set('q-kpi-code', shots ? percent(code / shots) : '—');
+      set('q-kpi-fixed', String(fixed));
+      set('q-kpi-cost', String(qQubits));
+      set('q-why-noise', `Her kübit %${Math.round(qNoise * 100)} olasılıkla bozuluyor.`);
+      set('q-why-choice', qQubits === 1 ? 'Bilgi tek kübitte tutulur; ek kaynak kullanılmaz.' : `Bilgi ${qQubits} kübite yayılır ve çoğunluk oyu alınır.`);
+      set('q-why-effect', qQubits === 1 ? `Beklenen doğru sonuç oranı ${percent(base)}.` : `Beklenen doğru sonuç oranı ${percent(base)} yerine ${percent(expected)}.`);
+      set('q-why-limit', qQubits === 1 ? 'Hata fark edilmez ve doğrudan sonuca yansır.'
+        : qNoise >= 0.5 ? 'Hata olasılığı %50 olduğunda yedeklilik hiçbir kazanç sağlamaz.'
+        : `Aynı anda ${(qQubits + 1) / 2} veya daha çok kübit bozulursa sonuç yanlış olur.`);
+      const card = document.getElementById('qrel-card');
+      card.dataset.state = qLast && !qLast.correct ? 'err' : 'ok';
+      set('qrel-card', !qLast ? 'Henüz deneme yapılmadı. Başlatın veya tek deneme çalıştırın.'
+        : qLast.count === 0 ? 'Hiçbir kübit bozulmadı; sonuç doğru.'
+        : qLast.correct ? `${qQubits} kübitten ${qLast.count} tanesi bozuldu; çoğunluk oyu hatayı giderdi.`
+        : qQubits === 1 ? 'Kübit bozuldu; sonuç yanlış.'
+        : `${qQubits} kübitten ${qLast.count} tanesi bozuldu; çoğunluk yanıldı, sonuç yanlış.`);
+      drawQuantumCircuit();
+      drawQuantumChart();
+    }
+
+    function drawQuantumCircuit() {
+      const n = qQubits, gap = 44, top = 48, h = top + (n - 1) * gap + 34, mid = top + (n - 1) * gap / 2;
+      const y = i => top + i * gap;
+      const box = (x, cy, w, text, cls = 'box') => `<rect class="box" x="${x - w / 2}" y="${cy - 14}" width="${w}" height="28" rx="6"/><rect class="${cls}" x="${x - w / 2}" y="${cy - 14}" width="${w}" height="28" rx="6"/><text x="${x}" y="${cy}">${text}</text>`;
+      let g = `<text class="muted" x="${n > 1 ? 95 : 0}" y="14">${n > 1 ? 'Kodlama' : ''}</text><text class="muted" x="190" y="14">Gürültü</text><text class="muted" x="270" y="14">Ölçüm</text><text class="muted" x="355" y="14">Sonuç</text>`;
+      for (let i = 0; i < n; i++) {
+        const flipped = qLast?.flips[i];
+        g += `<line class="wire" x1="40" y1="${y(i)}" x2="270" y2="${y(i)}"/><line class="wire" x1="284" y1="${y(i)}" x2="334" y2="${mid}"/><text x="22" y="${y(i)}">|0⟩</text>`;
+        if (i > 0) {
+          const x = 60 + i * (n === 3 ? 24 : 16);
+          g += `<g class="cnot"><line x1="${x}" y1="${y(0)}" x2="${x}" y2="${y(i) + 7}"/><circle cx="${x}" cy="${y(i)}" r="7"/><circle cx="${x}" cy="${y(0)}" r="3" fill="#a855f7"/></g>`;
+        }
+        g += box(190, y(i), 30, flipped ? 'X' : '·', flipped ? 'err' : 'box');
+        g += box(270, y(i), 28, qLast ? (flipped ? '1' : '0') : 'M', flipped ? 'err' : 'box');
+      }
+      g += box(355, mid, 42, qLast ? (qLast.correct ? '0 ✓' : '1 ✗') : '?', qLast ? (qLast.correct ? 'ok' : 'err') : 'box');
+      const svg = document.getElementById('q-circuit');
+      svg.setAttribute('viewBox', `0 0 390 ${h}`);
+      svg.innerHTML = g;
+    }
+
+    function drawQuantumChart() {
+      const canvas = document.getElementById('quantumChart'), size = fitCanvas(canvas);
+      if (!size) return;
+      const c = canvas.getContext('2d'), L = 32, R = size.w - 12, T = 10, B = size.h - 22;
+      const X = shot => L + shot / Q_SHOTS * (R - L), Y = v => B - v * (B - T);
+      c.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
+      c.clearRect(0, 0, size.w, size.h);
+      c.font = '11px system-ui';
+      c.fillStyle = getComputedStyle(document.body).getPropertyValue('--muted-foreground');
+      c.strokeStyle = 'rgba(148,163,184,.3)';
+      c.lineWidth = 1;
+      c.textAlign = 'right';
+      [0, 25, 50, 75, 100].forEach(v => {
+        c.beginPath(); c.moveTo(L, Y(v / 100)); c.lineTo(R, Y(v / 100)); c.stroke();
+        c.fillText(v, L - 5, Y(v / 100) + 4);
+      });
+      c.textAlign = 'center';
+      [0, 50, 100, 150, 200].forEach(v => c.fillText(v, X(v), size.h - 5));
+      const lines = [['raw', '#f43f5e', 1 - qNoise]];
+      if (qQubits > 1) lines.push(['code', '#3b82f6', expectedReliability(qQubits, qNoise)]);
+      lines.forEach(([field, color, expected]) => {
+        c.strokeStyle = color;
+        c.lineWidth = 1; c.setLineDash([4, 4]);
+        c.beginPath(); c.moveTo(L, Y(expected)); c.lineTo(R, Y(expected)); c.stroke();
+        c.lineWidth = 2.5; c.setLineDash([]);
+        c.beginPath();
+        qHistory.forEach((p, i) => i ? c.lineTo(X(i + 1), Y(p[field])) : c.moveTo(X(1), Y(p[field])));
+        c.stroke();
+      });
+    }
+
     // Initialize on page load
     window.addEventListener('DOMContentLoaded', () => {
       initGossipNodes();
       updateClinAssureModel('documented');
       showSecurityExample('observe');
+      setQuantumQubits(3);
       const params = new URLSearchParams(window.location.search);
       const initialTab = params.get('tab') || 'gossip';
-      switchTab(['gossip','cyber','clinassure'].includes(initialTab)?initialTab:'gossip');
-      window.addEventListener('resize', renderGossip);
-      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', renderGossip);
+      switchTab(['gossip','cyber','clinassure','quantum'].includes(initialTab)?initialTab:'gossip');
+      window.addEventListener('resize', () => { renderGossip(); drawQuantumChart(); });
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { renderGossip(); drawQuantumChart(); });
     });
   </script>
 </body>
