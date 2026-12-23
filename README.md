@@ -15,9 +15,9 @@ Laboratuvar, bölüm ve ekip bilgisi için: [Hakkımızda](https://cigdemavci.gi
 
 Senaryolar, göstergeler ve kararlar gösterim için üretilmiştir. Sayfa gerçek deney verisi, hasta kaydı veya klinik karar sistemi kullanmaz.
 
-**Bu demolar temsilidir, ürün değildir.** Araştırma içeriği şirket gizliliği kapsamındadır (company confidential) ve burada paylaşılmaz.
+**Bu demolar eğitim amaçlıdır ve temsilidir; ürün değildir.** Araştırma içeriği şirket gizliliği kapsamındadır (company confidential) ve burada paylaşılmaz.
 
-**These demos are illustrative and are not products.** The underlying research is company confidential and is not shared here.
+**These demos are for educational purposes and are illustrative; they are not products.** The underlying research is company confidential and is not shared here.
 
 Yerelde çalıştırmak için `index.html` dosyasını tarayıcıda açın.
 
