@@ -320,11 +320,11 @@
     .dot-calm {background:conic-gradient(#06b6d4 0 25%,#a855f7 0 50%,#10b981 0 75%,#f59e0b 0)}
     button:disabled {opacity:.5;cursor:not-allowed}
     .tab-btn:focus-visible,.choice:focus-visible {outline:2px solid #60a5fa;outline-offset:2px}
-    @media (prefers-color-scheme: light) {.eyebrow{color:#1d4ed8}}
+    @media (prefers-color-scheme: light) {.eyebrow,.concept-flow>div strong{color:#1d4ed8!important}}
     @media (prefers-reduced-motion: reduce) {*,*::before,*::after{animation:none!important;transition:none!important}}
     @media(max-width:800px){.project-intro,.demo-grid{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.graph-node{font-size:.75rem}.lab-panel{padding:14px}}
 
-  </style>
+  .research-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.research-details article{padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px}.research-details h4{font-size:.88rem;margin-bottom:6px;color:var(--foreground)}.research-details p{font-size:.8rem;line-height:1.6;color:var(--muted-foreground)}.concept-flow{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin-top:12px}.concept-flow>div{flex:1 1 125px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.8rem}.concept-flow>div strong{display:block;color:#60a5fa;margin-bottom:5px}.concept-flow>div span{font-size:.75rem;color:var(--muted-foreground)}.node-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.node-controls select{border:1px solid var(--border);background:var(--card);padding:7px;border-radius:8px}.research-details article,.concept-flow>div{min-width:0}.node-controls label{font-size:.8rem}.lab-panel table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px}.lab-panel th,.lab-panel td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);vertical-align:top}.lab-panel th{font-size:.75rem;color:var(--muted-foreground)}.lab-panel td:first-child{font-weight:650}.wide-table{overflow:auto}.compare{grid-template-columns:repeat(4,minmax(0,1fr))}.graph-node[data-state="restricted"] .dot{background:#f43f5e}@media(max-width:800px){.research-details,.compare{grid-template-columns:1fr}.lab-panel th,.lab-panel td{padding:8px 5px;font-size:.72rem;overflow-wrap:anywhere}.lab-panel table{table-layout:fixed}}.scenario-controls select{max-width:100%}</style>
 </head>
 <body class="bg-transparent text-[var(--foreground)] antialiased p-3 md:p-6">
 
@@ -368,7 +368,8 @@
     <section id="view-gossip" class="p-5 space-y-6">
 
       <div class="project-intro"><div><div class="eyebrow" lang="en">Distributed social systems</div><h2>Emotional Gossip Protocol</h2><p>Duygusal içerik, birbirine bağlı sosyal topluluklar içinde nasıl yayılır? Ağ üzerindeki bir dengeleyici müdahalenin etkisini gözlemleyin.</p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Sosyal ağlarda yayılımı ve kutuplaşmayı azaltırken topluluklar arası iletişim nasıl korunabilir?</p></div></div>
-      <!-- Top Controls Bar -->
+      <div class="research-details"><article><h4>Problem · Echo chambers</h4><p>Sosyal ağlarda benzer görüş ve duygular etrafında oluşan kapalı topluluklar, içerik yayılımını ve farklı perspektiflerle etkileşimi etkileyebilir.</p></article><article><h4>Yaklaşım · Emotional gossip</h4><p>İletiler yalnızca bilgi değil, duygusal bağlam da taşır. Dengeleyici karşı içerik ve topluluklar arası iletişim, araştırılan müdahale kavramlarıdır.</p></article><article><h4>Araştırılan etkiler</h4><p>Yayılımın topluluklar içinde ve arasında nasıl değiştiği, aktif düğüm sayısı, dengelenme ve topluluk hareketliliği gibi gözlemlenebilir davranışlar.</p></article></div><div class="lab-panel"><h3>Dağıtık iletişim akışı</h3><div class="concept-flow"><div><strong>Sosyal baloncuk</strong><span>Ortak ilgi alanı etrafındaki düğümler</span></div><div><strong>Gossip token</strong><span>Komşulara aktarılan temsili duygu / içerik sinyali</span></div><div><strong>Counter-token</strong><span>Dengeleyici alternatif içerik kavramı</span></div><div><strong>Topluluk hareketliliği</strong><span>Farklı bağlamlar arasında bağlantı ve geçiş</span></div></div><p class="panel-note mt-3">Bu akış iletişim ve dengeleme kavramlarını açıklar; özgün token üretme, yönlendirme ve karar politikaları gösterilmez.</p></div>
+<!-- Top Controls Bar -->
       <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
         <div class="flex flex-wrap items-center gap-2">
           <button id="gossip-play-btn" onclick="toggleGossipSim()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
@@ -423,6 +424,7 @@
             </div>
           </div>
 
+<div class="node-controls"><label for="gossip-origin">Yayılım başlangıç topluluğu</label><select id="gossip-origin"><option value="0">Teknoloji</option><option value="1">Bilim</option><option value="2">Kültür</option><option value="3">Siyaset</option></select><button class="choice" onclick="startGossipShock()">Seçili toplulukta başlat</button></div><div class="node-controls"><label for="gossip-destination">Düğümün taşınacağı topluluk</label><select id="gossip-destination"><option value="0">Teknoloji</option><option value="1">Bilim</option><option value="2" selected>Kültür</option><option value="3">Siyaset</option></select><button class="choice" onclick="moveDemoNode()">Örnek düğümü taşı</button></div><p id="gossip-event" class="panel-note mt-2" aria-live="polite">Bir yayılım veya topluluk geçişi başlatabilirsiniz.</p>
           <!-- Legend -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
             <div class="flex items-center gap-1.5">
@@ -519,19 +521,19 @@
     <!-- ===================================================================== -->
     <section id="view-cyber" class="hidden p-5 space-y-6">
 <div class="project-intro"><div><div class="eyebrow" lang="en">Resilient network systems</div><h2>Explainable Cybersecurity</h2><p>Bir ağ olayında güvenlik, hizmet sürekliliği ve kararın izlenebilirliği arasındaki dengeyi keşfedin.</p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Bir güvenlik müdahalesi neden seçildi ve hangi hizmetler etkilenebilir?</p></div></div>
-<div class="lab-panel"><h3>Senaryo ve müdahale seçimi</h3><p class="panel-note">Kurgusal bir ağda bir bağlantıda olağandışı etkinlik gözlendi. Aynı olayı farklı müdahale seçenekleriyle inceleyin.</p><div class="scenario-controls" aria-label="Müdahale seçenekleri"><button class="choice selected" data-security="observe" onclick="showSecurityExample('observe')">Gözlemle</button><button class="choice" data-security="limit" onclick="showSecurityExample('limit')">Hedefli sınırlandırma</button><button class="choice" data-security="review" onclick="showSecurityExample('review')">İnsan incelemesi</button></div></div>
+<div class="research-details"><article><h4>Problem · Security vs availability</h4><p>6G/O-RAN gibi bağlantılı hizmet ortamlarında bir bileşene müdahale, başka hizmetlerde kesintiye neden olabilir. Yalnızca güvenlik olayını durdurmak yeterli değildir.</p></article><article><h4>Yaklaşım · Closed-loop explainability</h4><p>Gözlem, karar, mimari müdahale ve son durum değerlendirmesi bir geri bildirim döngüsü olarak ele alınır. Karar gerekçesi etkilenen mimari bileşenlere bağlanır.</p></article><article><h4>Araştırılan etkiler</h4><p>İzolasyon kapsamı, hizmet sürekliliği, kararın izlenebilirliği ve müdahalenin yan etkileri. Gerçek performans ölçümleri burada sunulmaz.</p></article></div><div class="lab-panel"><h3>Kapalı döngü güvenlik mimarisi</h3><div class="concept-flow"><div><strong>Detection</strong><span>Ağ olayına ilişkin gözlem</span></div><div><strong>Decision</strong><span>Güvenlik amacı ve seçenekler</span></div><div><strong>Architectural action</strong><span>Seçilen mimari müdahale</span></div><div><strong>Post-action verification</strong><span>Beklenen ve gözlenen etkiyi kontrol et</span></div></div><p class="panel-note mt-3">Bu şema araştırma probleminin mimari bağlamını anlatır; özgün karar ve doğrulama yönteminin uygulaması değildir.</p></div><div class="lab-panel"><h3>Senaryo ve müdahale seçimi</h3><p class="panel-note">Kurgusal bir O-RAN hizmet ortamında URLLC diliminin bir bağlantısında olağandışı şüpheli etkinlik gözlendi. Aynı olayı farklı müdahale seçenekleriyle inceleyin.</p><div class="scenario-controls" aria-label="Müdahale seçenekleri"><button class="choice selected" data-security="observe" onclick="showSecurityExample('observe')">Gözlemle</button><button class="choice" data-security="limit" onclick="showSecurityExample('limit')">Hedefli sınırlandırma</button><button class="choice" data-security="review" onclick="showSecurityExample('review')">İnsan incelemesi</button><button class="choice" data-security="full" onclick="showSecurityExample('full')">Geniş kapsamlı izolasyon</button></div></div>
 <div class="demo-grid">
-<div class="lab-panel"><h3>Ağ topolojisi</h3><p class="panel-note">Bağlı hizmetlerin müdahale sonrası temsili durumları.</p><div class="graph"><div class="core">Ortak ağ<br><small>Kontrol katmanı</small></div><div class="branch" aria-hidden="true"></div><div id="net-a" class="graph-node"><i class="dot"></i><b>Hizmet A</b><small>Normal</small></div><div id="net-b" class="graph-node"><i class="dot"></i><b>Hizmet B</b><small>Olay görüldü</small></div><div id="net-c" class="graph-node"><i class="dot"></i><b>Hizmet C</b><small>Normal</small></div></div><div id="security-example" class="route-card" aria-live="polite"></div></div>
+<div class="lab-panel"><h3>6G/O-RAN · Mantıksal hizmet topolojisi</h3><p class="panel-note">Bağlı hizmetlerin müdahale sonrası temsili durumları.</p><div class="graph"><div class="core">O-RAN ağı<br><small>Kontrol / orkestrasyon katmanı</small></div><div class="branch" aria-hidden="true"></div><div id="net-a" class="graph-node"><i class="dot"></i><b>eMBB</b><small>Normal</small></div><div id="net-b" class="graph-node"><i class="dot"></i><b>URLLC</b><small>Olay görüldü</small></div><div id="net-c" class="graph-node"><i class="dot"></i><b>mMTC</b><small>Normal</small></div></div><div class="grid grid-cols-2 gap-3 mt-3"><div class="compare-card"><p>Sınırlandırılan hizmet</p><h3 id="impact-scope"></h3></div><div class="compare-card"><p>Açık kalan hizmet</p><h3 id="impact-continuity"></h3></div></div><div id="security-example" class="route-card" aria-live="polite"></div></div>
 <div class="lab-panel"><h3>Kararın açıklanabilirlik izi</h3><p class="panel-note">Olaydan gerekçeye, müdahaleden beklenen etkiye.</p><ol class="trace-list"><li><strong>Gözlem</strong><span id="sec-observation"></span></li><li><strong>Karar amacı</strong><span id="sec-goal"></span></li><li><strong>Seçilen müdahale</strong><span id="sec-action"></span></li><li><strong>Beklenen etki ve sınırlılık</strong><span id="sec-effect"></span></li></ol></div></div>
-<div class="lab-panel"><h3>Alternatif müdahaleler</h3><div class="compare"><div class="compare-card selected" data-compare="observe"><h4>Gözlemle</h4><span class="status">Süreklilik öncelikli</span><p>Hizmet açık kalır; belirsizlik devam eder.</p></div><div class="compare-card" data-compare="limit"><h4>Hedefli sınırlandırma</h4><span class="status">Etki alanı öncelikli</span><p>Şüpheli hizmete erişim sınırlandırılır; diğer hizmetler açık kalır.</p></div><div class="compare-card" data-compare="review"><h4>İnsan incelemesi</h4><span class="status">Denetim öncelikli</span><p>Kanıtlar değerlendirmeye sunulur; ek süre gerekebilir.</p></div></div></div>
+<div class="lab-panel"><h3>Alternatif müdahaleler</h3><div class="compare"><div class="compare-card selected" data-compare="observe"><h4>Gözlemle</h4><span class="status">Süreklilik öncelikli</span><p>Hizmet açık kalır; belirsizlik devam eder.</p></div><div class="compare-card" data-compare="limit"><h4>Hedefli sınırlandırma</h4><span class="status">Etki alanı öncelikli</span><p>Şüpheli hizmete erişim sınırlandırılır; diğer hizmetler açık kalır.</p></div><div class="compare-card" data-compare="full"><h4>Geniş izolasyon</h4><span class="status">Kapsam geniş</span><p>İlgili tüm hizmetler etkilenebilir; süreklilik riski artar.</p></div><div class="compare-card" data-compare="review"><h4>İnsan incelemesi</h4><span class="status">Denetim öncelikli</span><p>Kanıtlar değerlendirmeye sunulur; ek süre gerekebilir.</p></div></div></div>
 <p class="public-note">Etkileşimli kavram gösterimi. Gösterilen topoloji ve kararlar sentetiktir; araştırma algoritması, deneysel performans ölçümleri veya gerçek ağ kontrolü içermez.</p>
 </section>
 <section id="view-clinassure" class="hidden p-5 space-y-6">
 <div class="project-intro"><div><div class="eyebrow" lang="en">AI assurance & governance</div><h2>ClinAssure</h2><p>Yüksek riskli yapay zekâ çıktılarının insan incelemesine sunulmadan önce hangi kanıtların mevcut olduğunun değerlendirilmesini keşfedin.</p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Klinik yapay zekâ çıktılarının anlaşılabilir ve izlenebilir biçimde insan denetimine alınması nasıl desteklenebilir?</p></div></div>
-<div class="lab-panel"><h3>Sentetik kanıt senaryosu</h3><p class="panel-note">Bir yapay zekâ çıktısı için kanıt paketinin durumunu seçin.</p><div class="scenario-controls"><label for="clinassure-model-select" class="text-xs font-medium">Kanıt durumu</label><select id="clinassure-model-select" onchange="updateClinAssureModel(this.value)" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 text-sm"><option value="documented">Gerekçe belgelenmiş</option><option value="missing">Gerekçe eksik</option><option value="conflicting">Kanıtlar çelişkili</option></select></div></div>
+<div class="research-details"><article><h4>Problem · High-risk AI</h4><p>Bir klinik yapay zekâ modelinin çıktı üretmesi, çıktının güvenilir, açıklanabilir veya uzman incelemesine hazır olduğunu tek başına göstermez.</p></article><article><h4>Yaklaşım · Clinical meta-assurance</h4><p>ClinAssure, klinik modelin yerine geçen bir karar modeli değil; model çıktısını ve ona ilişkin güvence kanıtlarını değerlendirme sürecine bağlayan üst katmandır.</p></article><article><h4>Araştırılan etkiler</h4><p>Kanıt eksikliklerinin görünür hale gelmesi, açıklanabilirlik, izlenebilirlik ve insan denetimine yönlendirmenin desteklenmesi. Bu demo klinik etkinlik ölçmez.</p></article></div><div class="lab-panel"><h3>Karaciğer nakli karar desteği bağlamı</h3><p class="panel-note">Varsayımsal bir karar destek modeli bir çıktı üretir. Burada hastaya veya nakil uygunluğuna dair karar verilmez; yalnızca çıktının incelenebilmesi için gerekli güvence kanıtlarının durumu ele alınır.</p><div class="concept-flow"><div><strong>Clinical AI model</strong><span>Varsayımsal model çıktısı</span></div><div><strong>Evidence package</strong><span>Kaynak, gerekçe ve değerlendirme belgeleri</span></div><div><strong>Meta-assurance layer</strong><span>Kanıta dayalı inceleme hazırlığı</span></div><div><strong>Human review</strong><span>Yetkili uzman değerlendirmesi</span></div></div></div><div class="lab-panel"><h3>Sentetik kanıt senaryosu</h3><p class="panel-note">Bir yapay zekâ çıktısı için kanıt paketinin durumunu seçin.</p><div class="scenario-controls"><label for="clinassure-model-select" class="text-xs font-medium">Kanıt durumu</label><select id="clinassure-model-select" onchange="updateClinAssureModel(this.value)" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 text-sm"><option value="documented">Açıklanabilir model · gerekçe belgelenmiş</option><option value="missing">Opak model · gerekçe eksik</option><option value="conflicting">Model kanıtları çelişkili</option></select></div></div>
 <div class="lab-panel"><h3>Güvence ve insan denetimi akışı</h3><p class="panel-note">Kanıt paketinin temsili değerlendirme aşamaları.</p><div class="stage-row"><div id="stage-input" class="stage"><b>Kanıt paketi</b><span>Girdi alındı</span></div><div id="stage-doc" class="stage"><b>Belgelendirme</b><span></span></div><div id="stage-consistency" class="stage"><b>Kanıt tutarlılığı</b><span></span></div><div id="stage-review" class="stage"><b>İnsan denetimi</b><span></span></div></div></div>
 <div class="demo-grid"><div class="lab-panel"><h3>Kanıt görünümü</h3><div class="evidence-list"><div class="evidence-item"><span>Model çıktısı kaydı</span><b class="status" data-status="complete">Mevcut</b></div><div class="evidence-item"><span>Karar gerekçesi</span><b class="status" id="ev-doc"></b></div><div class="evidence-item"><span>Kanıtların tutarlılığı</span><b class="status" id="ev-con"></b></div><div class="evidence-item"><span>İnsan değerlendirmesi</span><b class="status" id="ev-human"></b></div></div></div><div class="lab-panel"><h3>İnceleme yönlendirmesi</h3><div id="route-decision-card" class="route-card" aria-live="polite"><h4 id="route-name" class="text-base font-bold"></h4><p id="route-desc" class="panel-note mt-2"></p></div><p class="panel-note mt-3">Son karar ve klinik değerlendirme yetkili insan uzmanlarına aittir.</p></div></div>
-<p class="public-note">Kurgusal meta-güvence gösterimi. Gerçek hasta kaydı, klinik skor, araştırma eşikleri veya klinik karar sistemi içermez.</p>
+<div class="lab-panel"><h3>Model kalitesi ve güvence aynı şey değildir</h3><div class="wide-table"><table><thead><tr><th>Boyut</th><th>Model değerlendirme sorusu</th><th>Meta-güvence sorusu</th></tr></thead><tbody><tr><td>Performans</td><td>Model nasıl sonuç veriyor?</td><td>Performans kanıtı ve sınırlılıkları belgelenmiş mi?</td></tr><tr><td>Açıklanabilirlik</td><td>Çıktı nasıl açıklanıyor?</td><td>Uzman gerekçeyi inceleyebiliyor mu?</td></tr><tr><td>İzlenebilirlik</td><td>Hangi model ve veri kullanıldı?</td><td>Çıktı ile kanıt belgeleri ilişkilendirilebilir mi?</td></tr><tr><td>İnsan denetimi</td><td>Çıktı nasıl sunuluyor?</td><td>Eksik veya çelişkili kanıtlar görünür mü?</td></tr></tbody></table></div></div><p class="public-note">Kurgusal meta-güvence gösterimi. Gerçek hasta kaydı, klinik skor, araştırma eşikleri veya klinik karar sistemi içermez.</p>
 </section>
 
     <!-- Footer -->
@@ -660,6 +662,7 @@
       document.getElementById('gossip-step-badge').textContent = `Adım: 0 / ${GOSSIP_STEPS}`;
       document.getElementById('gossip-step-btn').disabled = false;
       initGossipNodes();
+      document.getElementById('gossip-event').textContent='Simülasyon başlangıç durumuna döndü.';
     }
 
     function activateNode(node) {
@@ -667,15 +670,22 @@
       node.activeSteps = 0;
     }
 
-    // Activate the most central calm node in up to three communities.
+    // Activate the three most central calm nodes of the selected community.
     function injectGossipShock() {
-      const seeds = bubbleCenters.map((bc, idx) => nodes
-        .filter(n => n.state === 'CALM' && n.bubble === idx && !n.destination)
-        .sort((a, b) => Math.hypot(a.x - bc.x, a.y - bc.y) - Math.hypot(b.x - bc.x, b.y - bc.y))[0]
-      ).filter(Boolean).slice(0, 3);
-      if (!seeds.length) return;
+      const source = Number(document.getElementById('gossip-origin').value) || 0;
+      const bc = bubbleCenters[source];
+      const fromCenter = n => Math.hypot(n.x - bc.x, n.y - bc.y);
+      const seeds = nodes
+        .filter(n => n.state === 'CALM' && n.bubble === source && !n.destination)
+        .sort((a, b) => fromCenter(a) - fromCenter(b)).slice(0, 3);
+      const event = document.getElementById('gossip-event');
+      if (!seeds.length) {
+        event.textContent = bc.name + ' topluluğunda sakin düğüm kalmadı.';
+        return;
+      }
       seeds.forEach(activateNode);
       gShockStep = gStep;
+      event.textContent = bc.name + ' topluluğunda temsili yayılım başlatıldı.';
       document.getElementById('gossip-shock-banner').classList.remove('hidden');
     }
 
@@ -686,6 +696,17 @@
       recordEntropy(gStep);
       renderGossip();
       startGossipSim();
+    }
+
+    function moveDemoNode(){
+      const target=Number(document.getElementById('gossip-destination').value)||0;
+      const node=nodes.find(n=>n.bubble!==target&&!n.destination);
+      if(!node)return;
+      const from=bubbleCenters[node.bubble].name, dest=bubbleCenters[target];
+      node.destination={bubble:target,x:dest.x,y:dest.y};
+      document.getElementById('gossip-event').textContent='Düğüm '+(node.id+1)+': '+from+' → '+dest.name+'. Simülasyon ilerledikçe renk ve topluluk değişir.';
+      if(gStep>=120){node.x=dest.x;node.y=dest.y;node.bubble=target;node.destination=null;transfers++;drawGossipMesh();}
+      else if(!gRunning)toggleGossipSim();
     }
 
     function toggleGossipPolicy() {
@@ -878,14 +899,18 @@
     function showSecurityExample(choice) {
       const examples={
         observe:{mode:'alert',status:'İzleniyor',goal:'Hizmet sürekliliği korunurken ek kanıt topla.',action:'Hizmet açık tutulur ve gözlem sürdürülür.',effect:'Kesinti yok; olayın niteliği henüz belirsiz.',title:'Gözlem devam ediyor'},
-        limit:{mode:'restricted',status:'Erişim sınırlı',goal:'Müdahalenin etkisini ilgili hizmetle sınırla.',action:'Yalnızca Hizmet B için erişim kısıtlanır.',effect:'Diğer hizmetler açık kalır; Hizmet B kısmen erişilemez.',title:'Hedefli sınırlandırma'},
+        limit:{mode:'restricted',status:'Erişim sınırlı',goal:'Müdahalenin etkisini ilgili hizmetle sınırla.',action:'Yalnızca URLLC bağlantısı için erişim kısıtlanır.',effect:'Diğer hizmetler açık kalır; URLLC bağlantısı kısmen erişilemez.',title:'Hedefli sınırlandırma'},
         review:{mode:'review',status:'İnceleme bekliyor',goal:'Belirsizliği yetkili bir inceleyenin değerlendirmesine sun.',action:'Olay kaydı ve bağlam incelemeye gönderilir.',effect:'Hizmetler açık kalır; ek karar süresi gerekebilir.',title:'İnsan incelemesine yönlendirildi'}
       };
+      examples.full={mode:'restricted',status:'Erişim sınırlı',goal:'Belirsizlik altında daha geniş bir etki alanı sınırlandır.',action:'Temsili ağın bütün gösterilen hizmetlerine erişimi kısıtla.',effect:'Erişim geniş ölçüde sınırlandırılır; hizmet sürekliliği etkilenir.',title:'Geniş kapsamlı izolasyon'};
       const e=examples[choice];if(!e)return;
       document.querySelectorAll('[data-security]').forEach(b=>{b.classList.toggle('selected',b.dataset.security===choice);b.setAttribute('aria-pressed',String(b.dataset.security===choice));});
       document.querySelectorAll('[data-compare]').forEach(b=>b.classList.toggle('selected',b.dataset.compare===choice));
       const node=document.getElementById('net-b');node.dataset.state=e.mode;node.querySelector('small').textContent=e.status;
-      document.getElementById('sec-observation').textContent='Hizmet B bağlantısında olağandışı etkinlik.';
+      ['net-a','net-c'].forEach(id=>{const el=document.getElementById(id);el.dataset.state=choice==='full'?'restricted':'normal';el.querySelector('small').textContent=choice==='full'?'Erişim sınırlı':'Normal';});
+      document.getElementById('impact-scope').textContent=choice==='full'?'3 / 3':choice==='limit'?'1 / 3':'0 / 3';
+      document.getElementById('impact-continuity').textContent=choice==='full'?'0 / 3':choice==='limit'?'2 / 3':'3 / 3';
+      document.getElementById('sec-observation').textContent='URLLC bağlantısında olağandışı etkinlik.';
       document.getElementById('sec-goal').textContent=e.goal;
       document.getElementById('sec-action').textContent=e.action;
       document.getElementById('sec-effect').textContent=e.effect;
