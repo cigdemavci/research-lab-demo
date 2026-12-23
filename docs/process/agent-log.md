@@ -155,3 +155,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0012
+- **Tarih:** 23.12.2026
+- **İstek:** Demolara proje sorumlusunun adının eklenmesi (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Orta; herkese açık sayfada kişi adı, yayın öncesi insan onayı gerekir
+- **Dal / PR:** `claude/quantum-diagrams`, PR yok
+- **Base:** `ed265e4` (LOG-0011, yayında); head bu kaydı içeren commit
+- **Yapılan:** Explainable Cybersecurity ve Quantum Reliability demolarına, sahibin verdiği adlarla "Proje sorumlusu" satırı eklendi; Türkçe ve İngilizce
+- **Doğrulama:** İki dil; demo, dil ve taşma testleri
+- **Yapılmayan:** Emotional Gossip ve ClinAssure; adlar henüz bildirilmedi
+- **Bekleyen insan kararı:** Kalan iki ad; `main`'e alınıp yayınlanması
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
