@@ -13,6 +13,10 @@ Bu sayfa dört kavramı temsili senaryolarla gösterir:
 
 Senaryolar, göstergeler ve kararlar gösterim için üretilmiştir. Sayfa gerçek deney verisi, hasta kaydı veya klinik karar sistemi kullanmaz.
 
+**Bu demolar temsilidir, ürün değildir.** Araştırma içeriği şirket gizliliği kapsamındadır (company confidential) ve burada paylaşılmaz.
+
+**These demos are illustrative and are not products.** The underlying research is company confidential and is not shared here.
+
 Yerelde çalıştırmak için `index.html` dosyasını tarayıcıda açın.
 
 Tasarım kararları ve kaynakları: [docs/tasarim-ilkeleri.md](docs/tasarim-ilkeleri.md)

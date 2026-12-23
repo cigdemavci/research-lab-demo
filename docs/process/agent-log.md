@@ -56,3 +56,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0005
+- **Tarih:** 23.12.2026
+- **İstek:** Demoların temsili olduğunu, ürün olmadığını ve araştırma kısmının "company confidential" olduğunu söyleyen uyarı (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Düşük; metin depo sahibinin isteğine göre
+- **Dal / PR:** `claude/arayuz-iyilestirme` → `main`, PR yok
+- **Base:** `5f719e9`; head bu kaydı içeren commit
+- **Yapılan:** Her demonun üstünde görünen Türkçe ve İngilizce uyarı, README'ye aynı metin
+- **Doğrulama:** İki dil, iki tema, 1280 ve 390 px; betik hatası ve taşma yok
+- **Yapılmayan:** Hukuki inceleme
+- **Bekleyen insan kararı:** Yok
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
