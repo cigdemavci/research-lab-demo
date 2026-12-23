@@ -141,3 +141,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0011
+- **Tarih:** 23.12.2026
+- **İstek:** Uyarının "gizli" yerine araştırmanın geliştirme aşamasında olduğunu, ürüne dönüşmediğini söylemesi (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Düşük; yayın öncesi insan onayı gerekir
+- **Dal / PR:** `claude/quantum-diagrams`, PR yok
+- **Base:** `58def40` (LOG-0010, yayında); head bu kaydı içeren commit
+- **Yapılan:** Demo uyarısı ve README'deki aynı metin Türkçe ve İngilizce yeniden yazıldı; "company confidential" kaldırıldı
+- **Doğrulama:** İki dil; demo, dil ve taşma testleri
+- **Yapılmayan:** Hukuki inceleme
+- **Bekleyen insan kararı:** `main`'e alınıp yayınlanması
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
