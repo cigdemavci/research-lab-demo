@@ -258,6 +258,58 @@
       .dark\:bg-gray-800 { background-color: #1f2937; }
       .dark\:text-emerald-400 { color: #34d399; }
     }
+  
+    /* Public workbench: visualise concepts, not research implementation. */
+    .project-intro {display:grid;grid-template-columns: minmax(0,1.7fr) minmax(210px,1fr);gap:18px;align-items:center;padding:18px 20px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(125deg,rgba(37,99,235,.12),transparent 75%),var(--background)}
+    .project-intro h2 {font-size:clamp(1.25rem,2.5vw,1.9rem);line-height:1.2;margin:6px 0 8px;letter-spacing:-.035em}
+    .project-intro p,.panel-note {font-size:.875rem;color:var(--muted-foreground);line-height:1.6}
+    .eyebrow {font-size:.72rem;color:#60a5fa;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+    .research-question {border-left:3px solid #60a5fa;padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:.85rem}
+    .demo-grid {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+    .lab-panel {border:1px solid var(--border);background:var(--background);border-radius:14px;padding:18px;min-width:0}
+    .lab-panel h3 {font-size:1rem;margin-bottom:8px}
+    .scenario-controls {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .choice {border:1px solid var(--border);border-radius:9px;background:var(--card);padding:9px 13px;font-weight:650;font-size:.8rem}
+    .choice:hover,.choice:focus-visible {border-color:#60a5fa}
+    .choice.selected {background:#2563eb;color:white;border-color:#2563eb}
+    .graph {display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;gap:12px;align-items:center;text-align:center;padding:20px 0 8px}
+    .graph .core {grid-column:2; border:1px solid #60a5fa;border-radius:14px;background:rgba(59,130,246,.13);padding:13px 6px;font-size:.82rem;font-weight:750}
+    .graph .branch {grid-column:1/-1;height:28px;position:relative;margin:0 16.66%;border-top:1px solid #64748b;border-left:1px solid #64748b;border-right:1px solid #64748b}
+    .graph .branch:before {content:'';position:absolute;left:50%;height:28px;width:1px;background:#64748b;top:-1px}
+    .graph-node {display:flex;flex-direction:column;gap:5px;align-items:center;padding:12px 5px;border:1px solid var(--border);border-radius:12px;background:var(--card);font-size:.82rem;min-height:86px}
+    .graph-node .dot {height:11px;width:11px;border-radius:50%;background:#10b981}
+    .graph-node[data-state="alert"] {border-color:#f59e0b;background:rgba(245,158,11,.1)}
+    .graph-node[data-state="alert"] .dot {background:#f59e0b}
+    .graph-node[data-state="restricted"] {border-color:#f43f5e;background:rgba(244,63,94,.1)}
+    .graph-node[data-state="restricted"] .dot {background:#f43f5e}
+    .graph-node[data-state="review"] {border-color:#a78bfa;background:rgba(167,139,250,.1)}
+    .graph-node[data-state="review"] .dot {background:#a78bfa}
+    .graph-node small {color:var(--muted-foreground);font-size:.72rem}
+    .trace-list {list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+    .trace-list li {position:relative;padding:0 0 18px 23px;border-left:1px solid var(--border);margin-left:5px}
+    .trace-list li:last-child {border-color:transparent;padding-bottom:0}
+    .trace-list li:before {content:'';width:11px;height:11px;border:2px solid #60a5fa;background:var(--background);border-radius:50%;position:absolute;left:-6px;top:4px}
+    .trace-list strong {display:block;font-size:.8rem;margin-bottom:3px}
+    .trace-list span {font-size:.8rem;color:var(--muted-foreground)}
+    .compare {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .compare-card {border:1px solid var(--border);padding:14px;border-radius:12px;background:var(--card);font-size:.8rem}
+    .compare-card.selected {border-color:#60a5fa;box-shadow:inset 0 0 0 1px #60a5fa}
+    .compare-card h4 {font-size:.88rem;margin-bottom:8px}
+    .compare-card p {color:var(--muted-foreground);margin-top:6px}
+    .stage-row {display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+    .stage {flex:1 1 135px;min-width:0;display:flex;flex-direction:column;gap:5px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:.8rem}
+    .stage b {font-size:.8rem}.stage span {font-size:.73rem;color:var(--muted-foreground)}
+    .stage[data-status="complete"] {border-color:#10b981}.stage[data-status="attention"] {border-color:#f59e0b;background:rgba(245,158,11,.10)}.stage[data-status="pending"] {opacity:.7}
+    .evidence-list {display:grid;gap:9px;margin-top:14px}
+    .evidence-item {display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:.82rem;align-items:center}
+    .status {border-radius:6px;padding:4px 7px;font-size:.71rem;background:rgba(59,130,246,.14);color:var(--foreground);white-space:nowrap}
+    .status[data-status="complete"] {background:rgba(16,185,129,.2)}.status[data-status="attention"] {background:rgba(245,158,11,.2)}
+    .route-card {border-left:4px solid #60a5fa;background:var(--card);padding:16px;border-radius:0 12px 12px 0;margin-top:14px}
+    .route-card[data-status="attention"] {border-left-color:#f59e0b}
+    .public-note {font-size:.75rem;color:var(--muted-foreground);border-top:1px solid var(--border);padding-top:13px}
+    .metrics-row {display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+    @media(max-width:800px){.project-intro,.demo-grid{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.graph-node{font-size:.75rem}.lab-panel{padding:14px}}
+
   </style>
 </head>
 <body class="bg-transparent text-[var(--foreground)] antialiased p-3 md:p-6 select-none">
@@ -273,7 +325,7 @@
           <h1 class="text-xl font-bold tracking-tight text-[var(--foreground)]">Dr. Çiğdem Avcı Research Lab</h1>
         </div>
         <p class="text-xs text-[var(--muted-foreground)] mt-1">
-          Interactive Research Demonstrations • Fictional Scenarios
+          Interactive Research Demonstrations • Synthetic scenarios
         </p>
       </div>
 
@@ -301,6 +353,7 @@
     <!-- ===================================================================== -->
     <section id="view-gossip" class="p-5 space-y-6">
 
+      <div class="project-intro"><div><div class="eyebrow">Distributed social systems</div><h2>Emotional Gossip Protocol</h2><p>Duygusal içerik, birbirine bağlı sosyal topluluklar içinde nasıl yayılır? Ağ üzerindeki bir dengeleyici müdahalenin etkisini gözlemleyin.</p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Sosyal ağlarda yayılımı ve kutuplaşmayı azaltırken topluluklar arası iletişim nasıl korunabilir?</p></div></div>
       <!-- Top Controls Bar -->
       <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
         <div class="flex flex-wrap items-center gap-2">
@@ -315,14 +368,14 @@
             🔄 Sıfırla (Reset)
           </button>
           <button onclick="injectGossipShock()" class="px-3.5 py-2 bg-rose-600/90 hover:bg-rose-700 text-white rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1.5 animate-pulse">
-            ⚡ Örnek dalga başlat
+            ⚡ Duygusal yayılım başlat
           </button>
         </div>
 
         <div class="flex items-center gap-4 text-xs">
           <label class="flex items-center gap-2 cursor-pointer font-medium">
             <input type="checkbox" id="gossip-policy-toggle" checked onchange="toggleGossipPolicy()" class="w-4 h-4 rounded text-blue-600">
-            <span>Örnek yavaşlatma etkin</span>
+            <span>Dengeleyici müdahale açık</span>
           </label>
           <div class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
             <span>Hız:</span>
@@ -342,7 +395,7 @@
         <div class="lg:col-span-7 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 flex flex-col">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold flex items-center gap-2">
-              <span>🌐 Temsili düğüm ağı</span>
+              <span>🌐 Dinamik sosyal baloncuklar • P2P ağ</span>
             </h3>
             <span id="gossip-step-badge" class="px-2.5 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-500 rounded-md text-xs font-mono font-bold">
               Adım: 0 / 120
@@ -376,19 +429,19 @@
             </div>
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded-full bg-rose-500 animate-ping"></span>
-              <span>Virüs Dedikodu (Rumor)</span>
+              <span>Aktif yayılım</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-full bg-blue-400"></span>
-              <span>Karşıt-Token (Counter)</span>
+              <span class="w-3 h-3 rounded-full" style="border:2px solid #60a5fa"></span>
+              <span>Topluluk geçişi</span>
             </div>
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded-full bg-gray-400"></span>
-              <span>Sakin Akran (Calm)</span>
+              <span>Sakin düğüm</span>
             </div>
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-              <span>Yatıştırılmış (Damped)</span>
+              <span>Dengelenmiş</span>
             </div>
           </div>
         </div>
@@ -400,7 +453,7 @@
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4">
             <div class="flex items-center justify-between mb-2">
               <h4 class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-                Temsili yayılım eğrisi
+                Aktif yayılım • canlı demo
               </h4>
               <span id="gossip-entropy-val" class="font-mono text-sm font-bold text-blue-500">—</span>
             </div>
@@ -408,8 +461,8 @@
               <canvas id="entropyChartCanvas" width="400" height="160" class="w-full h-full"></canvas>
             </div>
             <div class="flex items-center justify-between mt-2 text-xs text-[var(--muted-foreground)]">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-cyan-400 rounded"></span> Yavaşlatmalı örnek</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-amber-500 rounded"></span> Düzenlenmemiş Taban</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-cyan-400 rounded"></span> Aktif yayılım</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-1 bg-amber-500 rounded"></span> Dengelenmiş</span>
               <span id="gossip-gap-display" class="font-bold text-emerald-500">—</span>
             </div>
           </div>
@@ -417,12 +470,12 @@
           <!-- KPI Cards Grid -->
           <div class="grid grid-cols-2 gap-3">
             <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-              <div class="text-[var(--muted-foreground)] text-xs">Aktif örnek düğümler</div>
+              <div class="text-[var(--muted-foreground)] text-xs">Yayılımdan etkilenen</div>
               <div id="kpi-arousal" class="text-lg font-bold text-emerald-500 mt-1">—</div>
               <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Örnek gösterge</div>
             </div>
             <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-              <div class="text-[var(--muted-foreground)] text-xs">Yavaşlatılan düğümler</div>
+              <div class="text-[var(--muted-foreground)] text-xs">Dengelenen düğümler</div>
               <div id="kpi-neutralized" class="text-lg font-bold text-blue-500 mt-1">—</div>
               <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Anlık demo sayısı</div>
             </div>
@@ -432,15 +485,15 @@
               <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Anlık demo sayısı</div>
             </div>
             <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-              <div class="text-[var(--muted-foreground)] text-xs">Çalışma modu</div>
-              <div class="text-lg font-bold text-emerald-500 mt-1">Temsili</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Senaryo etiketi</div>
+              <div class="text-[var(--muted-foreground)] text-xs">Topluluklar arası geçiş</div>
+              <div id="kpi-transfers" class="text-lg font-bold text-emerald-500 mt-1">0</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Bu demo oturumunda</div>
             </div>
           </div>
 
           <!-- Academic Context Pill -->
           <div class="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-xs text-[var(--foreground)]">
-            <span class="font-bold text-blue-500">Grafik:</span> Eğriler örnek senaryoyu canlandırır. Araştırma ölçümü veya protokol doğrulaması olarak kullanılmaz.
+            <span class="font-bold text-blue-500">Grafik:</span> Eğriler bu tarayıcı oturumunda oluşan sentetik düğüm durumlarını gösterir. Araştırma ölçümü veya protokol doğrulaması değildir.
           </div>
 
         </div>
@@ -451,30 +504,21 @@
     <!-- SECTION 2: EXPLAINABLE CYBERSECURITY (6G O-RAN) -->
     <!-- ===================================================================== -->
     <section id="view-cyber" class="hidden p-5 space-y-6">
-      <h3 class="text-sm font-bold">Açıklanabilir güvenlik — örnek karar</h3>
-      <p class="text-xs text-[var(--muted-foreground)]">Kurgu senaryo: Bir ağ hizmeti beklenmedik davranış gösteriyor. Bir yaklaşım seçin ve karar gerekçesini okuyun.</p>
-      <div class="flex flex-wrap gap-2">
-        <button class="px-3 py-2 bg-blue-600 text-white rounded-lg" onclick="showSecurityExample('observe')">Gözle</button>
-        <button class="px-3 py-2 bg-blue-600 text-white rounded-lg" onclick="showSecurityExample('limit')">Erişimi sınırla</button>
-        <button class="px-3 py-2 bg-blue-600 text-white rounded-lg" onclick="showSecurityExample('review')">İncelemeye al</button>
-      </div>
-      <p id="security-example" class="p-4 rounded-xl bg-[var(--background)] text-sm" aria-live="polite">Bir yaklaşım seçin.</p>
-    </section>
-
-    <section id="view-clinassure" class="hidden p-5 space-y-6">
-      <h3 class="text-sm font-bold">ClinAssure — insan incelemesi demosu</h3>
-      <p class="text-xs text-[var(--muted-foreground)]">Kurgu senaryolar, bir yapay zekâ çıktısının değerlendirme için nasıl yönlendirilebileceğini gösterir. Bu demo hasta verisi işlemez ve klinik karar vermez.</p>
-      <label for="clinassure-model-select" class="text-xs font-medium">Örnek durum</label>
-      <select id="clinassure-model-select" onchange="updateClinAssureModel(this.value)" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-sm">
-        <option value="documented">Gerekçe belgelenmiş</option>
-        <option value="missing">Gerekçe eksik</option>
-        <option value="conflicting">Kanıtlar çelişkili</option>
-      </select>
-      <div id="route-decision-card" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]" aria-live="polite">
-        <div id="route-name" class="text-sm font-bold"></div>
-        <p id="route-desc" class="text-xs text-[var(--muted-foreground)] mt-2"></p>
-      </div>
-    </section>
+<div class="project-intro"><div><div class="eyebrow">Resilient network systems</div><h2>Explainable Cybersecurity</h2><p>Bir ağ olayında güvenlik, hizmet sürekliliği ve kararın izlenebilirliği arasındaki dengeyi keşfedin.</p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Bir güvenlik müdahalesi neden seçildi ve hangi hizmetler etkilenebilir?</p></div></div>
+<div class="lab-panel"><h3>Senaryo ve müdahale seçimi</h3><p class="panel-note">Kurgusal bir ağda bir bağlantıda olağandışı etkinlik gözlendi. Aynı olayı farklı müdahale seçenekleriyle inceleyin.</p><div class="scenario-controls" aria-label="Müdahale seçenekleri"><button class="choice selected" data-security="observe" onclick="showSecurityExample('observe')">Gözlemle</button><button class="choice" data-security="limit" onclick="showSecurityExample('limit')">Hedefli sınırlandırma</button><button class="choice" data-security="review" onclick="showSecurityExample('review')">İnsan incelemesi</button></div></div>
+<div class="demo-grid">
+<div class="lab-panel"><h3>Ağ topolojisi</h3><p class="panel-note">Bağlı hizmetlerin müdahale sonrası temsili durumları.</p><div class="graph"><div class="core">Ortak ağ<br><small>Kontrol katmanı</small></div><div class="branch" aria-hidden="true"></div><div id="net-a" class="graph-node"><i class="dot"></i><b>Hizmet A</b><small>Normal</small></div><div id="net-b" class="graph-node"><i class="dot"></i><b>Hizmet B</b><small>Olay görüldü</small></div><div id="net-c" class="graph-node"><i class="dot"></i><b>Hizmet C</b><small>Normal</small></div></div><div id="security-example" class="route-card" aria-live="polite"></div></div>
+<div class="lab-panel"><h3>Kararın açıklanabilirlik izi</h3><p class="panel-note">Olaydan gerekçeye, müdahaleden beklenen etkiye.</p><ol class="trace-list"><li><strong>Gözlem</strong><span id="sec-observation"></span></li><li><strong>Karar amacı</strong><span id="sec-goal"></span></li><li><strong>Seçilen müdahale</strong><span id="sec-action"></span></li><li><strong>Beklenen etki ve sınırlılık</strong><span id="sec-effect"></span></li></ol></div></div>
+<div class="lab-panel"><h3>Alternatif müdahaleler</h3><div class="compare"><div class="compare-card selected" data-compare="observe"><h4>Gözlemle</h4><span class="status">Süreklilik öncelikli</span><p>Hizmet açık kalır; belirsizlik devam eder.</p></div><div class="compare-card" data-compare="limit"><h4>Hedefli sınırlandırma</h4><span class="status">Etki alanı öncelikli</span><p>Şüpheli hizmete erişim sınırlandırılır; diğer hizmetler açık kalır.</p></div><div class="compare-card" data-compare="review"><h4>İnsan incelemesi</h4><span class="status">Denetim öncelikli</span><p>Kanıtlar değerlendirmeye sunulur; ek süre gerekebilir.</p></div></div></div>
+<p class="public-note">Etkileşimli kavram gösterimi. Gösterilen topoloji ve kararlar sentetiktir; araştırma algoritması, deneysel performans ölçümleri veya gerçek ağ kontrolü içermez.</p>
+</section>
+<section id="view-clinassure" class="hidden p-5 space-y-6">
+<div class="project-intro"><div><div class="eyebrow">AI assurance & governance</div><h2>ClinAssure</h2><p>Yüksek riskli yapay zekâ çıktılarının insan incelemesine sunulmadan önce hangi kanıtların mevcut olduğunun değerlendirilmesini keşfedin.</p></div><div class="research-question"><strong>Araştırma sorusu</strong><p>Klinik yapay zekâ çıktılarının anlaşılabilir ve izlenebilir biçimde insan denetimine alınması nasıl desteklenebilir?</p></div></div>
+<div class="lab-panel"><h3>Sentetik kanıt senaryosu</h3><p class="panel-note">Bir yapay zekâ çıktısı için kanıt paketinin durumunu seçin.</p><div class="scenario-controls"><label for="clinassure-model-select" class="text-xs font-medium">Kanıt durumu</label><select id="clinassure-model-select" onchange="updateClinAssureModel(this.value)" class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 text-sm"><option value="documented">Gerekçe belgelenmiş</option><option value="missing">Gerekçe eksik</option><option value="conflicting">Kanıtlar çelişkili</option></select></div></div>
+<div class="lab-panel"><h3>Güvence ve insan denetimi akışı</h3><p class="panel-note">Kanıt paketinin temsili değerlendirme aşamaları.</p><div class="stage-row"><div id="stage-input" class="stage"><b>Kanıt paketi</b><span>Girdi alındı</span></div><div id="stage-doc" class="stage"><b>Belgelendirme</b><span></span></div><div id="stage-consistency" class="stage"><b>Kanıt tutarlılığı</b><span></span></div><div id="stage-review" class="stage"><b>İnsan denetimi</b><span></span></div></div></div>
+<div class="demo-grid"><div class="lab-panel"><h3>Kanıt görünümü</h3><div class="evidence-list"><div class="evidence-item"><span>Model çıktısı kaydı</span><b class="status" data-status="complete">Mevcut</b></div><div class="evidence-item"><span>Karar gerekçesi</span><b class="status" id="ev-doc"></b></div><div class="evidence-item"><span>Kanıtların tutarlılığı</span><b class="status" id="ev-con"></b></div><div class="evidence-item"><span>İnsan değerlendirmesi</span><b class="status" id="ev-human"></b></div></div></div><div class="lab-panel"><h3>İnceleme yönlendirmesi</h3><div id="route-decision-card" class="route-card" aria-live="polite"><h4 id="route-name" class="text-base font-bold"></h4><p id="route-desc" class="panel-note mt-2"></p></div><p class="panel-note mt-3">Son karar ve klinik değerlendirme yetkili insan uzmanlarına aittir.</p></div></div>
+<p class="public-note">Kurgusal meta-güvence gösterimi. Gerçek hasta kaydı, klinik skor, araştırma eşikleri veya klinik karar sistemi içermez.</p>
+</section>
 
     <!-- Footer -->
     <footer class="p-4 border-t border-[var(--border)] bg-[var(--sidebar)] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
@@ -516,6 +560,7 @@
     const entropyCanvas = document.getElementById('entropyChartCanvas');
     const entropyCtx = entropyCanvas.getContext('2d');
 
+    let transfers = 0;
     let gStep = 0;
     let gRunning = false;
     let gInterval = null;
@@ -523,7 +568,7 @@
     let gPolicyECAGP = true;
     let gShockInjected = false;
 
-    // Generate N=100 nodes in 4 bubbles
+    // Generate a fictional network with four topic groups.
     const bubbleCenters = [
       { x: 180, y: 130, color: '#06b6d4', name: 'Tech' },
       { x: 420, y: 130, color: '#a855f7', name: 'Science' },
@@ -536,6 +581,7 @@
 
     function initGossipNodes() {
       nodes = [];
+      transfers = 0;
       entropyHistory = [];
       for (let i = 0; i < 100; i++) {
         const bIdx = i % 4;
@@ -561,6 +607,7 @@
     }
 
     function toggleGossipSim() {
+      if (gStep >= 120) resetGossipSim();
       if (gRunning) {
         clearInterval(gInterval);
         gRunning = false;
@@ -597,18 +644,21 @@
     function injectGossipShock() {
       gShockInjected = true;
       document.getElementById('gossip-shock-banner').classList.remove('hidden');
-      // Infect 3 seed nodes with extreme negative arousal
+      // Mark a few fictional nodes as active.
       for (let i = 0; i < 3; i++) {
         nodes[i].state = 'RUMOR';
         nodes[i].valence = -0.5;
         nodes[i].arousal = 0.6;
         nodes[i].ttl = 15;
       }
+      recordEntropy(gStep);
       drawGossipMesh();
+      drawEntropyChart();
     }
 
     function toggleGossipPolicy() {
       gPolicyECAGP = document.getElementById('gossip-policy-toggle').checked;
+      document.getElementById('gossip-gap-display').textContent=gPolicyECAGP?'Müdahale açık':'Müdahale kapalı';
       drawEntropyChart();
     }
 
@@ -616,13 +666,14 @@
       if (gStep >= 120) {
         clearInterval(gInterval);
         gRunning = false;
-        document.getElementById('gossip-play-text').textContent = 'Tamamlandı';
+        document.getElementById('gossip-play-text').textContent = 'Yeniden başlat';
+        document.getElementById('gossip-play-icon').textContent = '▶';
         return;
       }
       gStep++;
       document.getElementById('gossip-step-badge').textContent = `Adım: ${gStep} / 120`;
 
-      // Auto shock window [40, 75)
+      // Demo animation timing only.
       if (gStep === 40) {
         injectGossipShock();
       }
@@ -630,8 +681,19 @@
         document.getElementById('gossip-shock-banner').classList.add('hidden');
       }
 
-      // Update node states and epidemic gossip diffusion
+      // Arbitrary illustrative animation, independent of unpublished research.
       nodes.forEach(node => {
+        // Arbitrary animation only: cross-community movement is not a research model.
+        if (!node.destination && Math.random() < 0.0015) {
+          const next = (node.bubble + 1 + Math.floor(Math.random()*3)) % 4;
+          node.destination = {bubble:next,x:bubbleCenters[next].x+Math.random()*40-20,y:bubbleCenters[next].y+Math.random()*40-20};
+        }
+        if (node.destination) {
+          const dest = node.destination, dx=dest.x-node.x, dy=dest.y-node.y, distance=Math.hypot(dx,dy);
+          if (distance<7) {node.x=dest.x;node.y=dest.y;node.bubble=dest.bubble;node.destination=null;transfers++;}
+          else {node.x+=dx/distance*7;node.y+=dy/distance*7;}
+          return;
+        }
         // Subtle organic Brownian motion within bubble bounds
         const bc = bubbleCenters[node.bubble];
         node.x += node.vx;
@@ -643,26 +705,11 @@
           node.vy *= -1;
         }
 
-        // Rumor propagation
+        // Simple visual state changes, not the proposed research protocol.
         if (node.state === 'RUMOR') {
-          // If ECAGP is active, spawn paired counter-token after delay
-          if (gPolicyECAGP && Math.random() < 0.35) {
-            node.state = 'DAMPED';
-            node.valence = 0.45;
-            node.arousal = 0.20;
-            // Spawn counter token wave
-            const peers = nodes.filter(p => p.bubble === node.bubble && p.state === 'RUMOR');
-            peers.forEach(p => { p.state = 'DAMPED'; p.arousal = 0.22; });
-          } else if (!gPolicyECAGP) {
-            // Unregulated spread to neighbors
-            const neighbors = nodes.filter(n => Math.hypot(n.x - node.x, n.y - node.y) < 55);
-            neighbors.forEach(n => {
-              if (n.state === 'CALM' && Math.random() < 0.25) {
-                n.state = 'RUMOR';
-                n.arousal = 0.85;
-              }
-            });
-          }
+          const nearby=nodes.filter(n=>n.state==='CALM'&&Math.hypot(n.x-node.x,n.y-node.y)<38);
+          if (nearby.length && Math.random()<0.22) nearby[0].state='RUMOR';
+          if (gPolicyECAGP && Math.random()<0.11) node.state='DAMPED';
         }
       });
 
@@ -672,13 +719,11 @@
     }
 
     function recordEntropy(step) {
-      const progress = Math.min(1, step / 120);
-      const unregH = 0.55 + progress * 0.25;
-      const ecagpH = gPolicyECAGP ? 0.55 + Math.sin(progress * Math.PI) * 0.1 : unregH;
-      entropyHistory.push({ step, unregH, ecagpH });
-      document.getElementById('gossip-entropy-val').textContent = 'Örnek eğri';
-      document.getElementById('gossip-gap-display').textContent =
-        gPolicyECAGP ? 'Yavaşlatma örneği açık' : 'Yavaşlatma örneği kapalı';
+      const active=nodes.filter(n=>n.state==='RUMOR').length;
+      const balanced=nodes.filter(n=>n.state==='DAMPED').length;
+      entropyHistory.push({step,active,balanced});
+      document.getElementById('gossip-entropy-val').textContent=active+' aktif';
+      document.getElementById('gossip-gap-display').textContent=gPolicyECAGP?'Müdahale açık':'Müdahale kapalı';
     }
 
     function drawGossipMesh() {
@@ -688,20 +733,22 @@
       document.getElementById('kpi-arousal').textContent = counts.RUMOR;
       document.getElementById('kpi-neutralized').textContent = counts.DAMPED;
       document.getElementById('kpi-migrations').textContent = counts.CALM;
+      document.getElementById('kpi-transfers').textContent = transfers;
 
       // Draw bubble boundaries
       bubbleCenters.forEach((bc, idx) => {
         gossipCtx.save();
         gossipCtx.beginPath();
         gossipCtx.arc(bc.x, bc.y, 85, 0, Math.PI * 2);
-        gossipCtx.fillStyle = `${bc.color}10`;
-        gossipCtx.strokeStyle = `${bc.color}40`;
-        gossipCtx.lineWidth = 1.5;
+        gossipCtx.fillStyle = `${bc.color}18`;
+        gossipCtx.strokeStyle = `${bc.color}90`;
+        gossipCtx.lineWidth = 2;
         gossipCtx.fill();
         gossipCtx.stroke();
         gossipCtx.fillStyle = bc.color;
-        gossipCtx.font = '10px monospace';
-        gossipCtx.fillText(`Baloncuk ${idx+1}: ${bc.name}`, bc.x - 45, bc.y - 65);
+        gossipCtx.font = 'bold 12px system-ui';
+        gossipCtx.textAlign = 'center';
+        gossipCtx.fillText(bc.name, bc.x, bc.y - 97);
         gossipCtx.restore();
       });
 
@@ -728,7 +775,7 @@
           gossipCtx.shadowColor = '#f43f5e';
           gossipCtx.shadowBlur = 8;
         } else if (node.state === 'DAMPED') {
-          gossipCtx.fillStyle = '#38bdf8';
+          gossipCtx.fillStyle = '#34d399';
           gossipCtx.shadowBlur = 0;
         } else {
           gossipCtx.fillStyle = bubbleCenters[node.bubble].color;
@@ -736,89 +783,71 @@
         }
         gossipCtx.fill();
         gossipCtx.shadowBlur = 0;
+        if(node.destination){gossipCtx.beginPath();gossipCtx.arc(node.x,node.y,7,0,Math.PI*2);gossipCtx.strokeStyle='#60a5fa';gossipCtx.lineWidth=1.5;gossipCtx.stroke();}
       });
     }
 
     function drawEntropyChart() {
-      entropyCtx.clearRect(0, 0, entropyCanvas.width, entropyCanvas.height);
-      const w = entropyCanvas.width;
-      const h = entropyCanvas.height;
-
-      // Draw shock window background [40, 75]
-      const shockX1 = (40 / 120) * w;
-      const shockX2 = (75 / 120) * w;
-      entropyCtx.fillStyle = 'rgba(244, 63, 94, 0.12)';
-      entropyCtx.fillRect(shockX1, 0, shockX2 - shockX1, h);
-
-      // Grid lines
-      entropyCtx.strokeStyle = 'rgba(150, 150, 150, 0.15)';
-      entropyCtx.lineWidth = 0.5;
-      for (let y = 0.6; y <= 0.9; y += 0.1) {
-        const yPos = h - ((y - 0.55) / 0.4) * h;
-        entropyCtx.beginPath();
-        entropyCtx.moveTo(0, yPos);
-        entropyCtx.lineTo(w, yPos);
-        entropyCtx.stroke();
+      const c=entropyCtx,w=entropyCanvas.width,h=entropyCanvas.height,L=32,R=w-8,T=12,B=h-25;
+      c.clearRect(0,0,w,h);
+      c.font='11px system-ui'; c.textAlign='right';c.fillStyle='#94a3b8';
+      for (let v=0;v<=100;v+=25) {
+        const y=B-v/100*(B-T);
+        c.strokeStyle='rgba(148,163,184,.2)';c.lineWidth=1;
+        c.beginPath();c.moveTo(L,y);c.lineTo(R,y);c.stroke();
+        c.fillText(v,L-5,y+4);
       }
-
-      if (entropyHistory.length < 2) return;
-
-      // Draw Unregulated Line (Amber)
-      entropyCtx.beginPath();
-      entropyCtx.strokeStyle = '#f59e0b';
-      entropyCtx.lineWidth = 1.8;
-      entropyCtx.setLineDash([4, 3]);
-      entropyHistory.forEach((pt, idx) => {
-        const x = (pt.step / 120) * w;
-        const y = h - ((pt.unregH - 0.55) / 0.4) * h;
-        if (idx === 0) entropyCtx.moveTo(x, y);
-        else entropyCtx.lineTo(x, y);
-      });
-      entropyCtx.stroke();
-      entropyCtx.setLineDash([]);
-
-      // Draw ECAGP Line (Cyan)
-      entropyCtx.beginPath();
-      entropyCtx.strokeStyle = '#06b6d4';
-      entropyCtx.lineWidth = 2.2;
-      entropyHistory.forEach((pt, idx) => {
-        const x = (pt.step / 120) * w;
-        const y = h - ((pt.ecagpH - 0.55) / 0.4) * h;
-        if (idx === 0) entropyCtx.moveTo(x, y);
-        else entropyCtx.lineTo(x, y);
-      });
-      entropyCtx.stroke();
+      c.textAlign='center';
+      [0,30,60,90,120].forEach(n=>c.fillText(n,L+n/120*(R-L),h-6));
+      for (const [field,color] of [['active','#22d3ee'],['balanced','#f59e0b']]) {
+        c.beginPath();c.strokeStyle=color;c.lineWidth=2.5;
+        entropyHistory.forEach((p,i)=>{const x=L+p.step/120*(R-L),y=B-p[field]/100*(B-T);if(i)c.lineTo(x,y);else c.moveTo(x,y);});
+        c.stroke();
+        const p=entropyHistory.at(-1);if(p){c.beginPath();c.arc(L+p.step/120*(R-L),B-p[field]/100*(B-T),3,0,Math.PI*2);c.fillStyle=color;c.fill();}
+      }
     }
 
     // =========================================================================
     // Fictional examples used only by the public demonstration.
     function showSecurityExample(choice) {
-      const examples = {
-        observe: 'Hizmeti açık tut ve bir sonraki gözlemi kaydet. Süreklilik korunur, belirsizlik devam eder.',
-        limit: 'İnceleme sürerken ilgili erişimi sınırla. Etki alanı küçülür, bazı isteklere hizmet verilemeyebilir.',
-        review: 'Gözlemi ve seçenekleri yetkili inceleyene aktar. İnsan kararı için ek süre gerekir.'
+      const examples={
+        observe:{mode:'alert',status:'İzleniyor',goal:'Hizmet sürekliliği korunurken ek kanıt topla.',action:'Hizmet açık tutulur ve gözlem sürdürülür.',effect:'Kesinti yok; olayın niteliği henüz belirsiz.',title:'Gözlem devam ediyor'},
+        limit:{mode:'restricted',status:'Erişim sınırlı',goal:'Müdahalenin etkisini ilgili hizmetle sınırla.',action:'Yalnızca Hizmet B için erişim kısıtlanır.',effect:'Diğer hizmetler açık kalır; Hizmet B kısmen erişilemez.',title:'Hedefli sınırlandırma'},
+        review:{mode:'review',status:'İnceleme bekliyor',goal:'Belirsizliği yetkili bir inceleyenin değerlendirmesine sun.',action:'Olay kaydı ve bağlam incelemeye gönderilir.',effect:'Hizmetler açık kalır; ek karar süresi gerekebilir.',title:'İnsan incelemesine yönlendirildi'}
       };
-      document.getElementById('security-example').textContent = examples[choice];
+      const e=examples[choice];if(!e)return;
+      document.querySelectorAll('[data-security]').forEach(b=>{b.classList.toggle('selected',b.dataset.security===choice);b.setAttribute('aria-pressed',String(b.dataset.security===choice));});
+      document.querySelectorAll('[data-compare]').forEach(b=>b.classList.toggle('selected',b.dataset.compare===choice));
+      const node=document.getElementById('net-b');node.dataset.state=e.mode;node.querySelector('small').textContent=e.status;
+      document.getElementById('sec-observation').textContent='Hizmet B bağlantısında olağandışı etkinlik.';
+      document.getElementById('sec-goal').textContent=e.goal;
+      document.getElementById('sec-action').textContent=e.action;
+      document.getElementById('sec-effect').textContent=e.effect;
+      const card=document.getElementById('security-example');card.textContent=e.title+' — '+e.effect;
     }
-
     function updateClinAssureModel(choice) {
-      const examples = {
-        documented: ['İnsan incelemesine hazır', 'Gerekçe, yetkili inceleyicinin değerlendirmesine sunulur.'],
-        missing: ['Ek açıklama istenir', 'İnceleme öncesi eksik gerekçenin tamamlanması beklenir.'],
-        conflicting: ['İkinci inceleme istenir', 'Çelişkili kanıtlar değerlendirilene kadar karar açık kalır.']
+      const cases={
+        documented:{doc:['complete','Mevcut'],con:['complete','Tutarlı'],review:['pending','Uzman incelemesi bekleniyor'],title:'İnsan incelemesine hazır',desc:'Belge ve kanıt paketi yetkili inceleyenin değerlendirmesine sunulur.',status:'ready'},
+        missing:{doc:['attention','Eksik'],con:['pending','Değerlendirilmedi'],review:['pending','Ek belge bekleniyor'],title:'Ek açıklama gerekli',desc:'Eksik gerekçe tamamlanmadan paket incelemeye hazır olarak gösterilmez.',status:'attention'},
+        conflicting:{doc:['complete','Mevcut'],con:['attention','Çelişkili'],review:['pending','İkinci inceleme bekleniyor'],title:'İkinci inceleme gerekli',desc:'Çelişkili kanıtlar insan incelemesine yönlendirilir; karar açık kalır.',status:'attention'}
       };
-      const [title, detail] = examples[choice];
-      document.getElementById('route-name').textContent = title;
-      document.getElementById('route-desc').textContent = detail;
+      const e=cases[choice];if(!e)return;
+      function stage(id,pair){const el=document.getElementById(id);el.dataset.status=pair[0];el.querySelector('span').textContent=pair[1];}
+      function evidence(id,pair){const el=document.getElementById(id);el.dataset.status=pair[0];el.textContent=pair[1];}
+      stage('stage-input',['complete','Girdi alındı']);stage('stage-doc',e.doc);stage('stage-consistency',e.con);stage('stage-review',e.review);
+      evidence('ev-doc',e.doc);evidence('ev-con',e.con);evidence('ev-human',e.review);
+      document.getElementById('route-name').textContent=e.title;
+      document.getElementById('route-desc').textContent=e.desc;
+      document.getElementById('route-decision-card').dataset.status=e.status;
     }
-
     // Initialize on page load
     window.addEventListener('DOMContentLoaded', () => {
       initGossipNodes();
       updateClinAssureModel('documented');
+      showSecurityExample('observe');
       const params = new URLSearchParams(window.location.search);
       const initialTab = params.get('tab') || 'gossip';
-      switchTab(initialTab);
+      switchTab(['gossip','cyber','clinassure'].includes(initialTab)?initialTab:'gossip');
     });
   </script>
 </body>
