@@ -10,4 +10,4 @@ Bu sayfa üç kavramı temsili senaryolarla gösterir:
 
 Senaryolar, göstergeler ve kararlar gösterim için üretilmiştir. Sayfa gerçek deney verisi, hasta kaydı veya klinik karar sistemi kullanmaz.
 
-Yerelde çalıştırmak için `index.html` dosyasını açın ya da `python3 gui_server.py` komutunu kullanın.
+Yerelde çalıştırmak için `index.html` dosyasını tarayıcıda açın.
