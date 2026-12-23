@@ -42,3 +42,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** `git revert -m 2 <birleştirme commit'i>` sayfayı `47f7606` hâline döndürür
+
+## LOG-0004
+- **Tarih:** 23.12.2026
+- **İstek:** Demoların temsili olduğunu, ürün olmadığını ve araştırma kısmının "company confidential" olduğunu söyleyen uyarı (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Düşük; metin depo sahibinin isteğine göre
+- **Dal / PR:** `claude/arayuz-iyilestirme` → `main`, PR yok
+- **Base:** `d6819cc`; head bu kaydı içeren commit
+- **Yapılan:** Her demonun üstünde görünen Türkçe ve İngilizce uyarı, README'ye aynı metin
+- **Doğrulama:** İki dil, iki tema, 1280 ve 390 px; betik hatası ve taşma yok
+- **Yapılmayan:** Hukuki inceleme
+- **Bekleyen insan kararı:** Yok
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
