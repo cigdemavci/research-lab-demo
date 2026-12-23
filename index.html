@@ -728,13 +728,15 @@ footer{background:var(--sidebar)!important;border-color:var(--border)!important;
 @keyframes view-in{from{opacity:0;transform:translateY(10px)}}
 .lab-panel,.compare-card{transition:border-color .25s,box-shadow .25s}
 .lab-panel:hover,.compare-card:hover{border-color:color-mix(in srgb,var(--space) 45%,var(--border))!important}
+.i18n-loading body{visibility:hidden}
+.lang-control{border-radius:12px;padding:8px 10px;font-size:.75rem;font-weight:650;min-height:38px;border:1px solid var(--border);margin-right:-8px}
 .motion-control{padding:8px 10px;min-width:36px;justify-content:center}
 /* Title and tools on the first row, project tabs across the second. */
 header{flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between}
 header>div:first-child{flex:1 1 0;min-width:0}.header-tools{display:contents}
 header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;justify-content:center}
 .theme-control{align-self:center!important;min-height:38px;margin-right:-8px}.motion-control{margin-right:0}
-@media(max-width:750px){header .tab-btn{justify-content:flex-start}#lab-theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:750px){header{justify-content:flex-start!important}header>div:first-child{flex:1 0 100%!important}header .tab-btn{justify-content:flex-start}#lab-theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Cybersecurity story */
 .story-lead{font-size:.95rem;line-height:1.65;margin:10px 0 18px;max-width:78ch}
 .story-step{display:flex;gap:12px;margin-top:14px}.story-step>div{flex:1;min-width:0}.story-step .attack-controls{margin:8px 0 0}
@@ -765,6 +767,16 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
 @media(prefers-reduced-motion:reduce){#view-gossip,#view-cyber,#view-clinassure,#view-quantum{animation:none}}
 @media(forced-colors:active){.project-intro h2{color:CanvasText!important;background:none}}
 </style>
+  <script>
+    // Language: ?lang= first, then the saved choice, then the browser language (English unless Turkish).
+    (function () {
+      var ok = ['tr', 'en'], saved = null, asked = new URLSearchParams(location.search).get('lang');
+      try { saved = localStorage.getItem('research-lab-lang'); } catch (e) {}
+      var lang = ok.indexOf(asked) >= 0 ? asked : ok.indexOf(saved) >= 0 ? saved : /^tr/i.test(navigator.language || 'tr') ? 'tr' : 'en';
+      document.documentElement.lang = lang;
+      if (lang !== 'tr') document.documentElement.className = 'i18n-loading';
+    })();
+  </script>
   <script>try{if(localStorage.getItem("research-lab-theme")==="daylight")document.documentElement.dataset.labTheme="daylight"}catch(e){}</script>
 </head>
 <body class="bg-transparent text-[var(--foreground)] antialiased p-3 md:p-6">
@@ -803,6 +815,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
           <span>Quantum Reliability</span>
         </button>
       </nav>
+        <select id="lang-select" class="lang-control" aria-label="Dil / Language" onchange="chooseLanguage(this.value)"></select>
         <button type="button" class="theme-control" id="lab-theme-control" onclick="toggleLabTheme()"><span class="theme-icon" aria-hidden="true"></span><span id="lab-theme-label">Açık tema</span></button>
         <button type="button" class="theme-control motion-control" id="motion-control" onclick="toggleHeroMotion()" title="Arka plan hareketini durdur" aria-label="Arka plan hareketini durdur"><span aria-hidden="true">❚❚</span></button>
       </div>
@@ -1028,6 +1041,668 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
   </div>
 
   <!-- SCRIPT LOGIC (Vanilla JS, Zero External Libraries) -->
+  <script type="application/json" id="i18n-en">
+{
+"Açık tema": "Light theme",
+"Koyu tema": "Dark theme",
+"Duygusal içerik, birbirine bağlı sosyal topluluklar içinde nasıl yayılır? Ağ üzerindeki bir dengeleyici müdahalenin etkisini gözlemleyin.": "How does emotional content spread through connected social communities? Watch the effect of a balancing intervention on the network.",
+"Araştırma sorusu": "Research question",
+"Sosyal ağlarda yayılımı ve kutuplaşmayı azaltırken topluluklar arası iletişim nasıl korunabilir?": "How can we reduce spread and polarisation in social networks while keeping communities in contact with each other?",
+"Akış ve topoloji diyagramlarını aç ↓": "Open flow and topology diagrams ↓",
+"Başlat (Run Stream)": "Start",
+"⏭️ Adım (Step)": "⏭️ Step",
+"🔄 Sıfırla (Reset)": "🔄 Reset",
+"⚡ Duygusal yayılım başlat": "⚡ Start emotional spread",
+"Dengeleyici müdahale açık": "Balancing intervention on",
+"Hız:": "Speed:",
+"2x (Hızlı)": "2x (Fast)",
+"🌐 Dinamik sosyal baloncuklar • P2P ağ": "🌐 Dynamic social bubbles • P2P network",
+"Adım: 0 / 120": "Step: 0 / 120",
+"⚠️ ÖRNEK DALGA BAŞLATILDI": "⚠️ SAMPLE WAVE STARTED",
+"Bir baloncuk seçin": "Select a bubble",
+"Ağdaki bir düğüme tıklayarak topluluğunu ve durumunu inceleyin.": "Click a node in the network to see its community and state.",
+"Yayılım başlangıç topluluğu": "Community where the spread starts",
+"Teknoloji": "Technology",
+"Bilim": "Science",
+"Kültür": "Culture",
+"Siyaset": "Politics",
+"Seçili toplulukta başlat": "Start in selected community",
+"Düğümün taşınacağı topluluk": "Community to move the node to",
+"Örnek düğümü taşı": "Move sample node",
+"Bir yayılım veya topluluk geçişi başlatabilirsiniz.": "You can start a spread or move a node between communities.",
+"B1: Teknoloji": "B1: Technology",
+"B2: Bilim": "B2: Science",
+"B3: Kültür": "B3: Culture",
+"B4: Siyaset": "B4: Politics",
+"Aktif yayılım": "Actively spreading",
+"Topluluk geçişi": "Changing community",
+"Sakin (topluluk rengi)": "Calm (community colour)",
+"Dengelenmiş": "Balanced",
+"Düğüm sayısı • canlı demo": "Node count • live demo",
+"Aktif yayılımda": "Actively spreading",
+"Anlık demo sayısı": "Current demo count",
+"Dengelenen düğümler": "Balanced nodes",
+"Sakin düğümler": "Calm nodes",
+"Topluluklar arası geçiş": "Moves between communities",
+"Bu demo oturumunda": "In this demo session",
+"Grafik:": "Chart:",
+"Eğriler bu tarayıcı oturumunda oluşan sentetik düğüm durumlarını gösterir. Araştırma ölçümü veya protokol doğrulaması değildir.": "The curves show synthetic node states created in this browser session. They are not research measurements or a validation of the protocol.",
+"Akışlar ve topolojiler": "Flows and topologies",
+"Public demo koduna dayalı teknik görünüm · sentetik senaryolar": "Technical view based on the public demo code · synthetic scenarios",
+"Yayılım başlat": "Start spread",
+"Başlat / durdur": "Start / pause",
+"Bir adım": "One step",
+"Hedef topluluk": "Target community",
+"Düğüm geçir": "Move node",
+"Sıfırla": "Reset",
+"Demo hazır": "Demo ready",
+"Data flow · Veri akışı": "Data flow",
+"Kullanıcı girdisi": "User input",
+"Topluluk, hız, müdahale ayarı": "Community, speed, intervention setting",
+"seçimler": "choices",
+"Demo olayları": "Demo events",
+"Başlat / adım / taşı": "Start / step / move",
+"olay": "event",
+"Bellek içi düğümler": "In-memory nodes",
+"Konum, topluluk, durum": "Position, community, state",
+"özet": "summary",
+"Göstergeler": "Indicators",
+"Durum sayıları ve zaman serisi": "State counts and time series",
+"çizim": "drawing",
+"Görünüm": "View",
+"Ağ tuvali, grafik, seçili düğüm": "Network canvas, chart, selected node",
+"Tüm veriler tarayıcı oturumunda oluşturulur. Grafik, sentetik düğüm sayılarıdır; gerçek duygu verisi veya deney sonucu değildir.": "All data is created in the browser session. The chart shows synthetic node counts, not real emotion data or experimental results.",
+"Demo uygulama eşlemesi": "Where this lives in the demo code",
+"Activity flow · Aktivite akışı": "Activity flow",
+"Başlat / adım": "Start / step",
+"Kullanıcı eylemi": "User action",
+"Demo adımı": "Demo step",
+"Düğüm hareketini ve durumunu güncelle": "Update node movement and state",
+"Düğümün mevcut durumu": "Current state of the node",
+"Geçiş var": "Moving",
+"Topluluk değişimi": "Community change",
+"Hedefe doğru animasyon": "Animate towards the target",
+"Geçiş yok": "Not moving",
+"Yerel güncelleme": "Local update",
+"Temsili yayılım / dengeleme": "Illustrative spread / balancing",
+"Durumları özetle": "Summarise states",
+"Sayaçlar ve geçmiş": "Counters and history",
+"Ekranı yenile": "Refresh the screen",
+"Yeni adım veya durdur": "Next step or stop",
+"Dallanma yalnızca gösterim kodunu betimler. Araştırmanın karar ölçütleri, matematiksel formülleri ve algoritma parametreleri burada yer almaz.": "The branches describe the demo code only. The decision criteria, mathematical formulas and algorithm parameters of the research are not included.",
+"Network topology · Mantıksal ağ": "Network topology · Logical network",
+"Demo etkileşim alanı": "Demo interaction area",
+"Temsili düğüm geçişi": "Illustrative node movement",
+"sentetik düğüm": "synthetic nodes",
+"Bağlantılar yalnızca o anda hareket halinde olan sentetik düğümlerin topluluk geçişlerini gösterir. Merkezi sunucu veya sabit ağ protokolü değildir.": "The links show only synthetic nodes that are moving between communities right now. They do not represent a central server or a fixed network protocol.",
+"Canlı düğüm sayıları ve hareket bağlantıları tarayıcıdaki güncel topluluk üyeliği ve hedeflerinden hesaplanır. Gerçek dağıtık haberleşme gerçekleştirilmez.": "Live node counts and movement links are computed from current community membership and targets in the browser. No real distributed communication takes place.",
+"Architecture topology · Mimari topoloji": "Architecture topology",
+"Etkileşim katmanı": "Interaction layer",
+"Kontrol ve seçim": "Controls and selection",
+"Butonlar, seçim alanları": "Buttons, selection fields",
+"Gözlemci": "Inspector",
+"Düğüm inceleme paneli": "Node details panel",
+"Tarayıcı içi uygulama": "In-browser application",
+"Demo olay işleyicileri": "Demo event handlers",
+"Başlat, durdur, taşı": "Start, pause, move",
+"Animasyon / durum": "Animation / state",
+"Bellek içi nodes": "In-memory nodes",
+"Görselleştirme": "Visualisation",
+"Ağ Canvas": "Network canvas",
+"Grafik / KPI": "Chart / KPI",
+"drawEntropyChart, sayaçlar": "drawEntropyChart, counters",
+"Tek sayfalı HTML/CSS/JavaScript demo mimarisidir; bu katmanlar ayrı sunucu veya araştırma protokolü bileşenleri değildir.": "This is the architecture of a single-page HTML/CSS/JavaScript demo; the layers are not separate servers or components of the research protocol.",
+"Araştırma bağlamı ve mimari yaklaşım": "Research context and architectural approach",
+"Sosyal ağlarda benzer görüş ve duygular etrafında oluşan kapalı topluluklar, içerik yayılımını ve farklı perspektiflerle etkileşimi etkileyebilir.": "Closed communities that form around similar views and emotions can affect how content spreads and how people meet other perspectives.",
+"Yaklaşım · Emotional gossip": "Approach · Emotional gossip",
+"İletiler yalnızca bilgi değil, duygusal bağlam da taşır. Dengeleyici karşı içerik ve topluluklar arası iletişim, araştırılan müdahale kavramlarıdır.": "Messages carry emotional context as well as information. Balancing counter-content and communication between communities are the intervention concepts under study.",
+"Araştırılan etkiler": "Effects under study",
+"Yayılımın topluluklar içinde ve arasında nasıl değiştiği, aktif düğüm sayısı, dengelenme ve topluluk hareketliliği gibi gözlemlenebilir davranışlar.": "Observable behaviour such as how spread changes within and between communities, the number of active nodes, balancing and movement between communities.",
+"Dağıtık iletişim akışı": "Distributed communication flow",
+"Sosyal baloncuk": "Social bubble",
+"Ortak ilgi alanı etrafındaki düğümler": "Nodes around a shared interest",
+"Komşulara aktarılan temsili duygu / içerik sinyali": "Illustrative emotion / content signal passed to neighbours",
+"Dengeleyici alternatif içerik kavramı": "The concept of balancing alternative content",
+"Topluluk hareketliliği": "Community mobility",
+"Farklı bağlamlar arasında bağlantı ve geçiş": "Links and movement between contexts",
+"Bu akış iletişim ve dengeleme kavramlarını açıklar; özgün token üretme, yönlendirme ve karar politikaları gösterilmez.": "This flow explains the communication and balancing concepts; the original token generation, routing and decision policies are not shown.",
+"Bir siber saldırıda neyi kapatmalı, neyi açık bırakmalı? Dört müdahaleyi deneyin; her birinin nedenini, sonucunu ve bedelini görün.": "During a cyber attack, what should you shut down and what should you keep running? Try four responses and see the reason, result and cost of each.",
+"Bir güvenlik müdahalesi neden seçildi ve hangi hizmetler etkilenebilir?": "Why was a security response chosen, and which services might it affect?",
+"Senaryo: Ağa biri sızdı. Ne yaparsınız?": "Scenario: Someone broke into the network. What do you do?",
+"Bir 6G ağı üç hizmeti birlikte taşıyor:": "One 6G network carries three services:",
+"canlı video": "live video",
+"otonom araçlar": "self-driving vehicles",
+"ve": "and",
+"akıllı sayaçlar": "smart meters",
+". Araç hattında tuhaf bir etkinlik başlıyor. Beklerseniz saldırı yayılabilir; fazla kapatırsanız sağlam hizmetleri de durdurursunuz. Açıklanabilir güvenlik, seçilen müdahalenin": ". Something odd starts on the vehicle line. If you wait, an attack may spread; if you shut down too much, you also stop healthy services. Explainable security shows you the",
+"nedenini": "reason",
+"bedelini": "cost",
+"görünür kılar.": "of the response you choose.",
+"Durumu seçin": "Choose the situation",
+"Gerçek saldırı": "Real attack",
+"Yanlış alarm": "False alarm",
+"Müdahaleyi seçin": "Choose a response",
+"İzle, dokunma": "Watch and wait",
+"Hiçbir hizmeti kapatma, izlemeye devam et.": "Shut nothing down and keep watching.",
+"Yalnızca şüpheliyi ayır": "Isolate the suspect",
+"Sadece otonom araç hattını ağdan ayır.": "Cut only the vehicle line off the network.",
+"Hepsini kapat": "Shut everything down",
+"Üç hizmeti birden kapat, ağı temizle.": "Shut down all three services and clean the network.",
+"Uzmana sor": "Ask an expert",
+"Kararı bir insan versin; yanıt zaman alır.": "Let a person decide; the answer takes time.",
+"Oynatın ve sonucu izleyin": "Play it and watch the result",
+"Olayı başlat": "Start the incident",
+"Baştan başlat": "Start again",
+"Duraklat": "Pause",
+"Devam et": "Continue",
+"Tek adım": "One step",
+"Ağda şu an ne oluyor?": "What is happening in the network?",
+"Sızma": "Break-in",
+"Fark etme": "Detection",
+"Müdahale": "Response",
+"İşe yaradı mı?": "Did it work?",
+"Normale dönüş": "Back to normal",
+"6G ağı": "6G network",
+"Hizmetleri birbirine bağlar": "Connects the services",
+"Canlı video": "Live video",
+"Çalışıyor": "Working",
+"Otonom araçlar": "Self-driving vehicles",
+"Akıllı sayaçlar": "Smart meters",
+"Şüpheli": "Suspicious",
+"Saldırı altında": "Under attack",
+"Ağır zarar": "Badly hit",
+"Kapatıldı": "Shut down",
+"Normale döndü": "Back to normal",
+"Bilerek kapatıldı": "Shut down on purpose",
+"Bir hizmete tıklayın": "Click a service",
+"Hizmetin ne işe yaradığını ve şu anki durumunu görün.": "See what the service does and how it is doing now.",
+"Hizmetlerin ne kadarı çalışıyor? (%)": "How much of the service is working? (%)",
+"Çizgi düştükçe kullanıcılar daha çok hizmet kaybeder. İnce çizgiler daha önce denediğiniz müdahalelerdir.": "The lower the line, the more service users lose. Thin lines are responses you tried earlier.",
+"Kararın açıklaması": "The decision explained",
+"Ne görüldü?": "What was seen?",
+"Neden bu müdahale?": "Why this response?",
+"Ne değişti?": "What changed?",
+"Bedeli ne oldu?": "What did it cost?",
+"Sonuçları karşılaştırın ·": "Compare the results ·",
+"Dördünü birden göster": "Show all four",
+"Sonuç": "Result",
+"Zarar gören hizmet": "Services harmed",
+"Kapatılan hizmet": "Services shut down",
+"Hizmet kaybı": "Service lost",
+"Bu, önceden yazılmış kurgusal bir senaryodur. Yüzdeler yalnızca bu senaryodan hesaplanır; araştırma sonucu, gerçek ağ ölçümü veya laboratuvarın karar yöntemi değildir.": "This is a fictional, pre-written scenario. The percentages are computed from this scenario only; they are not research results, real network measurements or the lab's decision method.",
+"Saldırı başlat": "Start attack",
+"Adım": "Step",
+"İzle": "Watch",
+"Şüpheliyi ayır": "Isolate suspect",
+"Senaryo seçimi": "Scenario choice",
+"Durum ve müdahale": "Situation and response",
+"seçim": "choice",
+"Public senaryo verisi": "Public scenario data",
+"Adım adım yazılmış olay": "Incident written step by step",
+"eşleme": "mapping",
+"Ekran durumları": "Screen states",
+"Hizmet durumu ve etki kapsamı": "Service state and extent of impact",
+"gösterim": "display",
+"Topoloji, açıklama izi, karşılaştırma": "Topology, explanation trail, comparison",
+"Hazır kurgusal senaryo verisi doğrudan görünüme aktarılır. Gerçek ağ telemetrisi, güvenlik motoru veya karar politikası kullanılmaz.": "Ready-made fictional scenario data goes straight to the view. No real network telemetry, security engine or decision policy is used.",
+"Olay senaryosu": "Incident scenario",
+"Araç hattında alarm": "Alarm on the vehicle line",
+"Müdahaleyi seç": "Choose a response",
+"Kullanıcı kontrolü": "User control",
+"Seçilen senaryo": "Chosen scenario",
+"Hizmetler açık": "Services stay on",
+"Gerçek saldırıysa yayılır": "Spreads if the attack is real",
+"Tek hizmet kapalı": "One service off",
+"Diğerleri çalışır": "The others keep working",
+"Tüm hizmetler kapalı": "All services off",
+"Sağlamlar da durur": "Healthy ones stop too",
+"Uzman karar verir": "An expert decides",
+"Beklerken risk sürer": "Risk continues while waiting",
+"Topolojiyi güncelle": "Update the topology",
+"Renk ve etki göstergesi": "Colour and impact indicator",
+"Gerekçeyi göster": "Show the reason",
+"Kurgusal açıklama izi": "Fictional explanation trail",
+"Kullanıcı seçenek değiştirince hazır senaryonun görünümü güncellenir; otomatik siber savunma veya deneysel doğrulama çalıştırılmaz.": "When the user changes an option, the view of the ready-made scenario is updated; no automated cyber defence or experimental validation is run.",
+"Network topology · Mantıksal hizmet ağı": "Network topology · Logical service network",
+"Temsili mantıksal kontrol": "Illustrative logical control",
+"Mantıksal hizmet grupları ve seçilen demo durumu. Gerçek düğüm adresleri, bağlantı protokolleri ve fiziksel ağ altyapısı gösterilmez.": "Logical service groups and the chosen demo state. Real node addresses, connection protocols and physical network infrastructure are not shown.",
+"Baloncuk renkleri ve durumları mevcut demo topolojisinin DOM durumlarıyla eşlenir. Ağ orkestrasyonu yapılmaz.": "Bubble colours and states mirror the current demo topology on the page. No network orchestration takes place.",
+"Senaryo seçici": "Scenario selector",
+"Dört örnek müdahale": "Four sample responses",
+"Hizmet inceleme": "Service details",
+"Baloncuk seçimi": "Bubble selection",
+"Sentetik senaryo eşlemesi": "Synthetic scenario mapping",
+"Hazır örnekler": "Ready-made examples",
+"Ekran durumu güncelleme": "Screen state update",
+"Hizmetler, etki ve açıklama": "Services, impact and explanation",
+"Sunum katmanı": "Presentation layer",
+"Hizmet topolojisi": "Service topology",
+"Durum renkleri": "State colours",
+"Açıklama izi": "Explanation trail",
+"Kurgusal gerekçe": "Fictional reasoning",
+"Etki göstergeleri": "Impact indicators",
+"Gösterilen hizmet sayıları": "Service counts shown",
+"Bu, public arayüzün kod yapısıdır. Araştırma mimarisindeki özgün kontrol motoru, bağlantılar ve politikalar açıklanmaz.": "This is the code structure of the public interface. The original control engine, connections and policies of the research architecture are not disclosed.",
+"6G/O-RAN gibi bağlantılı hizmet ortamlarında bir bileşene müdahale, başka hizmetlerde kesintiye neden olabilir. Yalnızca güvenlik olayını durdurmak yeterli değildir.": "In connected service environments such as 6G/O-RAN, acting on one component can disrupt other services. Stopping the security incident alone is not enough.",
+"Yaklaşım · Closed-loop explainability": "Approach · Closed-loop explainability",
+"Gözlem, karar, mimari müdahale ve son durum değerlendirmesi bir geri bildirim döngüsü olarak ele alınır. Karar gerekçesi etkilenen mimari bileşenlere bağlanır.": "Observation, decision, architectural action and assessment of the outcome are treated as a feedback loop. The reason for a decision is linked to the architectural components it affects.",
+"İzolasyon kapsamı, hizmet sürekliliği, kararın izlenebilirliği ve müdahalenin yan etkileri. Gerçek performans ölçümleri burada sunulmaz.": "Extent of isolation, service continuity, traceability of the decision and side effects of the response. Real performance measurements are not presented here.",
+"Kapalı döngü güvenlik mimarisi": "Closed-loop security architecture",
+"Ağ olayına ilişkin gözlem": "Observation of the network event",
+"Güvenlik amacı ve seçenekler": "Security goal and options",
+"Seçilen mimari müdahale": "Chosen architectural action",
+"Beklenen ve gözlenen etkiyi kontrol et": "Check expected against observed effect",
+"Bu şema araştırma probleminin mimari bağlamını anlatır; özgün karar ve doğrulama yönteminin uygulaması değildir.": "This diagram explains the architectural context of the research problem; it does not implement the original decision and verification method.",
+"Yüksek riskli yapay zekâ çıktılarının insan incelemesine sunulmadan önce hangi kanıtların mevcut olduğunun değerlendirilmesini keşfedin.": "Explore how to check which evidence is available before high-risk AI outputs go to human review.",
+"Klinik yapay zekâ çıktılarının anlaşılabilir ve izlenebilir biçimde insan denetimine alınması nasıl desteklenebilir?": "How can we support understandable and traceable human oversight of clinical AI outputs?",
+"Sentetik kanıt senaryosu": "Synthetic evidence scenario",
+"Bir yapay zekâ çıktısı için kanıt paketinin durumunu seçin.": "Choose the state of the evidence package for an AI output.",
+"Kanıt durumu": "Evidence state",
+"Açıklanabilir model · gerekçe belgelenmiş": "Explainable model · reasoning documented",
+"Opak model · gerekçe eksik": "Opaque model · reasoning missing",
+"Model kanıtları çelişkili": "Conflicting model evidence",
+"Güvence ve insan denetimi akışı": "Assurance and human oversight flow",
+"Kanıt paketinin temsili değerlendirme aşamaları.": "Illustrative assessment stages of the evidence package.",
+"Kanıt paketi": "Evidence package",
+"Girdi alındı": "Input received",
+"Belgelendirme": "Documentation",
+"Kanıt tutarlılığı": "Evidence consistency",
+"İnsan denetimi": "Human oversight",
+"Bir güvence baloncuğu seçin": "Select an assurance bubble",
+"Aşamaya tıklayarak kontrolün amacını ve anlık durumunu inceleyin.": "Click a stage to see the purpose of the check and its current state.",
+"Kanıt görünümü": "Evidence view",
+"Model çıktısı kaydı": "Record of model output",
+"Mevcut": "Available",
+"Karar gerekçesi": "Decision reasoning",
+"Kanıtların tutarlılığı": "Consistency of evidence",
+"İnsan değerlendirmesi": "Human assessment",
+"İnceleme yönlendirmesi": "Review routing",
+"Son karar ve klinik değerlendirme yetkili insan uzmanlarına aittir.": "The final decision and clinical assessment belong to authorised human experts.",
+"Model kalitesi ve güvence aynı şey değildir": "Model quality and assurance are not the same thing",
+"Boyut": "Dimension",
+"Model değerlendirme sorusu": "Model evaluation question",
+"Meta-güvence sorusu": "Meta-assurance question",
+"Performans": "Performance",
+"Model nasıl sonuç veriyor?": "How well does the model perform?",
+"Performans kanıtı ve sınırlılıkları belgelenmiş mi?": "Are the performance evidence and its limits documented?",
+"Açıklanabilirlik": "Explainability",
+"Çıktı nasıl açıklanıyor?": "How is the output explained?",
+"Uzman gerekçeyi inceleyebiliyor mu?": "Can an expert examine the reasoning?",
+"İzlenebilirlik": "Traceability",
+"Hangi model ve veri kullanıldı?": "Which model and data were used?",
+"Çıktı ile kanıt belgeleri ilişkilendirilebilir mi?": "Can the output be linked to the evidence documents?",
+"Çıktı nasıl sunuluyor?": "How is the output presented?",
+"Eksik veya çelişkili kanıtlar görünür mü?": "Is missing or conflicting evidence visible?",
+"Kurgusal meta-güvence gösterimi. Gerçek hasta kaydı, klinik skor, araştırma eşikleri veya klinik karar sistemi içermez.": "Fictional meta-assurance demonstration. It contains no real patient records, clinical scores, research thresholds or clinical decision system.",
+"Belgeli kanıt": "Documented evidence",
+"Eksik kanıt": "Missing evidence",
+"Çelişkili kanıt": "Conflicting evidence",
+"Belgeli / eksik / çelişkili": "Documented / missing / conflicting",
+"Örnek kanıt paketi": "Sample evidence package",
+"Hazır sentetik durumlar": "Ready-made synthetic states",
+"durum": "state",
+"Görünüm eşlemesi": "View mapping",
+"Belge ve tutarlılık bilgisi": "Document and consistency information",
+"İnceleme görünümü": "Review view",
+"Aşama renkleri, kanıt listesi, yönlendirme": "Stage colours, evidence list, routing",
+"Hasta, model veya klinik veri alınmaz. Örnek durumlar tarayıcıda hazır metinler olarak çalışır.": "No patient, model or clinical data is taken in. The sample states run in the browser as ready-made text.",
+"Örnek paketi seç": "Choose a sample package",
+"Kullanıcı seçimi": "User choice",
+"Kurgusal durum yükle": "Load fictional state",
+"Hazır senaryo": "Ready-made scenario",
+"Seçili örnek": "Selected example",
+"Belgeli": "Documented",
+"İncelemeye hazır": "Ready for review",
+"İnsan incelemesi bekler": "Awaits human review",
+"Eksik": "Missing",
+"Ek açıklama": "Further explanation",
+"Belge bekler": "Awaits document",
+"Çelişkili": "Conflicting",
+"İkinci inceleme": "Second review",
+"Karar açık kalır": "Decision stays open",
+"Ekran durumlarını güncelle": "Update screen states",
+"Kanıt ve güvence görünümü": "Evidence and assurance view",
+"Yönlendirmeyi göster": "Show routing",
+"Uzman değerlendirmesi kavramı": "The concept of expert assessment",
+"Dallanma, public demodaki üç önceden tanımlanmış örneği gösterir; gerçek klinik uygunluk kriteri veya otomatik güvence kararı değildir.": "The branches show the three predefined examples in the public demo; they are not real clinical eligibility criteria or automated assurance decisions.",
+"Network topology · Mantıksal iletişim": "Network topology · Logical communication",
+"Örnek paket": "Sample package",
+"Girdi mevcut": "Input available",
+"Uzman bekleniyor": "Awaiting expert",
+"Mantıksal tarayıcı içi etkileşim: seçilen senaryoda yönlendirme baloncuğu ve bağlantı durumu değişir. Fiziksel ağ veya klinik uzman entegrasyonu yoktur.": "Logical interaction inside the browser: the routing bubble and link state change with the chosen scenario. There is no physical network or clinical expert integration.",
+"Bu görünüm gerçek klinik ağ topolojisi yerine mevcut kodun mantıksal etkileşim noktalarını gösterir.": "This view shows the logical interaction points of the current code, not a real clinical network topology.",
+"Hazır kurgusal örnek": "Ready-made fictional example",
+"Aşama inceleme": "Stage details",
+"Sentetik durum eşlemesi": "Synthetic state mapping",
+"Belge, tutarlılık, inceleme": "Document, consistency, review",
+"Aşama ve kanıt etiketleri": "Stage and evidence labels",
+"Güvence akışı": "Assurance flow",
+"Aşama baloncukları": "Stage bubbles",
+"Kanıt listesi": "Evidence list",
+"Durum etiketleri": "State labels",
+"İnceleme kartı": "Review card",
+"Kurgusal yönlendirme": "Fictional routing",
+"Bu topoloji yalnızca public HTML/JS demonstratörü temsil eder. Özgün meta-güvence modeli, eşikler ve araştırma tasarımı bulunmaz.": "This topology represents only the public HTML/JS demonstrator. The original meta-assurance model, thresholds and research design are not included.",
+"Bir klinik yapay zekâ modelinin çıktı üretmesi, çıktının güvenilir, açıklanabilir veya uzman incelemesine hazır olduğunu tek başına göstermez.": "The fact that a clinical AI model produces an output does not by itself show that the output is reliable, explainable or ready for expert review.",
+"Yaklaşım · Clinical meta-assurance": "Approach · Clinical meta-assurance",
+"ClinAssure, klinik modelin yerine geçen bir karar modeli değil; model çıktısını ve ona ilişkin güvence kanıtlarını değerlendirme sürecine bağlayan üst katmandır.": "ClinAssure is not a decision model that replaces the clinical model; it is a layer above it that connects the model output and its assurance evidence to the assessment process.",
+"Kanıt eksikliklerinin görünür hale gelmesi, açıklanabilirlik, izlenebilirlik ve insan denetimine yönlendirmenin desteklenmesi. Bu demo klinik etkinlik ölçmez.": "Making evidence gaps visible and supporting explainability, traceability and routing to human oversight. This demo does not measure clinical effectiveness.",
+"Karaciğer nakli karar desteği bağlamı": "Liver transplant decision support context",
+"Varsayımsal bir karar destek modeli bir çıktı üretir. Burada hastaya veya nakil uygunluğuna dair karar verilmez; yalnızca çıktının incelenebilmesi için gerekli güvence kanıtlarının durumu ele alınır.": "A hypothetical decision support model produces an output. No decision is made here about a patient or transplant eligibility; only the state of the assurance evidence needed to review the output is considered.",
+"Varsayımsal model çıktısı": "Hypothetical model output",
+"Kaynak, gerekçe ve değerlendirme belgeleri": "Source, reasoning and assessment documents",
+"Kanıta dayalı inceleme hazırlığı": "Evidence-based review preparation",
+"Yetkili uzman değerlendirmesi": "Assessment by an authorised expert",
+"Gürültülü kübitlerle çalışan bir hesaplamanın sonucuna ne kadar güvenebiliriz? Yedekliliğin güvenilirliğe etkisini ve maliyetini gözlemleyin.": "How far can we trust the result of a computation that runs on noisy qubits? Watch how redundancy affects reliability, and what it costs.",
+"Kuantum sistemlerinde güvenilirlik, kaynak maliyeti dengelenerek nasıl artırılabilir ve açıklanabilir?": "How can reliability in quantum systems be improved and explained while balancing resource cost?",
+"Senaryo: bir bitlik bilgiyi koruma": "Scenario: protecting one bit of information",
+"Kübit |0⟩ durumunda hazırlanır, gürültülü ortamdan geçer ve okunur. Doğru sonuç 0’dır.": "The qubit is prepared in state |0⟩, passes through a noisy environment and is read out. The correct result is 0.",
+"Korumasız": "Unprotected",
+"3 kübitlik tekrar": "3-qubit repetition",
+"5 kübitlik tekrar": "5-qubit repetition",
+"Kübit başına hata olasılığı": "Error probability per qubit",
+"▶ Başlat": "▶ Start",
+"Tek deneme": "Single trial",
+"Devre · son deneme": "Circuit · last trial",
+"X, gürültünün çevirdiği kübiti gösterir. Gürültü sütunundaki bir baloncuğa tıklayarak hatayı kendiniz ekleyin veya kaldırın.": "X marks a qubit flipped by noise. Click a bubble in the noise column to add or remove an error yourself.",
+"Doğru sonuç oranı (%) • canlı demo": "Correct results (%) • live demo",
+"Kesikli çizgiler, bu basit modelin beklenen değerleridir.": "Dashed lines are the expected values of this simple model.",
+"Yatay eksen: deneme": "Horizontal axis: trial",
+"Gözlenen doğru oranı": "Observed share correct",
+"Seçilen yaklaşım": "Chosen approach",
+"Giderilen hata": "Errors corrected",
+"Kübit bozuldu, sonuç doğru kaldı": "A qubit flipped, the result stayed correct",
+"Kullanılan kübit": "Qubits used",
+"Bir bitlik bilgi için": "For one bit of information",
+"Alternatif yaklaşımlar": "Alternative approaches",
+"Kaynak öncelikli": "Resources first",
+"En az kübit; her hata sonuca yansır.": "Fewest qubits; every error reaches the result.",
+"Dengeli": "Balanced",
+"Tek kübit hatasını giderir; 3 kat kübit kullanır.": "Corrects one qubit error; uses 3 times the qubits.",
+"Güvenilirlik öncelikli": "Reliability first",
+"İki kübite kadar hatayı giderir; 5 kat kübit kullanır.": "Corrects errors on up to two qubits; uses 5 times the qubits.",
+"Kararın açıklanabilirlik izi": "Explanation trail for the decision",
+"Gözlem": "Observation",
+"Beklenen etki": "Expected effect",
+"Sınırlılık": "Limitation",
+"Hata olasılığı, kübit sayısı": "Error probability, number of qubits",
+"ayarlar": "settings",
+"Rastgele hatalar": "Random errors",
+"Her kübit için ayrı": "Separate for each qubit",
+"hatalar": "errors",
+"Çoğunluk oyu": "Majority vote",
+"Doğru veya yanlış sonuç": "Correct or wrong result",
+"sonuç": "result",
+"Sayaçlar": "Counters",
+"Doğru oranı ve geçmiş": "Share correct and history",
+"Devre, grafik, açıklama": "Circuit, chart, explanation",
+"Hatalar tarayıcıda rastgele üretilir. Oranlar sentetik denemelerden hesaplanır; kuantum donanımı ölçümü değildir.": "Errors are generated at random in the browser. The rates are computed from synthetic trials; they are not quantum hardware measurements.",
+"Başlat / tek deneme": "Start / single trial",
+"Gürültüyü uygula": "Apply noise",
+"Kübitleri rastgele boz": "Flip qubits at random",
+"Kübitleri oku": "Read the qubits",
+"Bozulanları say": "Count the flipped ones",
+"Bozulan kübitler çoğunlukta mı?": "Are most qubits flipped?",
+"Hayır": "No",
+"Sonuç doğru": "Correct result",
+"Varsa hata giderilir": "Any error is corrected",
+"Evet": "Yes",
+"Sonuç yanlış": "Wrong result",
+"Çoğunluk yanılır": "The majority is wrong",
+"Sayaçları güncelle": "Update the counters",
+"Korumasız ve seçilen yaklaşım": "Unprotected and chosen approach",
+"Yeni deneme veya 200’de dur": "Next trial, or stop at 200",
+"Akış, ders kitabındaki tekrar kodunu betimler. Elle eklenen hatalar sayaçlara katılmaz.": "The flow describes the textbook repetition code. Errors added by hand are not counted.",
+"Network topology · Mantıksal kübit bağlantıları": "Network topology · Logical qubit connections",
+"Kübit 1": "Qubit 1",
+"Kübit 2": "Qubit 2",
+"Kübit 3": "Qubit 3",
+"Kübit 4": "Qubit 4",
+"Kübit 5": "Qubit 5",
+"Çizgiler, kodlamadaki CNOT kapılarını gösterir: Kübit 1 kontrol, diğerleri hedeftir. Fiziksel bir işlemcinin bağlantı haritası değildir.": "The lines show the CNOT gates used for encoding: qubit 1 is the control and the others are targets. This is not the connection map of a physical processor.",
+"Kübit sayısı ve durumlar, seçilen yaklaşıma ve son denemeye göre canlı güncellenir.": "The number of qubits and their states update live with the chosen approach and the last trial.",
+"Koruma ve gürültü seçimi": "Protection and noise choice",
+"Butonlar, kaydırıcı": "Buttons, slider",
+"Elle hata ekleme": "Adding errors by hand",
+"Devredeki baloncuklar": "Bubbles in the circuit",
+"Deneme döngüsü": "Trial loop",
+"Beklenen değer hesabı": "Expected value calculation",
+"Bellek içi durum": "In-memory state",
+"Devre SVG": "Circuit SVG",
+"Grafik Canvas": "Chart canvas",
+"Göstergeler ve açıklama": "Indicators and explanation",
+"Tek sayfalı HTML/CSS/JavaScript demo mimarisidir; kuantum işlemcisine veya sunucuya bağlanmaz.": "This is the architecture of a single-page HTML/CSS/JavaScript demo; it does not connect to a quantum processor or a server.",
+"Bilinen bir ders kitabı örneğinin (tekrar kodu) tarayıcıda çalışan sentetik gösterimi. Yalnızca birbirinden bağımsız bit çevirme hatalarını modeller; faz hatalarını, kapı hatalarını ve gerçek kuantum donanımını kapsamaz. Laboratuvarın araştırma yöntemi veya ölçümü değildir.": "A synthetic in-browser demonstration of a well-known textbook example (the repetition code). It models independent bit-flip errors only and does not cover phase errors, gate errors or real quantum hardware. It is not the lab's research method or a measurement.",
+"Araştırma bağlamı ve temel kavramlar": "Research context and key concepts",
+"Kübitler çevreleriyle etkileşir; hesaplama sürerken durumları bozulabilir. Aynı devre her çalıştırmada farklı bir sonuç verebilir.": "Qubits interact with their surroundings, so their states can be disturbed during a computation. The same circuit may give a different result on each run.",
+"Yaklaşım · Redundancy": "Approach · Redundancy",
+"Bilgi tek kübit yerine birkaç kübite yayılır. Azınlıkta kalan hatalar, okuma sonunda çoğunluk oyuyla giderilebilir.": "Information is spread over several qubits instead of one. Errors in the minority can be corrected by a majority vote after readout.",
+"İncelenen etkiler": "Effects examined",
+"Gürültü düzeyi, doğru sonuç oranı ve kullanılan kübit sayısı arasındaki ödünleşim. Gerçek donanım ölçümü sunulmaz.": "The trade-off between noise level, share of correct results and number of qubits used. No real hardware measurements are presented.",
+"Akış": "Flow",
+"Bilgi birden çok kübite yayılır": "Information is spread over several qubits",
+"Kübitler birbirinden bağımsız bozulabilir": "Qubits can flip independently of each other",
+"Her kübit ayrı okunur": "Each qubit is read separately",
+"Çoğunluk sonucu belirler": "The majority decides the result",
+"TOBB Ekonomi ve Teknoloji Üniversitesi • Bilgisayar Mühendisliği Bölümü": "TOBB University of Economics and Technology • Department of Computer Engineering",
+"Temsili senaryolar · Illustrative scenarios": "Illustrative scenarios",
+"Arka plan hareketini durdur": "Stop background motion",
+"Arka plan hareketini başlat": "Start background motion",
+"Dört topluluklu sentetik ağın canlı görünümü. Düğümü seçmek için tıklayın veya ok tuşlarını kullanın.": "Live view of a synthetic network with four communities. Click or use the arrow keys to select a node.",
+"Adım başına aktif ve dengelenmiş düğüm sayısı grafiği": "Chart of active and balanced node counts per step",
+"Dinamik senaryo kontrolü": "Live scenario controls",
+"Diyagram türü": "Diagram type",
+"Durum": "Situation",
+"Müdahale seçenekleri": "Response options",
+"Olayın aşamaları": "Stages of the incident",
+"Senaryo adımlarına göre çalışan hizmet oranı": "Share of service working at each scenario step",
+"Koruma seçenekleri": "Protection options",
+"Son denemenin devre şeması": "Circuit diagram of the last trial",
+"Deneme sayısına göre korumasız ve seçilen yaklaşımın doğru sonuç oranı": "Share of correct results by number of trials, unprotected and with the chosen approach",
+"Adım {0} / {1} · {2} aktif · {3} geçiş halinde · {4} tamamlanan geçiş": "Step {0} / {1} · {2} active · {3} moving · {4} completed moves",
+"{0} düğüm": "{0} node(s)",
+"Şu anda topluluklar arası geçiş yok.": "No nodes are moving between communities right now.",
+"Ağ normal": "Network normal",
+"Olay başladı": "Incident started",
+"Alarm verildi": "Alarm raised",
+"Müdahale sürüyor": "Response under way",
+"Sonuç kontrol ediliyor": "Checking the result",
+"Ağ normale döndü": "Network back to normal",
+"Saldırı sürüyor": "Attack continues",
+"{0} çalışıyor · {1} saldırı altında · {2} kapatıldı": "{0} working · {1} under attack · {2} shut down",
+"İnsan incelemesine hazır": "Ready for human review",
+"Eksik gerekçe": "Missing reasoning",
+"Belge bekleniyor": "Awaiting document",
+"İnceleme bekleniyor": "Awaiting review",
+"Devam Et (Resume)": "Resume",
+"Durdur (Pause)": "Pause",
+"Yeniden başlat": "Restart",
+"Adım: {0} / {1}": "Step: {0} / {1}",
+"Simülasyon başlangıç durumuna döndü.": "The simulation is back to its starting state.",
+"{0} topluluğunda sakin düğüm kalmadı.": "No calm nodes are left in the {0} community.",
+"{0} topluluğunda temsili yayılım başlatıldı.": "An illustrative spread has started in the {0} community.",
+"Seçili düğüm hedef toplulukta veya geçiş halinde.": "The selected node is already in the target community or on its way.",
+"Düğüm {0}: {1} → {2}. Simülasyon ilerledikçe renk ve topluluk değişir.": "Node {0}: {1} → {2}. Its colour and community change as the simulation runs.",
+"Müdahale açık": "Intervention on",
+"Müdahale kapalı": "Intervention off",
+"{0} aktif": "{0} active",
+"Sakin": "Calm",
+"Düğüm {0}": "Node {0}",
+"{0} topluluğuna geçiyor": "moving to the {0} community",
+"Hedef topluluğu seçerek bu düğümü taşıyabilirsiniz.": "Choose a target community to move this node.",
+"Maç ve toplantı yayınları gibi çok veri taşıyan hizmet (eMBB).": "A service that carries a lot of data, such as match and meeting streams (eMBB).",
+"Gecikmeye hiç tahammülü olmayan hizmet (URLLC). Bağlantı kesilirse araçlar güvenli moda geçer.": "A service that cannot tolerate any delay (URLLC). If the connection is cut, vehicles switch to safe mode.",
+"Binlerce küçük cihazdan veri toplayan hizmet (mMTC).": "A service that collects data from thousands of small devices (mMTC).",
+"%{0} kapasite": "{0}% capacity",
+"Model çıktısı ve ilgili belgelerin incelemeye alınması.": "Taking in the model output and related documents for review.",
+"Model çıktısına ilişkin gerekçenin mevcut olup olmadığının gösterilmesi.": "Showing whether the reasoning behind the model output is available.",
+"Sunulan kanıtların birbiriyle uyumlu olup olmadığının değerlendirilmesi.": "Assessing whether the pieces of evidence agree with each other.",
+"Yetkili uzman incelemesinin ve bekleyen gereksinimlerin görünür hale getirilmesi.": "Making expert review and outstanding requirements visible.",
+"Araç hattında üç belirti birden: tanınmayan bir cihaz, alışılmadık komutlar ve yavaşlama. Kanıt güçlü.": "Three signs at once on the vehicle line: an unknown device, unusual commands and a slowdown. The evidence is strong.",
+"Araç hattında tek belirti: ani trafik artışı. Tanınmayan cihaz yok, yavaşlama yok. Kanıt zayıf.": "Only one sign on the vehicle line: a sudden rise in traffic. No unknown device, no slowdown. The evidence is weak.",
+"Her şey yolunda. Üç hizmet de çalışıyor.": "All is well. All three services are working.",
+"Biri otonom araç hattına sızdı. Henüz kimse fark etmedi.": "Someone broke into the vehicle line. Nobody has noticed yet.",
+"Alarm! Araç hattı yavaşladı ve tanınmayan bir cihaz görüldü.": "Alarm! The vehicle line has slowed down and an unknown device was seen.",
+"Araç hattında trafik birden arttı. Saldırı mı, yoğunluk mu?": "Traffic on the vehicle line suddenly rose. An attack, or just a busy moment?",
+"Alarm! Ama tek belirti trafik artışı.": "Alarm! But the rise in traffic is the only sign.",
+"Hiçbir hizmeti kesintiye uğratmamak için beklemek seçildi.": "Waiting was chosen so that no service would be interrupted.",
+"Saldırgan durdurulmadı; ortak ağ üzerinden diğer hizmetlere geçti.": "The attacker was not stopped and moved to the other services through the shared network.",
+"Üç hizmet de zarar gördü ve saldırı sürüyor.": "All three services were harmed and the attack continues.",
+"Saldırı durmadı": "Attack not stopped",
+"Beklemek pahalıya patladı: saldırı üç hizmete de yayıldı.": "Waiting proved costly: the attack spread to all three services.",
+"Karar: izlemeye devam. Saldırgan içeride kalıyor.": "Decision: keep watching. The attacker stays inside.",
+"Araçların bağlantısı iyice bozuldu.": "The vehicles' connection has become much worse.",
+"Saldırı ağ üzerinden canlı videoya sıçradı.": "The attack jumped to live video through the network.",
+"Video donuyor, araçlar bağlantı kuramıyor.": "Video freezes and vehicles cannot connect.",
+"Saldırı akıllı sayaçlara da ulaştı.": "The attack has reached the smart meters too.",
+"Kontrol: hiçbir şey düzelmedi.": "Check: nothing has improved.",
+"Üç hizmet de ağır zarar gördü.": "All three services are badly hit.",
+"Saldırı hâlâ sürüyor. Başka bir müdahale deneyin.": "The attack is still going on. Try another response.",
+"Kanıtın tamamı araç hattını gösteriyor. Yalnızca orayı ayırmak yayılmayı önler, diğerlerine dokunmaz.": "All the evidence points to the vehicle line. Isolating only that line prevents spread and leaves the others alone.",
+"Saldırganın diğer hizmetlere giden yolu kesildi. Video ve sayaçlar hiç etkilenmedi.": "The attacker's path to the other services was cut. Video and meters were not affected at all.",
+"Araç hattı temizlenene kadar kapalı kaldı; araçlar güvenli moda geçti.": "The vehicle line stayed off until it was cleaned; vehicles switched to safe mode.",
+"Durduruldu": "Stopped",
+"Saldırı yayılmadan durdu. Bedeli yalnızca araç hattının kısa kesintisi.": "The attack stopped before it could spread. The only cost was a short outage of the vehicle line.",
+"Araç hattı ağdan ayrıldı. Araçlar güvenli moda geçti.": "The vehicle line was cut off the network. Vehicles switched to safe mode.",
+"Saldırgan sıkıştı: diğer hizmetlere geçemiyor.": "The attacker is trapped and cannot reach the other services.",
+"Araç hattı temizleniyor. Video ve sayaçlar çalışıyor.": "The vehicle line is being cleaned. Video and meters are working.",
+"Kontrol: hatta saldırgan kalmadı.": "Check: no attacker left on the line.",
+"Araç hattı yeniden bağlandı.": "The vehicle line is connected again.",
+"Üç hizmet de çalışıyor.": "All three services are working.",
+"Hiç risk almamak için bütün ağ kapatıldı.": "The whole network was shut down to avoid any risk.",
+"Saldırı durdu, ama sağlam olan video ve sayaçlar da kapandı.": "The attack stopped, but video and meters, which were healthy, went down too.",
+"Üç hizmetin kullanıcıları da kesinti yaşadı.": "Users of all three services had an outage.",
+"Saldırı durdu, ama sorunsuz hizmetler de boş yere kapandı.": "The attack stopped, but healthy services were shut down for nothing.",
+"Üç hizmet birden kapatıldı. Saldırgan durdu.": "All three services were shut down. The attacker has stopped.",
+"Video yok, araç bağlantısı yok, sayaç verisi yok.": "No video, no vehicle connection, no meter data.",
+"Bütün ağ tek tek taranıyor.": "The whole network is being scanned piece by piece.",
+"Kontrol: video ve sayaçlar zaten temizmiş.": "Check: video and meters were clean all along.",
+"Canlı video geri geldi.": "Live video is back.",
+"Akıllı sayaçlar geri geldi.": "Smart meters are back.",
+"Araç hattı da temizlendi ve bağlandı.": "The vehicle line has been cleaned and connected too.",
+"Yanlış bir kesinti yapmamak için karar uzmana bırakıldı.": "The decision was left to an expert to avoid a wrongful outage.",
+"Beklerken saldırı videoya sıçradı. Uzman iki hizmeti ayırınca durdu.": "While waiting, the attack jumped to video. It stopped when the expert isolated both services.",
+"Bekleme süresi, ikinci bir hizmetin zarar görmesine yol açtı.": "The waiting time allowed a second service to be harmed.",
+"Geç durduruldu": "Stopped late",
+"Karar doğruydu ama geç geldi: beklerken bir hizmet daha zarar gördü.": "The decision was right but came late: another service was harmed in the meantime.",
+"Kanıtlar uzmana gönderildi. Yanıt bekleniyor.": "The evidence was sent to an expert. Waiting for an answer.",
+"Uzman inceliyor. Araç hattı kötüleşiyor.": "The expert is reviewing. The vehicle line is getting worse.",
+"Yanıt gelmeden saldırı canlı videoya sıçradı.": "The attack jumped to live video before the answer came.",
+"Uzman onayladı: araç ve video hatları ayrıldı.": "The expert approved: the vehicle and video lines were isolated.",
+"İki hat temizleniyor. Sayaçlar çalışıyor.": "Both lines are being cleaned. Meters are working.",
+"Kontrol: saldırgan kalmadı.": "Check: no attacker left.",
+"İki hat yeniden bağlandı.": "Both lines are connected again.",
+"Kanıt zayıf. Kesinti yapmadan biraz daha bilgi toplamak mantıklı.": "The evidence is weak. It makes sense to gather more information without interrupting anything.",
+"Trafik kendiliğinden normale döndü: yalnızca yoğun saatmiş.": "Traffic went back to normal by itself: it was only rush hour.",
+"Hiç kesinti olmadı. Ama gerçek saldırı olsaydı zaman kaybedilirdi.": "There was no outage. But with a real attack, time would have been lost.",
+"Bu kez beklemek doğruydu: ortada saldırı yoktu, kimse hizmet kaybetmedi.": "This time waiting was right: there was no attack and nobody lost service.",
+"Karar: izlemeye devam. Hizmetler açık.": "Decision: keep watching. Services stay on.",
+"Yeni bir belirti yok.": "No new signs.",
+"Trafik azalıyor.": "Traffic is falling.",
+"Yanlış alarm: yoğun saat trafiğiymiş.": "False alarm: it was rush-hour traffic.",
+"Önlem olarak yalnızca şüpheli hat ayrıldı.": "Only the suspicious line was isolated, as a precaution.",
+"Araç hattı incelendi; saldırgan bulunmadı.": "The vehicle line was examined; no attacker was found.",
+"Araç hattı boş yere kapandı, ama kesinti tek hizmetle sınırlı kaldı.": "The vehicle line was shut down for nothing, but the outage was limited to one service.",
+"Gereksiz bir kesinti oldu, ama küçük kaldı: yalnızca bir hizmet etkilendi.": "There was an unnecessary outage, but a small one: only one service was affected.",
+"Hat inceleniyor. Diğer hizmetler çalışıyor.": "The line is being examined. The other services are working.",
+"Kontrol: saldırgan yok, trafik normal.": "Check: no attacker, traffic is normal.",
+"Araç hattı geri bağlandı. Yanlış alarmmış.": "The vehicle line is connected again. It was a false alarm.",
+"Zayıf kanıta rağmen bütün ağ kapatıldı.": "The whole network was shut down despite weak evidence.",
+"Tarama bitti; hiçbir hizmette saldırgan bulunmadı.": "The scan is complete; no attacker was found in any service.",
+"Olmayan bir saldırı yüzünden üç hizmet de durdu.": "All three services stopped because of an attack that never happened.",
+"En pahalı hata: ortada saldırı yokken bütün hizmetler durdu.": "The most expensive mistake: every service stopped although there was no attack.",
+"Üç hizmet birden kapatıldı.": "All three services were shut down.",
+"Bütün ağ taranıyor.": "The whole network is being scanned.",
+"Kontrol: hiçbir yerde saldırgan yok.": "Check: no attacker anywhere.",
+"Hizmetler geri geldi. Yanlış alarmmış.": "Services are back. It was a false alarm.",
+"Kanıt zayıf ve belirsiz; insan değerlendirmesi istendi.": "The evidence is weak and unclear, so a human assessment was requested.",
+"Uzman tek belirtinin yoğun saat olduğunu gördü ve alarmı kapattı.": "The expert saw that the only sign was rush hour and closed the alarm.",
+"Kesinti olmadı; yalnızca uzmanın zamanı harcandı.": "There was no outage; only the expert's time was spent.",
+"Uzman yanlış alarmı fark etti; hiçbir hizmet kapanmadı.": "The expert spotted the false alarm; no service was shut down.",
+"Kanıtlar uzmana gönderildi. Hizmetler açık.": "The evidence was sent to an expert. Services stay on.",
+"Uzman: tek belirti var, saldırıya benzemiyor.": "Expert: there is only one sign and it does not look like an attack.",
+"Alarm kapatıldı. Yanlış alarmmış.": "The alarm was closed. It was a false alarm.",
+"Henüz belli değil.": "Not known yet.",
+"Olay sürüyor. Sonuç, oynatma bitince burada görünecek.": "The incident is under way. The result will appear here when it finishes.",
+"Bir müdahale seçip olayı başlatın. Her denediğiniz müdahalenin sonucu tabloya eklenir.": "Choose a response and start the incident. The result of each response you try is added to the table.",
+"%{0} ve artıyor": "{0}% and rising",
+"%{0}": "{0}%",
+"Henüz denenmedi": "Not tried yet",
+"Peki ya yanlış alarmsa?": "What if it is a false alarm?",
+"Gerçek saldırıyı dene": "Try the real attack",
+"Sırada ne var?": "What next?",
+"Tutarlı": "Consistent",
+"Uzman incelemesi bekleniyor": "Awaiting expert review",
+"Belge ve kanıt paketi yetkili inceleyenin değerlendirmesine sunulur.": "The document and evidence package goes to an authorised reviewer.",
+"Değerlendirilmedi": "Not assessed",
+"Ek belge bekleniyor": "Awaiting further document",
+"Ek açıklama gerekli": "Further explanation needed",
+"Eksik gerekçe tamamlanmadan paket incelemeye hazır olarak gösterilmez.": "The package is not shown as ready for review until the missing reasoning is supplied.",
+"İkinci inceleme bekleniyor": "Awaiting second review",
+"İkinci inceleme gerekli": "Second review needed",
+"Çelişkili kanıtlar insan incelemesine yönlendirilir; karar açık kalır.": "Conflicting evidence is routed to human review; the decision stays open.",
+"{0} kübitlik tekrar": "{0}-qubit repetition",
+"⏸ Durdur": "⏸ Pause",
+"▶ Yeniden başlat": "▶ Restart",
+"▶ Devam et": "▶ Continue",
+"Deneme: {0} / {1}": "Trial: {0} / {1}",
+"Her kübit %{0} olasılıkla bozuluyor.": "Each qubit flips with a probability of {0}%.",
+"Bilgi tek kübitte tutulur; ek kaynak kullanılmaz.": "The information is kept in one qubit; no extra resources are used.",
+"Bilgi {0} kübite yayılır ve çoğunluk oyu alınır.": "The information is spread over {0} qubits and a majority vote is taken.",
+"Beklenen doğru sonuç oranı {0}.": "The expected share of correct results is {0}.",
+"Beklenen doğru sonuç oranı {0} yerine {1}.": "The expected share of correct results is {1} instead of {0}.",
+"Hata fark edilmez ve doğrudan sonuca yansır.": "An error goes unnoticed and reaches the result directly.",
+"Hata olasılığı %50 olduğunda yedeklilik hiçbir kazanç sağlamaz.": "When the error probability is 50%, redundancy brings no gain.",
+"Aynı anda {0} veya daha çok kübit bozulursa sonuç yanlış olur.": "If {0} or more qubits flip at the same time, the result is wrong.",
+"Elle deneme (orana katılmaz):": "Manual trial (not counted):",
+"Henüz deneme yapılmadı. Başlatın veya tek deneme çalıştırın.": "No trials yet. Press start or run a single trial.",
+"Hiçbir kübit bozulmadı; sonuç doğru.": "No qubit flipped; the result is correct.",
+"{0} kübitten {1} tanesi bozuldu; çoğunluk oyu hatayı giderdi.": "{1} of {0} qubits flipped; the majority vote corrected the error.",
+"Kübit bozuldu; sonuç yanlış.": "The qubit flipped; the result is wrong.",
+"{0} kübitten {1} tanesi bozuldu; çoğunluk yanıldı, sonuç yanlış.": "{1} of {0} qubits flipped; the majority was wrong, so the result is wrong.",
+"Kodlama": "Encoding",
+"Gürültü": "Noise",
+"Ölçüm": "Readout",
+"Kübit {0} hatası": "Error on qubit {0}",
+"Elle deneme": "Manual trial",
+"Deneme {0} / {1}": "Trial {0} / {1}",
+"{0} · {1} / {2} kübit bozuldu · sonuç doğru": "{0} · {1} / {2} qubits flipped · correct result",
+"{0} · {1} / {2} kübit bozuldu · sonuç yanlış": "{0} · {1} / {2} qubits flipped · wrong result",
+"Hazır": "Ready",
+"Bozuldu": "Flipped",
+"Sağlam": "Intact"
+}
+  </script>
+  <script>
+    // Languages. The page text is Turkish; every other language is a JSON table of
+    // Turkish text -> translation. To add one: add it to LANGS and add its i18n-xx table.
+    const LANGS = { tr: 'Türkçe', en: 'English' };
+    const LANG = document.documentElement.lang in LANGS ? document.documentElement.lang : 'tr';
+    const I18N = LANG === 'tr' ? {} : JSON.parse(document.getElementById(`i18n-${LANG}`).textContent);
+    function tr(text, ...values) { return (I18N[text] ?? text).replace(/\{(\d)\}/g, (_, i) => values[i]); }
+    function chooseLanguage(lang) {
+      try { localStorage.setItem('research-lab-lang', lang); } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.location.assign(url);
+    }
+    try {
+      if (LANG !== 'tr') {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode, key = node.data.replace(/\s+/g, ' ').trim();
+          if (key in I18N && !node.parentElement.closest('script,style,code')) node.data = node.data.replace(/^(\s*)[^]*?(\s*)$/, (_, a, b) => a + I18N[key] + b);
+        }
+        document.querySelectorAll('[aria-label],[title],[data-label]').forEach(el => ['aria-label', 'title', 'data-label'].forEach(name => {
+          const key = el.getAttribute(name);
+          if (key in I18N) el.setAttribute(name, I18N[key]);
+        }));
+      }
+      const select = document.getElementById('lang-select');
+      select.innerHTML = Object.entries(LANGS).map(([id, name]) => `<option value="${id}" lang="${id}">${name}</option>`).join('');
+      select.value = LANG;
+    } finally { document.documentElement.classList.remove('i18n-loading'); }
+  </script>
   <script>
 
     let dynamicCyberChoice='observe', dynamicClinChoice='documented';
@@ -1055,7 +1730,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     function changeClinFromDiagram(choice){document.getElementById('clinassure-model-select').value=choice;updateClinAssureModel(choice);}
     function updateDynamicGossip(){
       const moving=nodes.filter(n=>n.destination);const active=nodes.filter(n=>n.state==='RUMOR').length;
-      document.getElementById('dynamic-gossip-status').textContent='Adım '+gStep+' / '+GOSSIP_STEPS+' · '+active+' aktif · '+moving.length+' geçiş halinde · '+transfers+' tamamlanan geçiş';
+      document.getElementById('dynamic-gossip-status').textContent=tr('Adım {0} / {1} · {2} aktif · {3} geçiş halinde · {4} tamamlanan geçiş',gStep,GOSSIP_STEPS,active,moving.length,transfers);
       if(gStep||moving.length||active){highlightDiagram('gossip','data');highlightDiagram('gossip','activity',moving.length?[0,1]:[1]);highlightDiagram('gossip','architecture');}else clearDiagramHighlights('gossip');
       const c=document.getElementById('dynamic-gossip-network');const bubbles=Array.from(c.querySelectorAll('.diagram-community'));const overlay=c.querySelector('.dynamic-edges');
       const routes={};moving.forEach(n=>{const key=n.bubble+'-'+n.destination.bubble;routes[key]=(routes[key]||0)+1;});
@@ -1063,8 +1738,8 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       bubbles.forEach((b,i)=>{const count=nodes.filter(n=>n.bubble===i).length;b.style.transform='scale('+Math.min(1.12,Math.max(.83,.9+count/250))+')';});
       if(overlay.dataset.signature===signature)return;overlay.dataset.signature=signature;overlay.replaceChildren();
       const list=document.getElementById('dynamic-gossip-routes');list.replaceChildren();
-      for(const [key,count] of Object.entries(routes)){const [a,b]=key.split('-').map(Number);routeEdge(c,bubbles[a],bubbles[b],'',String(count));const span=document.createElement('span');span.className='dynamic-route';span.textContent=bubbleCenters[a].name+' → '+bubbleCenters[b].name+' · '+count+' düğüm';list.appendChild(span);}
-      if(!moving.length)list.textContent='Şu anda topluluklar arası geçiş yok.';
+      for(const [key,count] of Object.entries(routes)){const [a,b]=key.split('-').map(Number);routeEdge(c,bubbles[a],bubbles[b],'',String(count));const span=document.createElement('span');span.className='dynamic-route';span.textContent=bubbleCenters[a].name+' → '+bubbleCenters[b].name+' · '+tr('{0} düğüm',count);list.appendChild(span);}
+      if(!moving.length)list.textContent=tr('Şu anda topluluklar arası geçiş yok.');
     }
 
     function renderMainCyberTopology(force=false){
@@ -1087,10 +1762,10 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
         layer.appendChild(edge);
       });
       const restricted=services.filter(s=>s.dataset.state==='restricted').length,incident=services.filter(s=>s.dataset.state==='incident').length;
-      const phaseLabels={idle:'Ağ normal',impact:'Olay başladı',detected:'Alarm verildi',response:'Müdahale sürüyor',verify:'Sonuç kontrol ediliyor',recovered:'Ağ normale döndü',unresolved:'Saldırı sürüyor'};
+      const phaseLabels={idle:tr('Ağ normal'),impact:tr('Olay başladı'),detected:tr('Alarm verildi'),response:tr('Müdahale sürüyor'),verify:tr('Sonuç kontrol ediliyor'),recovered:tr('Ağ normale döndü'),unresolved:tr('Saldırı sürüyor')};
       document.getElementById('topology-phase').textContent=phaseLabels[cyberPhase];
       document.getElementById('topology-connection-status').dataset.phase=cyberPhase;
-      document.getElementById('topology-traffic').textContent=`${3-restricted-incident} çalışıyor · ${incident} saldırı altında · ${restricted} kapatıldı`;
+      document.getElementById('topology-traffic').textContent=tr('{0} çalışıyor · {1} saldırı altında · {2} kapatıldı',3-restricted-incident,incident,restricted);
     }
 
     function updateDynamicCyber(){
@@ -1104,7 +1779,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     }
     function updateDynamicClin(){
       const choice=dynamicClinChoice;
-      const values={documented:['Belgeli kanıt','İnsan incelemesine hazır','Uzman bekleniyor','complete',''],missing:['Eksik gerekçe','Ek açıklama','Belge bekleniyor','attention','waiting'],conflicting:['Çelişkili kanıt','İkinci inceleme','İnceleme bekleniyor','attention','waiting']};
+      const values={documented:[tr('Belgeli kanıt'),tr('İnsan incelemesine hazır'),tr('Uzman bekleniyor'),'complete',''],missing:[tr('Eksik gerekçe'),tr('Ek açıklama'),tr('Belge bekleniyor'),'attention','waiting'],conflicting:[tr('Çelişkili kanıt'),tr('İkinci inceleme'),tr('İnceleme bekleniyor'),'attention','waiting']};
       const v=values[choice];document.getElementById('dynamic-clinassure-status').textContent=v[0]+' · '+v[1];
       document.querySelectorAll('[data-dynamic-clin]').forEach(b=>{b.classList.toggle('selected',b.dataset.dynamicClin===choice);b.setAttribute('aria-pressed',String(b.dataset.dynamicClin===choice));});
       highlightDiagram('clinassure','data');highlightDiagram('clinassure','activity',{documented:0,missing:1,conflicting:2}[choice]);highlightDiagram('clinassure','architecture');
@@ -1177,10 +1852,10 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
 
     // Generate a fictional network with four topic groups.
     const bubbleCenters = [
-      { x: 150, y: 125, color: '#06b6d4', name: 'Teknoloji' },
-      { x: 450, y: 125, color: '#a855f7', name: 'Bilim' },
-      { x: 150, y: 345, color: '#10b981', name: 'Kültür' },
-      { x: 450, y: 345, color: '#f59e0b', name: 'Siyaset' },
+      { x: 150, y: 125, color: '#06b6d4', name: tr('Teknoloji') },
+      { x: 450, y: 125, color: '#a855f7', name: tr('Bilim') },
+      { x: 150, y: 345, color: '#10b981', name: tr('Kültür') },
+      { x: 450, y: 345, color: '#f59e0b', name: tr('Siyaset') },
     ];
 
     let nodes = [];
@@ -1225,7 +1900,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       if (gRunning) return;
       if (gStep >= GOSSIP_STEPS) resetGossipSim();
       gRunning = true;
-      setPlayButton('⏸', 'Durdur (Pause)');
+      setPlayButton('⏸', tr('Durdur (Pause)'));
       gInterval = setInterval(stepGossipSim, gSpeed);
     }
 
@@ -1233,7 +1908,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       if (!gRunning) return;
       clearInterval(gInterval);
       gRunning = false;
-      setPlayButton('▶', 'Devam Et (Resume)');
+      setPlayButton('▶', tr('Devam Et (Resume)'));
     }
 
     function toggleGossipSim() {
@@ -1254,12 +1929,12 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       gRunning = false;
       gStep = 0;
       gShockStep = null;
-      setPlayButton('▶', 'Başlat (Run Stream)');
+      setPlayButton('▶', tr('Başlat (Run Stream)'));
       document.getElementById('gossip-shock-banner').classList.add('hidden');
-      document.getElementById('gossip-step-badge').textContent = `Adım: 0 / ${GOSSIP_STEPS}`;
+      document.getElementById('gossip-step-badge').textContent = tr('Adım: {0} / {1}',0,GOSSIP_STEPS);
       document.getElementById('gossip-step-btn').disabled = false;
       initGossipNodes();
-      document.getElementById('gossip-event').textContent='Simülasyon başlangıç durumuna döndü.';
+      document.getElementById('gossip-event').textContent=tr('Simülasyon başlangıç durumuna döndü.');
     }
 
     function activateNode(node) {
@@ -1277,12 +1952,12 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
         .sort((a, b) => fromCenter(a) - fromCenter(b)).slice(0, 3);
       const event = document.getElementById('gossip-event');
       if (!seeds.length) {
-        event.textContent = bc.name + ' topluluğunda sakin düğüm kalmadı.';
+        event.textContent = tr('{0} topluluğunda sakin düğüm kalmadı.',bc.name);
         return;
       }
       seeds.forEach(activateNode);
       gShockStep = gStep;
-      event.textContent = bc.name + ' topluluğunda temsili yayılım başlatıldı.';
+      event.textContent = tr('{0} topluluğunda temsili yayılım başlatıldı.',bc.name);
       document.getElementById('gossip-shock-banner').classList.remove('hidden');
     }
 
@@ -1299,12 +1974,12 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       const target=Number(document.getElementById('gossip-destination').value)||0;
       const selected=nodes.find(n=>n.id===selectedGossipId);
       const node=selected||nodes.find(n=>n.bubble!==target&&!n.destination);
-      if(selected&&(selected.bubble===target||selected.destination)){document.getElementById('gossip-event').textContent='Seçili düğüm hedef toplulukta veya geçiş halinde.';return;}
+      if(selected&&(selected.bubble===target||selected.destination)){document.getElementById('gossip-event').textContent=tr('Seçili düğüm hedef toplulukta veya geçiş halinde.');return;}
       if(node)selectedGossipId=node.id;
       if(!node)return;
       const from=bubbleCenters[node.bubble].name, dest=bubbleCenters[target];
       node.destination={bubble:target,x:dest.x,y:dest.y};
-      document.getElementById('gossip-event').textContent='Düğüm '+(node.id+1)+': '+from+' → '+dest.name+'. Simülasyon ilerledikçe renk ve topluluk değişir.';
+      document.getElementById('gossip-event').textContent=tr('Düğüm {0}: {1} → {2}. Simülasyon ilerledikçe renk ve topluluk değişir.',node.id+1,from,dest.name);
       if(gStep>=120){node.x=dest.x;node.y=dest.y;node.bubble=target;node.destination=null;transfers++;drawGossipMesh();}
       else if(!gRunning)toggleGossipSim();
     }
@@ -1317,7 +1992,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     function stepGossipSim() {
       if (gStep >= GOSSIP_STEPS) return;
       gStep++;
-      document.getElementById('gossip-step-badge').textContent = `Adım: ${gStep} / ${GOSSIP_STEPS}`;
+      document.getElementById('gossip-step-badge').textContent = tr('Adım: {0} / {1}',gStep,GOSSIP_STEPS);
 
       // Demo animation timing only.
       if (gStep === 20 && gShockStep === null) {
@@ -1367,14 +2042,14 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       if (gStep >= GOSSIP_STEPS) {
         clearInterval(gInterval);
         gRunning = false;
-        setPlayButton('▶', 'Yeniden başlat');
+        setPlayButton('▶', tr('Yeniden başlat'));
         document.getElementById('gossip-step-btn').disabled = true;
       }
     }
 
     function showPolicyStatus() {
       const el = document.getElementById('gossip-gap-display');
-      el.textContent = gPolicyECAGP ? 'Müdahale açık' : 'Müdahale kapalı';
+      el.textContent = gPolicyECAGP ? tr('Müdahale açık') : tr('Müdahale kapalı');
       el.classList.toggle('text-emerald-500', gPolicyECAGP);
       el.classList.toggle('text-amber-500', !gPolicyECAGP);
     }
@@ -1399,7 +2074,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       const balanced=nodes.filter(n=>n.state==='DAMPED').length;
       if (entropyHistory.at(-1)?.step === step) entropyHistory.pop();
       entropyHistory.push({step,active,balanced});
-      document.getElementById('gossip-entropy-val').textContent=active+' aktif';
+      document.getElementById('gossip-entropy-val').textContent=tr('{0} aktif',active);
       showPolicyStatus();
     }
 
@@ -1524,11 +2199,11 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     function updateGossipInspector(){
       const n=nodes.find(x=>x.id===selectedGossipId);
       const avatar=document.getElementById('gossip-avatar');
-      if(!n){avatar.textContent='↗';avatar.style.background='';document.getElementById('gossip-inspector-title').textContent='Bir baloncuk seçin';document.getElementById('gossip-inspector-text').textContent='Ağdaki bir düğüme tıklayarak topluluğunu ve durumunu inceleyin.';return;}
-      const bc=bubbleCenters[n.bubble], state=({CALM:'Sakin',RUMOR:'Aktif yayılım',DAMPED:'Dengelenmiş'})[n.state]||n.state;
+      if(!n){avatar.textContent='↗';avatar.style.background='';document.getElementById('gossip-inspector-title').textContent=tr('Bir baloncuk seçin');document.getElementById('gossip-inspector-text').textContent=tr('Ağdaki bir düğüme tıklayarak topluluğunu ve durumunu inceleyin.');return;}
+      const bc=bubbleCenters[n.bubble], state=({CALM:tr('Sakin'),RUMOR:tr('Aktif yayılım'),DAMPED:tr('Dengelenmiş')})[n.state]||n.state;
       avatar.textContent=String(n.id+1);avatar.style.background=bc.color+'66';
-      document.getElementById('gossip-inspector-title').textContent='Düğüm '+(n.id+1)+' · '+bc.name;
-      document.getElementById('gossip-inspector-text').textContent=state+(n.destination?' · '+bubbleCenters[n.destination.bubble].name+' topluluğuna geçiyor':' · Hedef topluluğu seçerek bu düğümü taşıyabilirsiniz.');
+      document.getElementById('gossip-inspector-title').textContent=tr('Düğüm {0}',n.id+1)+' · '+bc.name;
+      document.getElementById('gossip-inspector-text').textContent=state+(n.destination?' · '+tr('{0} topluluğuna geçiyor',bubbleCenters[n.destination.bubble].name):' · '+tr('Hedef topluluğu seçerek bu düğümü taşıyabilirsiniz.'));
     }
     function selectGossip(e){
       const r=gossipCanvas.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*450/r.height;
@@ -1538,16 +2213,16 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     }
     function inspectCyber(k) {
       selectedCyber = k;
-      const info = { a: ['Canlı video', 'Maç ve toplantı yayınları gibi çok veri taşıyan hizmet (eMBB).'], b: ['Otonom araçlar', 'Gecikmeye hiç tahammülü olmayan hizmet (URLLC). Bağlantı kesilirse araçlar güvenli moda geçer.'], c: ['Akıllı sayaçlar', 'Binlerce küçük cihazdan veri toplayan hizmet (mMTC).'] }[k];
+      const info = { a: [tr('Canlı video'), tr('Maç ve toplantı yayınları gibi çok veri taşıyan hizmet (eMBB).')], b: [tr('Otonom araçlar'), tr('Gecikmeye hiç tahammülü olmayan hizmet (URLLC). Bağlantı kesilirse araçlar güvenli moda geçer.')], c: [tr('Akıllı sayaçlar'), tr('Binlerce küçük cihazdan veri toplayan hizmet (mMTC).')] }[k];
       ['a', 'b', 'c'].forEach(id => document.getElementById('net-' + id).setAttribute('aria-pressed', String(id === k)));
       const letter = cyberRun()[k][cyberStep];
       document.getElementById('cyber-avatar').textContent = info[0][0];
-      document.getElementById('cyber-inspector-title').textContent = `${info[0]} · ${CY_STATE[letter][1]} · %${CY_QUALITY[letter]} kapasite`;
+      document.getElementById('cyber-inspector-title').textContent = `${info[0]} · ${CY_STATE[letter][1]} · ${tr('%{0} kapasite',CY_QUALITY[letter])}`;
       document.getElementById('cyber-inspector-text').textContent = info[1];
     }
     function inspectClin(k){
       selectedClin=k;
-      const meanings={input:['Kanıt paketi','Model çıktısı ve ilgili belgelerin incelemeye alınması.'],doc:['Belgelendirme','Model çıktısına ilişkin gerekçenin mevcut olup olmadığının gösterilmesi.'],consistency:['Kanıt tutarlılığı','Sunulan kanıtların birbiriyle uyumlu olup olmadığının değerlendirilmesi.'],review:['İnsan denetimi','Yetkili uzman incelemesinin ve bekleyen gereksinimlerin görünür hale getirilmesi.']};
+      const meanings={input:[tr('Kanıt paketi'),tr('Model çıktısı ve ilgili belgelerin incelemeye alınması.')],doc:[tr('Belgelendirme'),tr('Model çıktısına ilişkin gerekçenin mevcut olup olmadığının gösterilmesi.')],consistency:[tr('Kanıt tutarlılığı'),tr('Sunulan kanıtların birbiriyle uyumlu olup olmadığının değerlendirilmesi.')],review:[tr('İnsan denetimi'),tr('Yetkili uzman incelemesinin ve bekleyen gereksinimlerin görünür hale getirilmesi.')]};
       ['input','doc','consistency','review'].forEach(id=>document.getElementById('stage-'+id).setAttribute('aria-pressed',String(id===k)));
       document.getElementById('clin-avatar').textContent=meanings[k][0].slice(0,2);
       document.getElementById('clin-inspector-title').textContent=meanings[k][0]+' · '+document.getElementById('stage-'+k).querySelector('span').textContent;
@@ -1558,44 +2233,44 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     // Scripted, fictional incident. One letter per step and service:
     // o working, s suspicious, i attacked, j badly attacked, x switched off, r back to normal.
     const CY_STEPS = 10, CY_QUALITY = { o: 100, s: 100, i: 50, j: 20, x: 0, r: 100 };
-    const CY_STATE = { o: ['normal', 'Çalışıyor'], s: ['review', 'Şüpheli'], i: ['incident', 'Saldırı altında'], j: ['incident', 'Ağır zarar'], x: ['restricted', 'Kapatıldı'], r: ['recovered', 'Normale döndü'] };
-    const CY_POLICY = { observe: 'İzle, dokunma', limit: 'Yalnızca şüpheliyi ayır', full: 'Hepsini kapat', review: 'Uzmana sor' };
+    const CY_STATE = { o: ['normal', tr('Çalışıyor')], s: ['review', tr('Şüpheli')], i: ['incident', tr('Saldırı altında')], j: ['incident', tr('Ağır zarar')], x: ['restricted', tr('Kapatıldı')], r: ['recovered', tr('Normale döndü')] };
+    const CY_POLICY = { observe: tr('İzle, dokunma'), limit: tr('Yalnızca şüpheliyi ayır'), full: tr('Hepsini kapat'), review: tr('Uzmana sor') };
     const CY_EVIDENCE = {
-      attack: 'Araç hattında üç belirti birden: tanınmayan bir cihaz, alışılmadık komutlar ve yavaşlama. Kanıt güçlü.',
-      false: 'Araç hattında tek belirti: ani trafik artışı. Tanınmayan cihaz yok, yavaşlama yok. Kanıt zayıf.',
+      attack: tr('Araç hattında üç belirti birden: tanınmayan bir cihaz, alışılmadık komutlar ve yavaşlama. Kanıt güçlü.'),
+      false: tr('Araç hattında tek belirti: ani trafik artışı. Tanınmayan cihaz yok, yavaşlama yok. Kanıt zayıf.'),
     };
     const CY_START = {
-      attack: [['idle', 'Her şey yolunda. Üç hizmet de çalışıyor.'], ['impact', 'Biri otonom araç hattına sızdı. Henüz kimse fark etmedi.'], ['detected', 'Alarm! Araç hattı yavaşladı ve tanınmayan bir cihaz görüldü.']],
-      false: [['idle', 'Her şey yolunda. Üç hizmet de çalışıyor.'], ['impact', 'Araç hattında trafik birden arttı. Saldırı mı, yoğunluk mu?'], ['detected', 'Alarm! Ama tek belirti trafik artışı.']],
+      attack: [['idle', tr('Her şey yolunda. Üç hizmet de çalışıyor.')], ['impact', tr('Biri otonom araç hattına sızdı. Henüz kimse fark etmedi.')], ['detected', tr('Alarm! Araç hattı yavaşladı ve tanınmayan bir cihaz görüldü.')]],
+      false: [['idle', tr('Her şey yolunda. Üç hizmet de çalışıyor.')], ['impact', tr('Araç hattında trafik birden arttı. Saldırı mı, yoğunluk mu?')], ['detected', tr('Alarm! Ama tek belirti trafik artışı.')]],
     };
     const CY_RUNS = {
       attack: {
-        observe: { a: 'oooooiijjjj', b: 'osiijjjjjjj', c: 'oooooooiijj', why: 'Hiçbir hizmeti kesintiye uğratmamak için beklemek seçildi.', change: 'Saldırgan durdurulmadı; ortak ağ üzerinden diğer hizmetlere geçti.', cost: 'Üç hizmet de zarar gördü ve saldırı sürüyor.', end: 'Saldırı durmadı',
-          verdict: 'Beklemek pahalıya patladı: saldırı üç hizmete de yayıldı.',
-          log: [['response', 'Karar: izlemeye devam. Saldırgan içeride kalıyor.'], ['response', 'Araçların bağlantısı iyice bozuldu.'], ['response', 'Saldırı ağ üzerinden canlı videoya sıçradı.'], ['response', 'Video donuyor, araçlar bağlantı kuramıyor.'], ['response', 'Saldırı akıllı sayaçlara da ulaştı.'], ['verify', 'Kontrol: hiçbir şey düzelmedi.'], ['verify', 'Üç hizmet de ağır zarar gördü.'], ['unresolved', 'Saldırı hâlâ sürüyor. Başka bir müdahale deneyin.']] },
-        limit: { a: 'ooooooooooo', b: 'osixxxxrrrr', c: 'ooooooooooo', why: 'Kanıtın tamamı araç hattını gösteriyor. Yalnızca orayı ayırmak yayılmayı önler, diğerlerine dokunmaz.', change: 'Saldırganın diğer hizmetlere giden yolu kesildi. Video ve sayaçlar hiç etkilenmedi.', cost: 'Araç hattı temizlenene kadar kapalı kaldı; araçlar güvenli moda geçti.', end: 'Durduruldu',
-          verdict: 'Saldırı yayılmadan durdu. Bedeli yalnızca araç hattının kısa kesintisi.',
-          log: [['response', 'Araç hattı ağdan ayrıldı. Araçlar güvenli moda geçti.'], ['response', 'Saldırgan sıkıştı: diğer hizmetlere geçemiyor.'], ['response', 'Araç hattı temizleniyor. Video ve sayaçlar çalışıyor.'], ['verify', 'Kontrol: hatta saldırgan kalmadı.'], ['recovered', 'Araç hattı yeniden bağlandı.'], ['recovered', 'Üç hizmet de çalışıyor.']] },
-        full: { a: 'oooxxxxrrrr', b: 'osixxxxxxrr', c: 'oooxxxxxrrr', why: 'Hiç risk almamak için bütün ağ kapatıldı.', change: 'Saldırı durdu, ama sağlam olan video ve sayaçlar da kapandı.', cost: 'Üç hizmetin kullanıcıları da kesinti yaşadı.', end: 'Durduruldu',
-          verdict: 'Saldırı durdu, ama sorunsuz hizmetler de boş yere kapandı.',
-          log: [['response', 'Üç hizmet birden kapatıldı. Saldırgan durdu.'], ['response', 'Video yok, araç bağlantısı yok, sayaç verisi yok.'], ['response', 'Bütün ağ tek tek taranıyor.'], ['verify', 'Kontrol: video ve sayaçlar zaten temizmiş.'], ['recovered', 'Canlı video geri geldi.'], ['recovered', 'Akıllı sayaçlar geri geldi.'], ['recovered', 'Araç hattı da temizlendi ve bağlandı.'], ['recovered', 'Üç hizmet de çalışıyor.']] },
-        review: { a: 'oooooixxxrr', b: 'osiijjxxxrr', c: 'ooooooooooo', why: 'Yanlış bir kesinti yapmamak için karar uzmana bırakıldı.', change: 'Beklerken saldırı videoya sıçradı. Uzman iki hizmeti ayırınca durdu.', cost: 'Bekleme süresi, ikinci bir hizmetin zarar görmesine yol açtı.', end: 'Geç durduruldu',
-          verdict: 'Karar doğruydu ama geç geldi: beklerken bir hizmet daha zarar gördü.',
-          log: [['response', 'Kanıtlar uzmana gönderildi. Yanıt bekleniyor.'], ['response', 'Uzman inceliyor. Araç hattı kötüleşiyor.'], ['response', 'Yanıt gelmeden saldırı canlı videoya sıçradı.'], ['response', 'Uzman onayladı: araç ve video hatları ayrıldı.'], ['response', 'İki hat temizleniyor. Sayaçlar çalışıyor.'], ['verify', 'Kontrol: saldırgan kalmadı.'], ['recovered', 'İki hat yeniden bağlandı.'], ['recovered', 'Üç hizmet de çalışıyor.']] },
+        observe: { a: 'oooooiijjjj', b: 'osiijjjjjjj', c: 'oooooooiijj', why: tr('Hiçbir hizmeti kesintiye uğratmamak için beklemek seçildi.'), change: tr('Saldırgan durdurulmadı; ortak ağ üzerinden diğer hizmetlere geçti.'), cost: tr('Üç hizmet de zarar gördü ve saldırı sürüyor.'), end: tr('Saldırı durmadı'),
+          verdict: tr('Beklemek pahalıya patladı: saldırı üç hizmete de yayıldı.'),
+          log: [['response', tr('Karar: izlemeye devam. Saldırgan içeride kalıyor.')], ['response', tr('Araçların bağlantısı iyice bozuldu.')], ['response', tr('Saldırı ağ üzerinden canlı videoya sıçradı.')], ['response', tr('Video donuyor, araçlar bağlantı kuramıyor.')], ['response', tr('Saldırı akıllı sayaçlara da ulaştı.')], ['verify', tr('Kontrol: hiçbir şey düzelmedi.')], ['verify', tr('Üç hizmet de ağır zarar gördü.')], ['unresolved', tr('Saldırı hâlâ sürüyor. Başka bir müdahale deneyin.')]] },
+        limit: { a: 'ooooooooooo', b: 'osixxxxrrrr', c: 'ooooooooooo', why: tr('Kanıtın tamamı araç hattını gösteriyor. Yalnızca orayı ayırmak yayılmayı önler, diğerlerine dokunmaz.'), change: tr('Saldırganın diğer hizmetlere giden yolu kesildi. Video ve sayaçlar hiç etkilenmedi.'), cost: tr('Araç hattı temizlenene kadar kapalı kaldı; araçlar güvenli moda geçti.'), end: tr('Durduruldu'),
+          verdict: tr('Saldırı yayılmadan durdu. Bedeli yalnızca araç hattının kısa kesintisi.'),
+          log: [['response', tr('Araç hattı ağdan ayrıldı. Araçlar güvenli moda geçti.')], ['response', tr('Saldırgan sıkıştı: diğer hizmetlere geçemiyor.')], ['response', tr('Araç hattı temizleniyor. Video ve sayaçlar çalışıyor.')], ['verify', tr('Kontrol: hatta saldırgan kalmadı.')], ['recovered', tr('Araç hattı yeniden bağlandı.')], ['recovered', tr('Üç hizmet de çalışıyor.')]] },
+        full: { a: 'oooxxxxrrrr', b: 'osixxxxxxrr', c: 'oooxxxxxrrr', why: tr('Hiç risk almamak için bütün ağ kapatıldı.'), change: tr('Saldırı durdu, ama sağlam olan video ve sayaçlar da kapandı.'), cost: tr('Üç hizmetin kullanıcıları da kesinti yaşadı.'), end: tr('Durduruldu'),
+          verdict: tr('Saldırı durdu, ama sorunsuz hizmetler de boş yere kapandı.'),
+          log: [['response', tr('Üç hizmet birden kapatıldı. Saldırgan durdu.')], ['response', tr('Video yok, araç bağlantısı yok, sayaç verisi yok.')], ['response', tr('Bütün ağ tek tek taranıyor.')], ['verify', tr('Kontrol: video ve sayaçlar zaten temizmiş.')], ['recovered', tr('Canlı video geri geldi.')], ['recovered', tr('Akıllı sayaçlar geri geldi.')], ['recovered', tr('Araç hattı da temizlendi ve bağlandı.')], ['recovered', tr('Üç hizmet de çalışıyor.')]] },
+        review: { a: 'oooooixxxrr', b: 'osiijjxxxrr', c: 'ooooooooooo', why: tr('Yanlış bir kesinti yapmamak için karar uzmana bırakıldı.'), change: tr('Beklerken saldırı videoya sıçradı. Uzman iki hizmeti ayırınca durdu.'), cost: tr('Bekleme süresi, ikinci bir hizmetin zarar görmesine yol açtı.'), end: tr('Geç durduruldu'),
+          verdict: tr('Karar doğruydu ama geç geldi: beklerken bir hizmet daha zarar gördü.'),
+          log: [['response', tr('Kanıtlar uzmana gönderildi. Yanıt bekleniyor.')], ['response', tr('Uzman inceliyor. Araç hattı kötüleşiyor.')], ['response', tr('Yanıt gelmeden saldırı canlı videoya sıçradı.')], ['response', tr('Uzman onayladı: araç ve video hatları ayrıldı.')], ['response', tr('İki hat temizleniyor. Sayaçlar çalışıyor.')], ['verify', tr('Kontrol: saldırgan kalmadı.')], ['recovered', tr('İki hat yeniden bağlandı.')], ['recovered', tr('Üç hizmet de çalışıyor.')]] },
       },
       false: {
-        observe: { a: 'ooooooooooo', b: 'osssssooooo', c: 'ooooooooooo', why: 'Kanıt zayıf. Kesinti yapmadan biraz daha bilgi toplamak mantıklı.', change: 'Trafik kendiliğinden normale döndü: yalnızca yoğun saatmiş.', cost: 'Hiç kesinti olmadı. Ama gerçek saldırı olsaydı zaman kaybedilirdi.', end: 'Yanlış alarm',
-          verdict: 'Bu kez beklemek doğruydu: ortada saldırı yoktu, kimse hizmet kaybetmedi.',
-          log: [['response', 'Karar: izlemeye devam. Hizmetler açık.'], ['response', 'Yeni bir belirti yok.'], ['verify', 'Trafik azalıyor.'], ['recovered', 'Yanlış alarm: yoğun saat trafiğiymiş.']] },
-        limit: { a: 'ooooooooooo', b: 'ossxxxrrrrr', c: 'ooooooooooo', why: 'Önlem olarak yalnızca şüpheli hat ayrıldı.', change: 'Araç hattı incelendi; saldırgan bulunmadı.', cost: 'Araç hattı boş yere kapandı, ama kesinti tek hizmetle sınırlı kaldı.', end: 'Yanlış alarm',
-          verdict: 'Gereksiz bir kesinti oldu, ama küçük kaldı: yalnızca bir hizmet etkilendi.',
-          log: [['response', 'Araç hattı ağdan ayrıldı. Araçlar güvenli moda geçti.'], ['response', 'Hat inceleniyor. Diğer hizmetler çalışıyor.'], ['verify', 'Kontrol: saldırgan yok, trafik normal.'], ['recovered', 'Araç hattı geri bağlandı. Yanlış alarmmış.']] },
-        full: { a: 'oooxxxxrrrr', b: 'ossxxxxrrrr', c: 'oooxxxxrrrr', why: 'Zayıf kanıta rağmen bütün ağ kapatıldı.', change: 'Tarama bitti; hiçbir hizmette saldırgan bulunmadı.', cost: 'Olmayan bir saldırı yüzünden üç hizmet de durdu.', end: 'Yanlış alarm',
-          verdict: 'En pahalı hata: ortada saldırı yokken bütün hizmetler durdu.',
-          log: [['response', 'Üç hizmet birden kapatıldı.'], ['response', 'Video yok, araç bağlantısı yok, sayaç verisi yok.'], ['response', 'Bütün ağ taranıyor.'], ['verify', 'Kontrol: hiçbir yerde saldırgan yok.'], ['recovered', 'Hizmetler geri geldi. Yanlış alarmmış.']] },
-        review: { a: 'ooooooooooo', b: 'ossssoooooo', c: 'ooooooooooo', why: 'Kanıt zayıf ve belirsiz; insan değerlendirmesi istendi.', change: 'Uzman tek belirtinin yoğun saat olduğunu gördü ve alarmı kapattı.', cost: 'Kesinti olmadı; yalnızca uzmanın zamanı harcandı.', end: 'Yanlış alarm',
-          verdict: 'Uzman yanlış alarmı fark etti; hiçbir hizmet kapanmadı.',
-          log: [['response', 'Kanıtlar uzmana gönderildi. Hizmetler açık.'], ['verify', 'Uzman: tek belirti var, saldırıya benzemiyor.'], ['recovered', 'Alarm kapatıldı. Yanlış alarmmış.']] },
+        observe: { a: 'ooooooooooo', b: 'osssssooooo', c: 'ooooooooooo', why: tr('Kanıt zayıf. Kesinti yapmadan biraz daha bilgi toplamak mantıklı.'), change: tr('Trafik kendiliğinden normale döndü: yalnızca yoğun saatmiş.'), cost: tr('Hiç kesinti olmadı. Ama gerçek saldırı olsaydı zaman kaybedilirdi.'), end: tr('Yanlış alarm'),
+          verdict: tr('Bu kez beklemek doğruydu: ortada saldırı yoktu, kimse hizmet kaybetmedi.'),
+          log: [['response', tr('Karar: izlemeye devam. Hizmetler açık.')], ['response', tr('Yeni bir belirti yok.')], ['verify', tr('Trafik azalıyor.')], ['recovered', tr('Yanlış alarm: yoğun saat trafiğiymiş.')]] },
+        limit: { a: 'ooooooooooo', b: 'ossxxxrrrrr', c: 'ooooooooooo', why: tr('Önlem olarak yalnızca şüpheli hat ayrıldı.'), change: tr('Araç hattı incelendi; saldırgan bulunmadı.'), cost: tr('Araç hattı boş yere kapandı, ama kesinti tek hizmetle sınırlı kaldı.'), end: tr('Yanlış alarm'),
+          verdict: tr('Gereksiz bir kesinti oldu, ama küçük kaldı: yalnızca bir hizmet etkilendi.'),
+          log: [['response', tr('Araç hattı ağdan ayrıldı. Araçlar güvenli moda geçti.')], ['response', tr('Hat inceleniyor. Diğer hizmetler çalışıyor.')], ['verify', tr('Kontrol: saldırgan yok, trafik normal.')], ['recovered', tr('Araç hattı geri bağlandı. Yanlış alarmmış.')]] },
+        full: { a: 'oooxxxxrrrr', b: 'ossxxxxrrrr', c: 'oooxxxxrrrr', why: tr('Zayıf kanıta rağmen bütün ağ kapatıldı.'), change: tr('Tarama bitti; hiçbir hizmette saldırgan bulunmadı.'), cost: tr('Olmayan bir saldırı yüzünden üç hizmet de durdu.'), end: tr('Yanlış alarm'),
+          verdict: tr('En pahalı hata: ortada saldırı yokken bütün hizmetler durdu.'),
+          log: [['response', tr('Üç hizmet birden kapatıldı.')], ['response', tr('Video yok, araç bağlantısı yok, sayaç verisi yok.')], ['response', tr('Bütün ağ taranıyor.')], ['verify', tr('Kontrol: hiçbir yerde saldırgan yok.')], ['recovered', tr('Hizmetler geri geldi. Yanlış alarmmış.')]] },
+        review: { a: 'ooooooooooo', b: 'ossssoooooo', c: 'ooooooooooo', why: tr('Kanıt zayıf ve belirsiz; insan değerlendirmesi istendi.'), change: tr('Uzman tek belirtinin yoğun saat olduğunu gördü ve alarmı kapattı.'), cost: tr('Kesinti olmadı; yalnızca uzmanın zamanı harcandı.'), end: tr('Yanlış alarm'),
+          verdict: tr('Uzman yanlış alarmı fark etti; hiçbir hizmet kapanmadı.'),
+          log: [['response', tr('Kanıtlar uzmana gönderildi. Hizmetler açık.')], ['verify', tr('Uzman: tek belirti var, saldırıya benzemiyor.')], ['recovered', tr('Alarm kapatıldı. Yanlış alarmmış.')]] },
       },
     };
     const cyberStages = ['impact', 'detected', 'response', 'verify', 'recovered'];
@@ -1614,12 +2289,12 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     }
     function stopCyberAuto() {
       clearInterval(cyberAutoTimer); cyberAutoTimer = null;
-      document.getElementById('incident-auto').textContent = 'Devam et';
+      document.getElementById('incident-auto').textContent = tr('Devam et');
     }
     function playCyber() {
       clearInterval(cyberAutoTimer);
       cyberAutoTimer = setInterval(stepCyber, 1500);
-      document.getElementById('incident-auto').textContent = 'Duraklat';
+      document.getElementById('incident-auto').textContent = tr('Duraklat');
     }
     function stepCyber() {
       if (cyberStep < cyberLast()) cyberStep++;
@@ -1668,21 +2343,21 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       const readout = $('incident-readout');
       readout.dataset.phase = phase;
       if (readout.textContent !== message) readout.textContent = message;
-      $('incident-start').textContent = t ? 'Baştan başlat' : 'Olayı başlat';
+      $('incident-start').textContent = t ? tr('Baştan başlat') : tr('Olayı başlat');
       $('incident-next').disabled = done;
       $('incident-auto').disabled = t === 0 || done;
       // The explanation fills in as the incident unfolds.
       [['sec-observation', 2, CY_EVIDENCE[cyberCase]], ['sec-goal', 3, run.why], ['sec-action', Math.min(6, cyberLast()), run.change], ['sec-effect', cyberLast(), run.cost]].forEach(([id, from, text]) => {
-        $(id).textContent = t >= from ? text : 'Henüz belli değil.';
+        $(id).textContent = t >= from ? text : tr('Henüz belli değil.');
         $(id).parentElement.dataset.known = String(t >= from);
       });
       const card = $('security-example');
       card.dataset.state = done ? (phase === 'unresolved' ? 'alert' : 'done') : 'wait';
-      card.textContent = done ? run.verdict : t ? 'Olay sürüyor. Sonuç, oynatma bitince burada görünecek.' : 'Bir müdahale seçip olayı başlatın. Her denediğiniz müdahalenin sonucu tabloya eklenir.';
-      $('results-case').textContent = cyberCase === 'attack' ? 'Gerçek saldırı' : 'Yanlış alarm';
+      card.textContent = done ? run.verdict : t ? tr('Olay sürüyor. Sonuç, oynatma bitince burada görünecek.') : tr('Bir müdahale seçip olayı başlatın. Her denediğiniz müdahalenin sonucu tabloya eklenir.');
+      $('results-case').textContent = cyberCase === 'attack' ? tr('Gerçek saldırı') : tr('Yanlış alarm');
       document.querySelectorAll('[data-result]').forEach(row => {
         const p = row.dataset.result, seen = cyberSeen[cyberCase].has(p), o = cyberOutcome(p);
-        const cells = seen ? [cyberRun(p).end, `${o.harmed} / 3`, `${o.closed} / 3`, `%${o.loss}${cyberRun(p).log.at(-1)[0] === 'unresolved' ? ' ve artıyor' : ''}`] : ['Henüz denenmedi', '–', '–', '–'];
+        const cells = seen ? [cyberRun(p).end, `${o.harmed} / 3`, `${o.closed} / 3`, tr(cyberRun(p).log.at(-1)[0] === 'unresolved' ? '%{0} ve artıyor' : '%{0}', o.loss)] : [tr('Henüz denenmedi'), '–', '–', '–'];
         row.classList.toggle('selected', p === dynamicCyberChoice);
         row.querySelectorAll('td').forEach((td, i) => { td.textContent = cells[i]; });
         row.lastElementChild.style.setProperty('--loss', seen ? o.loss + '%' : '0%');
@@ -1690,8 +2365,8 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       // Suggest what to try next once an incident has played out.
       const next = $('cyber-next'), left = Object.keys(CY_POLICY).filter(p => !cyberSeen[cyberCase].has(p));
       const hints = left.length ? left.map(p => `<button type="button" class="choice" onclick="showSecurityExample('${p}')">${CY_POLICY[p]}</button>`).join('')
-        : `<button type="button" class="choice" onclick="setCyberCase('${cyberCase === 'attack' ? 'false' : 'attack'}');startCyberIncident()">${cyberCase === 'attack' ? 'Peki ya yanlış alarmsa?' : 'Gerçek saldırıyı dene'}</button>`;
-      const hintHtml = `<strong>Sırada ne var?</strong>${hints}`;
+        : `<button type="button" class="choice" onclick="setCyberCase('${cyberCase === 'attack' ? 'false' : 'attack'}');startCyberIncident()">${cyberCase === 'attack' ? tr('Peki ya yanlış alarmsa?') : tr('Gerçek saldırıyı dene')}</button>`;
+      const hintHtml = `<strong>${tr('Sırada ne var?')}</strong>${hints}`;
       next.hidden = !done;
       if (next.dataset.html !== hintHtml) { next.dataset.html = hintHtml; next.innerHTML = hintHtml; }
       if (selectedCyber) inspectCyber(selectedCyber);
@@ -1708,7 +2383,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       c.setTransform(size.dpr, 0, 0, size.dpr, 0, 0); c.clearRect(0, 0, size.w, size.h);
       c.font = '11px system-ui'; c.fillStyle = css.getPropertyValue('--muted-foreground'); c.strokeStyle = 'rgba(148,163,184,.3)'; c.textAlign = 'right';
       [0, 50, 100].forEach(v => { c.beginPath(); c.moveTo(L, Y(v)); c.lineTo(R, Y(v)); c.stroke(); c.fillText(v, L - 6, Y(v) + 4); });
-      c.textAlign = 'center'; c.fillText('Müdahale', X(3), size.h - 6);
+      c.textAlign = 'center'; c.fillText(tr('Müdahale'), X(3), size.h - 6);
       c.setLineDash([3, 4]); c.beginPath(); c.moveTo(X(3), T); c.lineTo(X(3), B); c.stroke(); c.setLineDash([]);
       const line = (p, end) => { c.beginPath(); for (let t = 0; t <= end; t++) t ? c.lineTo(X(t), Y(cyberHealth(p, t))) : c.moveTo(X(0), Y(cyberHealth(p, 0))); };
       c.lineJoin = 'round';
@@ -1720,14 +2395,14 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     }
     function updateClinAssureModel(choice) {
       const cases={
-        documented:{doc:['complete','Mevcut'],con:['complete','Tutarlı'],review:['pending','Uzman incelemesi bekleniyor'],title:'İnsan incelemesine hazır',desc:'Belge ve kanıt paketi yetkili inceleyenin değerlendirmesine sunulur.',status:'ready'},
-        missing:{doc:['attention','Eksik'],con:['pending','Değerlendirilmedi'],review:['pending','Ek belge bekleniyor'],title:'Ek açıklama gerekli',desc:'Eksik gerekçe tamamlanmadan paket incelemeye hazır olarak gösterilmez.',status:'attention'},
-        conflicting:{doc:['complete','Mevcut'],con:['attention','Çelişkili'],review:['pending','İkinci inceleme bekleniyor'],title:'İkinci inceleme gerekli',desc:'Çelişkili kanıtlar insan incelemesine yönlendirilir; karar açık kalır.',status:'attention'}
+        documented:{doc:['complete',tr('Mevcut')],con:['complete',tr('Tutarlı')],review:['pending',tr('Uzman incelemesi bekleniyor')],title:tr('İnsan incelemesine hazır'),desc:tr('Belge ve kanıt paketi yetkili inceleyenin değerlendirmesine sunulur.'),status:'ready'},
+        missing:{doc:['attention',tr('Eksik')],con:['pending',tr('Değerlendirilmedi')],review:['pending',tr('Ek belge bekleniyor')],title:tr('Ek açıklama gerekli'),desc:tr('Eksik gerekçe tamamlanmadan paket incelemeye hazır olarak gösterilmez.'),status:'attention'},
+        conflicting:{doc:['complete',tr('Mevcut')],con:['attention',tr('Çelişkili')],review:['pending',tr('İkinci inceleme bekleniyor')],title:tr('İkinci inceleme gerekli'),desc:tr('Çelişkili kanıtlar insan incelemesine yönlendirilir; karar açık kalır.'),status:'attention'}
       };
       const e=cases[choice];if(!e)return;
       function stage(id,pair){const el=document.getElementById(id);el.dataset.status=pair[0];el.querySelector('span').textContent=pair[1];}
       function evidence(id,pair){const el=document.getElementById(id);el.dataset.status=pair[0];el.textContent=pair[1];}
-      stage('stage-input',['complete','Girdi alındı']);stage('stage-doc',e.doc);stage('stage-consistency',e.con);stage('stage-review',e.review);
+      stage('stage-input',['complete',tr('Girdi alındı')]);stage('stage-doc',e.doc);stage('stage-consistency',e.con);stage('stage-review',e.review);
       evidence('ev-doc',e.doc);evidence('ev-con',e.con);evidence('ev-human',e.review);
       document.getElementById('route-name').textContent=e.title;
       document.getElementById('route-desc').textContent=e.desc;
@@ -1754,8 +2429,8 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       return total;
     }
 
-    function percent(x) { return '%' + (x * 100).toFixed(1).replace('.', ','); }
-    function quantumName() { return qQubits === 1 ? 'Korumasız' : `${qQubits} kübitlik tekrar`; }
+    function percent(x) { const v = (x * 100).toFixed(1); return tr('%{0}', LANG === 'tr' ? v.replace('.', ',') : v); }
+    function quantumName() { return qQubits === 1 ? tr('Korumasız') : tr('{0} kübitlik tekrar', qQubits); }
 
     function setQuantumQubits(n) {
       qQubits = n;
@@ -1820,28 +2495,28 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       const set = (id, text) => { const el = document.getElementById(id); if (el.textContent !== text) el.textContent = text; };
       const { shots, raw, code, fixed } = qStats, done = shots >= Q_SHOTS;
       const expected = expectedReliability(qQubits, qNoise), base = 1 - qNoise;
-      set('q-noise-val', '%' + Math.round(qNoise * 100));
-      set('q-play-btn', qTimer ? '⏸ Durdur' : done ? '▶ Yeniden başlat' : shots ? '▶ Devam et' : '▶ Başlat');
+      set('q-noise-val', tr('%{0}', Math.round(qNoise * 100)));
+      set('q-play-btn', qTimer ? tr('⏸ Durdur') : done ? tr('▶ Yeniden başlat') : shots ? tr('▶ Devam et') : tr('▶ Başlat'));
       document.getElementById('q-step-btn').disabled = done;
-      set('q-step-badge', `Deneme: ${shots} / ${Q_SHOTS}`);
+      set('q-step-badge', tr('Deneme: {0} / {1}', shots, Q_SHOTS));
       set('q-legend', quantumName());
       set('q-kpi-raw', shots ? percent(raw / shots) : '—');
       set('q-kpi-code', shots ? percent(code / shots) : '—');
       set('q-kpi-fixed', String(fixed));
       set('q-kpi-cost', String(qQubits));
-      set('q-why-noise', `Her kübit %${Math.round(qNoise * 100)} olasılıkla bozuluyor.`);
-      set('q-why-choice', qQubits === 1 ? 'Bilgi tek kübitte tutulur; ek kaynak kullanılmaz.' : `Bilgi ${qQubits} kübite yayılır ve çoğunluk oyu alınır.`);
-      set('q-why-effect', qQubits === 1 ? `Beklenen doğru sonuç oranı ${percent(base)}.` : `Beklenen doğru sonuç oranı ${percent(base)} yerine ${percent(expected)}.`);
-      set('q-why-limit', qQubits === 1 ? 'Hata fark edilmez ve doğrudan sonuca yansır.'
-        : qNoise >= 0.5 ? 'Hata olasılığı %50 olduğunda yedeklilik hiçbir kazanç sağlamaz.'
-        : `Aynı anda ${(qQubits + 1) / 2} veya daha çok kübit bozulursa sonuç yanlış olur.`);
+      set('q-why-noise', tr('Her kübit %{0} olasılıkla bozuluyor.', Math.round(qNoise * 100)));
+      set('q-why-choice', qQubits === 1 ? tr('Bilgi tek kübitte tutulur; ek kaynak kullanılmaz.') : tr('Bilgi {0} kübite yayılır ve çoğunluk oyu alınır.', qQubits));
+      set('q-why-effect', qQubits === 1 ? tr('Beklenen doğru sonuç oranı {0}.', percent(base)) : tr('Beklenen doğru sonuç oranı {0} yerine {1}.', percent(base), percent(expected)));
+      set('q-why-limit', qQubits === 1 ? tr('Hata fark edilmez ve doğrudan sonuca yansır.')
+        : qNoise >= 0.5 ? tr('Hata olasılığı %50 olduğunda yedeklilik hiçbir kazanç sağlamaz.')
+        : tr('Aynı anda {0} veya daha çok kübit bozulursa sonuç yanlış olur.', (qQubits + 1) / 2));
       const card = document.getElementById('qrel-card');
       card.dataset.state = qLast && !qLast.correct ? 'err' : 'ok';
-      set('qrel-card', (qLast?.manual ? 'Elle deneme (orana katılmaz): ' : '') + (!qLast ? 'Henüz deneme yapılmadı. Başlatın veya tek deneme çalıştırın.'
-        : qLast.count === 0 ? 'Hiçbir kübit bozulmadı; sonuç doğru.'
-        : qLast.correct ? `${qQubits} kübitten ${qLast.count} tanesi bozuldu; çoğunluk oyu hatayı giderdi.`
-        : qQubits === 1 ? 'Kübit bozuldu; sonuç yanlış.'
-        : `${qQubits} kübitten ${qLast.count} tanesi bozuldu; çoğunluk yanıldı, sonuç yanlış.`));
+      set('qrel-card', (qLast?.manual ? tr('Elle deneme (orana katılmaz):') + ' ' : '') + (!qLast ? tr('Henüz deneme yapılmadı. Başlatın veya tek deneme çalıştırın.')
+        : qLast.count === 0 ? tr('Hiçbir kübit bozulmadı; sonuç doğru.')
+        : qLast.correct ? tr('{0} kübitten {1} tanesi bozuldu; çoğunluk oyu hatayı giderdi.', qQubits, qLast.count)
+        : qQubits === 1 ? tr('Kübit bozuldu; sonuç yanlış.')
+        : tr('{0} kübitten {1} tanesi bozuldu; çoğunluk yanıldı, sonuç yanlış.', qQubits, qLast.count)));
       drawQuantumCircuit();
       updateQuantumDiagram();
       drawQuantumChart();
@@ -1868,7 +2543,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       const n = qQubits, gap = 44, top = 48, h = top + (n - 1) * gap + 34, mid = top + (n - 1) * gap / 2;
       const y = i => top + i * gap;
       const box = (x, cy, w, text, cls = 'box') => `<rect class="box" x="${x - w / 2}" y="${cy - 14}" width="${w}" height="28" rx="14"/><rect class="top ${cls}" x="${x - w / 2}" y="${cy - 14}" width="${w}" height="28" rx="14"/><text x="${x}" y="${cy}">${text}</text>`;
-      let g = `<text class="muted" x="${n > 1 ? 95 : 0}" y="14">${n > 1 ? 'Kodlama' : ''}</text><text class="muted" x="190" y="14">Gürültü</text><text class="muted" x="270" y="14">Ölçüm</text><text class="muted" x="355" y="14">Sonuç</text>`;
+      let g = `<text class="muted" x="${n > 1 ? 95 : 0}" y="14">${n > 1 ? tr('Kodlama') : ''}</text><text class="muted" x="190" y="14">${tr('Gürültü')}</text><text class="muted" x="270" y="14">${tr('Ölçüm')}</text><text class="muted" x="355" y="14">${tr('Sonuç')}</text>`;
       for (let i = 0; i < n; i++) {
         const flipped = qLast?.flips[i];
         g += `<line class="wire" x1="40" y1="${y(i)}" x2="270" y2="${y(i)}"/><line class="wire" x1="284" y1="${y(i)}" x2="334" y2="${mid}"/><text x="22" y="${y(i)}">|0⟩</text>`;
@@ -1876,7 +2551,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
           const x = 60 + i * (n === 3 ? 24 : 16);
           g += `<g class="cnot"><line x1="${x}" y1="${y(0)}" x2="${x}" y2="${y(i) + 7}"/><circle cx="${x}" cy="${y(i)}" r="7"/><circle cx="${x}" cy="${y(0)}" r="3" fill="#a855f7"/></g>`;
         }
-        g += `<g class="q-bubble" role="button" tabindex="0" data-qubit="${i}" aria-pressed="${Boolean(flipped)}" aria-label="Kübit ${i + 1} hatası">` + box(190, y(i), 28, flipped ? 'X' : '·', flipped ? 'err' : 'box') + '</g>';
+        g += `<g class="q-bubble" role="button" tabindex="0" data-qubit="${i}" aria-pressed="${Boolean(flipped)}" aria-label="${tr('Kübit {0} hatası', i + 1)}">` + box(190, y(i), 28, flipped ? 'X' : '·', flipped ? 'err' : 'box') + '</g>';
         g += box(270, y(i), 28, qLast ? (flipped ? '1' : '0') : 'M', flipped ? 'err' : 'box');
       }
       g += box(355, mid, 42, qLast ? (qLast.correct ? '0 ✓' : '1 ✗') : '?', qLast ? (qLast.correct ? 'ok' : 'err') : 'box');
@@ -1889,8 +2564,8 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
 
     // Mirror the selected qubits and the last trial in the diagrams.
     function updateQuantumDiagram() {
-      document.getElementById('dynamic-quantum-status').textContent = !qLast ? 'Demo hazır'
-        : `${qLast.manual ? 'Elle deneme' : `Deneme ${qStats.shots} / ${Q_SHOTS}`} · ${qLast.count} / ${qQubits} kübit bozuldu · sonuç ${qLast.correct ? 'doğru' : 'yanlış'}`;
+      document.getElementById('dynamic-quantum-status').textContent = !qLast ? tr('Demo hazır')
+        : tr(qLast.correct ? '{0} · {1} / {2} kübit bozuldu · sonuç doğru' : '{0} · {1} / {2} kübit bozuldu · sonuç yanlış', qLast.manual ? tr('Elle deneme') : tr('Deneme {0} / {1}', qStats.shots, Q_SHOTS), qLast.count, qQubits);
       if (qLast) {
         highlightDiagram('quantum', 'data');
         highlightDiagram('quantum', 'activity', qLast.correct ? 0 : 1);
@@ -1903,7 +2578,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
         const i = Number(el.dataset.diagramQubit), flipped = qLast?.flips[i];
         el.classList.toggle('hidden', i >= qQubits);
         el.dataset.state = !qLast ? 'idle' : flipped ? 'err' : 'ok';
-        el.querySelector('small').textContent = !qLast ? 'Hazır' : flipped ? 'Bozuldu' : 'Sağlam';
+        el.querySelector('small').textContent = !qLast ? tr('Hazır') : flipped ? tr('Bozuldu') : tr('Sağlam');
       });
     }
 
@@ -1944,7 +2619,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
     function setLabTheme(mode) {
       const next = mode === 'daylight' ? 'daylight' : 'midnight';
       document.documentElement.dataset.labTheme = next;
-      document.getElementById('lab-theme-label').textContent = next === 'midnight' ? 'Açık tema' : 'Koyu tema';
+      document.getElementById('lab-theme-label').textContent = next === 'midnight' ? tr('Açık tema') : tr('Koyu tema');
       const colors = next === 'midnight' ? ['#65cbd8', '#b6a0f1', '#6dd5ad', '#edbd7d'] : ['#158a9b', '#815ab5', '#168565', '#a26d29'];
       bubbleCenters.forEach((b, i) => { b.color = colors[i]; });
       renderGossip(); drawQuantumChart(); drawCyberChart(); drawHero();
@@ -2032,7 +2707,7 @@ header nav{order:3;flex:1 0 100%!important;width:100%}header .tab-btn{flex:1;jus
       requestAnimationFrame(heroFrame);
     }
     function setHeroMotion(on) {
-      const label = on ? 'Arka plan hareketini durdur' : 'Arka plan hareketini başlat', btn = document.getElementById('motion-control');
+      const label = on ? tr('Arka plan hareketini durdur') : tr('Arka plan hareketini başlat'), btn = document.getElementById('motion-control');
       btn.setAttribute('aria-label', label); btn.title = label; btn.firstElementChild.textContent = on ? '❚❚' : '▶';
       heroMoving = on;
       if (on) { heroLast = performance.now(); requestAnimationFrame(heroFrame); }
