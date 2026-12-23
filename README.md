@@ -12,3 +12,5 @@ Bu sayfa dört kavramı temsili senaryolarla gösterir:
 Senaryolar, göstergeler ve kararlar gösterim için üretilmiştir. Sayfa gerçek deney verisi, hasta kaydı veya klinik karar sistemi kullanmaz.
 
 Yerelde çalıştırmak için `index.html` dosyasını tarayıcıda açın.
+
+Tasarım kararları ve kaynakları: [docs/tasarim-ilkeleri.md](docs/tasarim-ilkeleri.md)
