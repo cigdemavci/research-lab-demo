@@ -13,6 +13,8 @@ Senaryolar, göstergeler ve kararlar gösterim için üretilmiştir. Sayfa gerç
 
 Yerelde çalıştırmak için `index.html` dosyasını tarayıcıda açın.
 
+Tasarım kararları ve kaynakları: [docs/tasarim-ilkeleri.md](docs/tasarim-ilkeleri.md)
+
 ## Diller / Languages
 
 Sayfa Türkçe ve İngilizcedir. Dil sağ üstten seçilir; seçilmemişse tarayıcı diline göre belirlenir. Doğrudan bağlantı: [English](https://cigdemavci.github.io/research-lab-demo/?lang=en) · [Türkçe](https://cigdemavci.github.io/research-lab-demo/?lang=tr).
