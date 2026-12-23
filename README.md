@@ -1,4 +1,6 @@
-# Research Lab Demonstrator
+# Software & Systems Lab · Araştırma demoları
+
+Dr. Çiğdem Avcı
 
 [Canlı demoyu açın](https://cigdemavci.github.io/research-lab-demo/).
 

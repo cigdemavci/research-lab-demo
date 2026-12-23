@@ -42,3 +42,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** `git revert -m 2 <birleştirme commit'i>` sayfayı `47f7606` hâline döndürür
+
+## LOG-0004
+- **Tarih:** 23.12.2026
+- **İstek:** "Software & Systems Lab diyelim o zaman" (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Düşük; yayın öncesi insan onayı gerekir
+- **Dal / PR:** `claude/quantum-diagrams`, PR yok
+- **Base:** `d6819cc` (LOG-0003, sahibin onayıyla yayınlandı); head bu kaydı içeren commit
+- **Yapılan:** Sayfa başlığı, üst bölüm, simge ve README'de laboratuvar adı "Software & Systems Lab" oldu; Dr. Çiğdem Avcı adı alt satıra alındı. Demolar değişmedi.
+- **Doğrulama:** İki dil, iki tema, 1280 ve 375 px'te ekran görüntüsüne bakıldı; demo ve dil testleri geçti, 375–1280 px'te taşma yok
+- **Yapılmayan:** Adın başka laboratuvarlarca kullanılıp kullanılmadığına ve bölüm onayı gerekip gerekmediğine bakılmadı
+- **Bekleyen insan kararı:** `main`'e alınıp yayınlanması
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
