@@ -99,3 +99,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0008
+- **Tarih:** 23.12.2026
+- **İstek:** "Özgür olarak yayınla" (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Orta; kişi adı herkese açık sayfaya girer, insan onayı alındı
+- **Dal / PR:** `claude/quantum-diagrams` → `main`, PR yok
+- **Base:** `fde2fb8` (LOG-0007, sahibin onayıyla yayınlandı); head bu kaydı içeren commit
+- **Yapılan:** Ekip şemasında "Elif Naz", "Elif Naz Özgür" oldu
+- **Doğrulama:** İki dil, 375, 768 ve 1280 px; demo, dil ve taşma testleri
+- **Yapılmayan:** Yok
+- **Bekleyen insan kararı:** Yok
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
