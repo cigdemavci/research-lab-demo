@@ -144,7 +144,7 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 
 ## LOG-0011
 - **Tarih:** 23.12.2026
-- **İstek:** Uyarının "gizli" yerine araştırmanın geliştirme aşamasında olduğunu, ürüne dönüşmediğini söylemesi (depo sahibi, sohbet üzerinden)
+- **İstek:** Uyarının "gizli" yerine demoların tanıtım amaçlı olduğunu, araştırmanın sürdüğünü ve ürüne dönüşmediğini söylemesi (depo sahibi, sohbet üzerinden)
 - **Risk / otonomi:** Düşük; yayın öncesi insan onayı gerekir
 - **Dal / PR:** `claude/quantum-diagrams`, PR yok
 - **Base:** `58def40` (LOG-0010, yayında); head bu kaydı içeren commit

@@ -15,9 +15,9 @@ Laboratuvar, bölüm ve ekip bilgisi için: [Hakkımızda](https://cigdemavci.gi
 
 Senaryolar, göstergeler ve kararlar gösterim için üretilmiştir. Sayfa gerçek deney verisi, hasta kaydı veya klinik karar sistemi kullanmaz.
 
-**Bu demolar eğitim amaçlıdır; ürün değildir.** Geliştirme aşamasındaki araştırmalarımızı temsili senaryolarla anlatır; gerçek kararlar için kullanılmamalıdır. Araştırma ayrıntılarını yayınlarımız tamamlandıkça paylaşacağız.
+**Bu demolar tanıtım amaçlıdır; ürün değildir.** Devam eden araştırmalarımızın arkasındaki fikirleri temsili senaryolarla gösterir; gerçek kararlar için kullanılmamalıdır.
 
-**These demos are for educational purposes and are not products.** They use illustrative scenarios to present research that is still in development and should not be used for real decisions. We will share research details as our publications are completed.
+**These demos introduce our research; they are not products.** They use illustrative scenarios to show the ideas behind our ongoing work and should not be used for real decisions.
 
 Yerelde çalıştırmak için `index.html` dosyasını tarayıcıda açın.
 
