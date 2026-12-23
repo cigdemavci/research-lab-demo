@@ -85,3 +85,17 @@ Yalnızca ekleme yapılır; eski kayıt değiştirilmez.
 - **Durum:** EVIDENCE_READY
 - **Bağımsız inceleyici:** Atanmadı
 - **Geri alma:** Commit'i `git revert` ile geri almak yeterli
+
+## LOG-0007
+- **Tarih:** 23.12.2026
+- **İstek:** Ekip şemasında tam adların gösterilmesi (depo sahibi, sohbet üzerinden)
+- **Risk / otonomi:** Orta; kişi adları herkese açık sayfaya girer, yayın öncesi insan onayı gerekir
+- **Dal / PR:** `claude/quantum-diagrams`, PR yok
+- **Base:** `52b8f41` (LOG-0006, sahibin onayıyla yayınlandı); head bu kaydı içeren commit
+- **Yapılan:** Yedi kişinin tam adı sahibin verdiği listeden yazıldı; listede olmayan bir kişi ön adla kaldı
+- **Doğrulama:** İki dil, 375, 768 ve 1280 px; dil ve taşma testleri
+- **Yapılmayan:** Kişilerin onayının alındığı doğrulanmadı
+- **Bekleyen insan kararı:** Kişilerin onayı ve yayın
+- **Durum:** EVIDENCE_READY
+- **Bağımsız inceleyici:** Atanmadı
+- **Geri alma:** Commit'i `git revert` ile geri almak yeterli
