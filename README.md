@@ -1,5 +1,7 @@
 # Software & Systems Lab · Araştırma demoları
 
+[Kalite modeli — nitelikler, ölçülebilir kısıtlar ve doğrulama](docs/quality/QUALITY_MODEL.md)
+
 Dr. Çiğdem Avcı
 
 [Canlı demoyu açın](https://cigdemavci.github.io/research-lab-demo/).
