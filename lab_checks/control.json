@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "mode": "browser",
+  "required_evidence": [
+    "PROCESS_TAILORING.md",
+    "README.md",
+    "index.html"
+  ],
+  "phase_gate": "Verify public demo visuals and interaction, no clinical use, no real measurements; release review.",
+  "existing_executables": [],
+  "suites": {}
+}
