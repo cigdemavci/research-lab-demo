@@ -28,3 +28,8 @@ Tasarım kararları ve kaynakları: [docs/tasarim-ilkeleri.md](docs/tasarim-ilke
 Sayfa Türkçe ve İngilizcedir. Dil sağ üstten seçilir; seçilmemişse tarayıcı diline göre belirlenir. Doğrudan bağlantı: [English](https://cigdemavci.github.io/research-lab-demo/?lang=en) · [Türkçe](https://cigdemavci.github.io/research-lab-demo/?lang=tr).
 
 Yeni bir dil eklemek için `index.html` içinde `i18n-en` tablosunu kopyalayıp çevirin ve dil kodunu `LANGS` ile sayfa başındaki `ok` listesine ekleyin.
+
+## İş takibi ve gereksinim bağlantıları
+
+- [PRODUCT_BACKLOG.md](PRODUCT_BACKLOG.md) — açık işler, gereksinimler ve kabul kanıtları.
+- [COMPLETED_WORK.md](COMPLETED_WORK.md) — kapanış ve merge kayıtları, gereksinim bağlantılarıyla.
